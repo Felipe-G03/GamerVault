@@ -120,5 +120,10 @@ contextBridge.exposeInMainWorld('electronAPI', {
   setAlwaysOnTop: (flag) => ipcRenderer.send('window-set-always-on-top', flag),
   focusMainWindow: () => ipcRenderer.send('window-focus-main'),
   closeCurrentWindow: () => ipcRenderer.send('window-close-current'),
+  // VaultPlay Virtual Gamepad IPC
+  feedVaultPlayInput: (data) => ipcRenderer.send('vaultplay:feed-input', data),
+  connectVaultPlayPad: (slot) => ipcRenderer.send('vaultplay:connect-pad', { slot }),
+  disconnectVaultPlayPad: (slot) => ipcRenderer.send('vaultplay:disconnect-pad', { slot }),
+  disconnectAllVaultPlayPads: () => ipcRenderer.send('vaultplay:disconnect-all'),
   isElectron: true
 });

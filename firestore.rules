@@ -32,5 +32,13 @@ service cloud.firestore {
         allow read, write: if true;
       }
     }
+
+    // Regra para salas e sessões de jogo local remoto do VaultPlay Together
+    match /vaultplay_sessions/{sessionId} {
+      allow read, write: if true;
+      match /{allSubcollections=**} {
+        allow read, write: if true;
+      }
+    }
   }
 }

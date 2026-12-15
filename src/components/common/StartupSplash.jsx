@@ -36,6 +36,14 @@ export default function StartupSplash({ onFinish }) {
     };
   }, []);
 
+  // Garantia absoluta: nunca deixa a splash screen presa em tela preta
+  useEffect(() => {
+    const safetyTimer = setTimeout(() => {
+      completeSplash();
+    }, 4500);
+    return () => clearTimeout(safetyTimer);
+  }, []);
+
   // Tentativa de autoplay com áudio; se o ambiente bloquear áudio, toca com mute
   useEffect(() => {
     if (videoRef.current) {

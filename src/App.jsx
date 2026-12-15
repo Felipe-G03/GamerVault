@@ -9,6 +9,7 @@ import TitleBar from './components/layout/TitleBar';
 import Navbar from './components/layout/Navbar';
 import VaultView from './components/vault/VaultView';
 import HubView from './components/hub/HubView';
+import VaultLiveView from './components/vaultlive/VaultLiveView';
 import AddGameView from './components/add-game/AddGameView';
 import GuildView from './components/guild/GuildView';
 import StatsView from './components/stats/StatsView';
@@ -48,6 +49,7 @@ export default function App() {
   const [vaultCastRoomId, setVaultCastRoomId] = useState(null);
   const [vaultCastAutoStart, setVaultCastAutoStart] = useState(null);
   const [activeUserCast, setActiveUserCast] = useState(null);
+  const [vaultPlayRoomCode, setVaultPlayRoomCode] = useState(null);
 
   // Escuta gatilhos do In-Game Overlay para iniciar live diretamente
   useEffect(() => {
@@ -115,17 +117,28 @@ export default function App() {
         setActiveTab('hub');
       });
 
-      // Ouvinte de Deep Linking clicado no Discord ou Navegador (gamervault://cast?room=XYZ)
+      // Ouvinte de Deep Linking clicado no Discord ou Navegador (gamervault://cast ou gamervault://vaultplay)
       const unsubDeepLink = window.electronAPI.onDeepLinkReceived?.((url) => {
-        if (typeof url === 'string' && url.startsWith('gamervault://cast')) {
-          try {
-            const urlObj = new URL(url.replace('gamervault://', 'http://gamervault.local/'));
-            const roomId = urlObj.searchParams.get('room');
-            setVaultCastRoomId(roomId);
-            setIsVaultCastModalOpen(true);
-            setActiveTab('guilda');
-          } catch (e) {
-            console.error('Erro ao interpretar deep link do VaultCast:', e);
+        if (typeof url === 'string') {
+          if (url.startsWith('gamervault://cast')) {
+            try {
+              const urlObj = new URL(url.replace('gamervault://', 'http://gamervault.local/'));
+              const roomId = urlObj.searchParams.get('room');
+              setVaultCastRoomId(roomId);
+              setIsVaultCastModalOpen(true);
+              setActiveTab('guilda');
+            } catch (e) {
+              console.error('Erro ao interpretar deep link do VaultCast:', e);
+            }
+          } else if (url.startsWith('gamervault://vaultplay')) {
+            try {
+              const urlObj = new URL(url.replace('gamervault://', 'http://gamervault.local/'));
+              const room = urlObj.searchParams.get('room');
+              if (room) setVaultPlayRoomCode(room);
+              setActiveTab('vaultlive');
+            } catch (e) {
+              console.error('Erro ao interpretar deep link do VaultPlay:', e);
+            }
           }
         }
       });
@@ -452,6 +465,19 @@ export default function App() {
                   />
                 )}
 
+                {(activeTab === 'vaultlive' || activeTab === 'vaultplay') && (
+                  <VaultLiveView
+                    user={user}
+                    profile={profile}
+                    games={games}
+                    initialRoomCode={vaultPlayRoomCode}
+                    onOpenVaultCast={(roomId) => {
+                      setVaultCastRoomId(roomId || null);
+                      setIsVaultCastModalOpen(true);
+                    }}
+                  />
+                )}
+
                 {activeTab === 'roleta' && (
                   <LargaDeFrescuraView
                     games={games}
@@ -494,10 +520,6 @@ export default function App() {
                       setEditingGame(null);
                       setActiveTab('adicionar');
                     }}
-                    onOpenVaultCast={(roomId) => {
-                      setVaultCastRoomId(roomId || null);
-                      setIsVaultCastModalOpen(true);
-                    }}
                   />
                 )}
 
@@ -533,7 +555,7 @@ export default function App() {
               O que há de novo?
             </span>
             <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-              v2.4.4
+              v2.5.3
             </span>
           </button>
 

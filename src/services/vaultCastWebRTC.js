@@ -102,6 +102,36 @@ export function startBroadcastingWebRTC(castId, mediaStream, onViewerCountChange
         }
       };
 
+      // Cria canal de dados dedicado para gamepads antes da oferta SDP (essencial para negociar SCTP no SDP)
+      let hostDataChannel = null;
+      try {
+        hostDataChannel = pc.createDataChannel('vaultplay-inputs', {
+          ordered: false,
+          maxRetransmits: 0
+        });
+        hostDataChannel.onmessage = (msgEvent) => {
+          try {
+            const inputData = typeof msgEvent.data === 'string' ? JSON.parse(msgEvent.data) : msgEvent.data;
+            options.onGamepadInput?.(viewerId, inputData);
+          } catch (_) {}
+        };
+      } catch (dcErr) {
+        console.warn('Erro ao criar dataChannel no transmissor:', dcErr);
+      }
+
+      // Também escuta caso o canal seja aberto ou renegociado pelo espectador
+      pc.ondatachannel = (event) => {
+        const dc = event.channel;
+        if (dc.label === 'vaultplay-inputs' || dc.label === 'gamepad-inputs') {
+          dc.onmessage = (msgEvent) => {
+            try {
+              const inputData = typeof msgEvent.data === 'string' ? JSON.parse(msgEvent.data) : msgEvent.data;
+              options.onGamepadInput?.(viewerId, inputData);
+            } catch (_) {}
+          };
+        }
+      };
+
       // Cria a Oferta SDP para o espectador
       const offer = await pc.createOffer({
         offerToReceiveAudio: false,
@@ -267,6 +297,33 @@ export function connectViewerWebRTC({ castId, userId, onRemoteStream, onConnecti
   let unsubBroadcasterCandidates = null;
   let isCleanedUp = false;
 
+  // Canal de dados de baixa latência para transmissão de comandos de controle (UDP)
+  let dataChannel = null;
+  try {
+    dataChannel = pc.createDataChannel('vaultplay-inputs', {
+      ordered: false,
+      maxRetransmits: 0
+    });
+  } catch (dcErr) {
+    console.warn('Erro ao criar dataChannel para gamepads:', dcErr);
+  }
+
+  // Recebe o canal de dados enviado pelo Host
+  pc.ondatachannel = (event) => {
+    const dc = event.channel;
+    if (dc.label === 'vaultplay-inputs' || dc.label === 'gamepad-inputs') {
+      dataChannel = dc;
+    }
+  };
+
+  function sendGamepadInput(payload) {
+    if (dataChannel && dataChannel.readyState === 'open') {
+      try {
+        dataChannel.send(typeof payload === 'string' ? payload : JSON.stringify(payload));
+      } catch (_) {}
+    }
+  }
+
   // Recebe a faixa de vídeo e áudio do transmissor
   pc.ontrack = (event) => {
     if (event.streams && event.streams[0]) {
@@ -346,5 +403,5 @@ export function connectViewerWebRTC({ castId, userId, onRemoteStream, onConnecti
     deleteDoc(viewerDocRef).catch(() => {});
   }
 
-  return { disconnect };
+  return { disconnect, sendGamepadInput };
 }

@@ -12,27 +12,28 @@ import {
   ChevronRight,
   Layers,
   Compass,
-  FileText
+  FileText,
+  Radio
 } from 'lucide-react';
 
 const HIGHLIGHTS = [
   {
-    id: 'vaultcast_memory_opt',
-    icon: ShieldCheck,
+    id: 'vaultlive_hub',
+    icon: Radio,
     color: 'from-emerald-500/20 to-teal-500/10 text-emerald-400 border-emerald-500/30',
-    tag: 'DESEMPENHO & RAM',
+    tag: 'CENTRAL UNIFICADA',
     tagColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
-    title: 'Otimização Crítica de RAM no VaultCast',
-    description: 'Eliminado o acúmulo de memória e capturas residuais ao transmitir janelas de jogos. Encerramento automático e limpeza completa de streams e processos de áudio.'
+    title: 'VaultLive: Hub Unificado de Transmissões & Co-op',
+    description: 'Centralizamos as lives da guilda e o VaultPlay Together em uma única aba limpa: veja quem está ao vivo, entre no co-op via código de sala com 4 vagas fixas ou hospede sua própria jogatina.'
   },
   {
-    id: 'bgm_mute_fix',
-    icon: Sliders,
+    id: 'vaultcast_memory_opt',
+    icon: ShieldCheck,
     color: 'from-cyan-500/20 to-blue-500/10 text-cyan-400 border-cyan-500/30',
-    tag: 'ÁUDIO & BGM',
+    tag: 'DESEMPENHO & STREAMING',
     tagColor: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
-    title: 'Correção: Iniciar com Música Silenciada',
-    description: 'Ajustada a sincronização de mudo no boot: a opção "Iniciar com Música Silenciada" agora silencia o som de forma imediata e 100% garantida.'
+    title: 'Otimização de Latência e Áudio WASAPI',
+    description: 'Transmissão fluída a 60 FPS com isolamento exclusivo de áudio por processo e canal de dados de controle a 120Hz.'
   },
   {
     id: 'overlay_ign_guide',
@@ -59,7 +60,7 @@ export default function PatchNotesModal({ onClose }) {
 
   const handleUnderstand = () => {
     try {
-      localStorage.setItem('gamervault_last_patch_seen', '2.4.4');
+      localStorage.setItem('gamervault_last_patch_seen', '2.5.2');
     } catch (_) {}
     onClose();
   };
@@ -82,7 +83,7 @@ export default function PatchNotesModal({ onClose }) {
                   O QUE HÁ DE NOVO
                 </span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold">
-                  v2.4.4 • Otimização de RAM no VaultCast & Áudio
+                  v2.5.2 • VaultLive (Central Unificada de Transmissões)
                 </span>
               </div>
               <h2 className="text-base sm:text-xl font-gamer font-bold text-white tracking-wide">

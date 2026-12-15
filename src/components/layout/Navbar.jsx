@@ -1,5 +1,5 @@
 import React from 'react';
-import { Gamepad2, Layers, Dices, Compass, BadgePercent, PlusCircle, Users, BarChart3, User, LogOut, Sparkles } from 'lucide-react';
+import { Gamepad2, Layers, Dices, Compass, BadgePercent, PlusCircle, Users, BarChart3, User, LogOut, Sparkles, Radio } from 'lucide-react';
 import BgmPlayer from '../common/BgmPlayer';
 
 export default function Navbar({ activeTab, setActiveTab, profile, onLogout }) {
@@ -7,8 +7,9 @@ export default function Navbar({ activeTab, setActiveTab, profile, onLogout }) {
     { id: 'vault', label: 'Vault', icon: Gamepad2 },
     { id: 'adicionar', label: 'Adicionar Jogo', icon: PlusCircle },
     { id: 'hub', label: 'HUB', icon: Layers },
-    { id: 'explorar', label: 'Explorar', icon: Compass },
+    { id: 'vaultlive', label: 'VaultLive', icon: Radio, tag: 'LIVE' },
     { id: 'guilda', label: 'Guilda', icon: Users },
+    { id: 'explorar', label: 'Explorar', icon: Compass },
     { id: 'estatisticas', label: 'Estatísticas', icon: BarChart3 },
     { id: 'perfil', label: 'Perfil', icon: User },
     { id: 'roleta', label: 'Larga de Frescura', icon: Dices },

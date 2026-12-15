@@ -1006,6 +1006,19 @@ function createWindow() {
 
   // Em modo de desenvolvimento, carrega a URL do Vite
   const isDev = !app.isPackaged && process.env.NODE_ENV !== 'production';
+
+  mainWindow.webContents.on('console-message', (_event, level, message, line, sourceId) => {
+    console.log(`[Renderer Log - lvl ${level}] ${message} (${sourceId}:${line})`);
+  });
+
+  mainWindow.webContents.on('did-fail-load', (_event, errorCode, errorDescription, validatedURL) => {
+    console.error(`[Renderer Fail] ${errorCode}: ${errorDescription} at ${validatedURL}`);
+  });
+
+  mainWindow.webContents.on('render-process-gone', (_event, details) => {
+    console.error('[Renderer Process Gone]', details);
+  });
+
   if (isDev) {
     mainWindow.loadURL('http://localhost:5173');
   } else {
@@ -1753,7 +1766,82 @@ app.on('before-quit', () => {
   app.isQuitting = true;
 });
 
+// ==========================================
+// VAULTPLAY: CONTROLE VIRTUAL XBOX 360 (VIGEMBUS)
+// ==========================================
+let vigemFeederProcess = null;
+
+function ensureViGEmFeeder() {
+  if (vigemFeederProcess && !vigemFeederProcess.killed) return vigemFeederProcess;
+  try {
+    const scriptCandidates = [
+      path.join(__dirname, 'bin', 'vigem_feeder.cjs'),
+      path.join(process.resourcesPath || '', 'bin', 'vigem_feeder.cjs'),
+      path.join(process.resourcesPath || '', 'app.asar.unpacked', 'electron', 'bin', 'vigem_feeder.cjs'),
+      path.join(__dirname, '..', 'electron', 'bin', 'vigem_feeder.cjs')
+    ];
+
+    let scriptPath = scriptCandidates.find(p => fs.existsSync(p));
+    if (!scriptPath) {
+      scriptPath = path.join(__dirname, 'bin', 'vigem_feeder.cjs');
+    }
+
+    if (fs.existsSync(scriptPath)) {
+      const nodeExe = process.execPath || (process.platform === 'win32' ? 'node.exe' : 'node');
+      vigemFeederProcess = spawn(nodeExe, [scriptPath], {
+        stdio: ['pipe', 'pipe', 'pipe'],
+        env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' }
+      });
+
+      vigemFeederProcess.stdout?.on('data', (d) => {
+        console.log('[ViGEmFeeder]', d.toString().trim());
+      });
+
+      vigemFeederProcess.stderr?.on('data', (d) => {
+        console.warn('[ViGEmFeeder Err]', d.toString().trim());
+      });
+
+      vigemFeederProcess.on('exit', () => {
+        vigemFeederProcess = null;
+      });
+    }
+  } catch (err) {
+    console.warn('Aviso ao iniciar vigem_feeder:', err.message);
+  }
+  return vigemFeederProcess;
+}
+
+function sendViGEmCommand(cmd) {
+  const proc = ensureViGEmFeeder();
+  if (proc && proc.stdin && proc.stdin.writable) {
+    proc.stdin.write(JSON.stringify(cmd) + '\n');
+  }
+}
+
+ipcMain.on('vaultplay:feed-input', (_event, data) => {
+  sendViGEmCommand({ action: 'input', ...data });
+});
+
+ipcMain.on('vaultplay:connect-pad', (_event, { slot }) => {
+  sendViGEmCommand({ action: 'connect', slot });
+});
+
+ipcMain.on('vaultplay:disconnect-pad', (_event, { slot }) => {
+  sendViGEmCommand({ action: 'disconnect', slot });
+});
+
+ipcMain.on('vaultplay:disconnect-all', () => {
+  sendViGEmCommand({ action: 'disconnect_all' });
+});
+
 app.on('will-quit', () => {
+  if (vigemFeederProcess) {
+    try {
+      vigemFeederProcess.stdin?.write(JSON.stringify({ action: 'disconnect_all' }) + '\n');
+      vigemFeederProcess.kill();
+    } catch (_) {}
+    vigemFeederProcess = null;
+  }
   if (tray && !tray.isDestroyed()) {
     try {
       tray.destroy();
