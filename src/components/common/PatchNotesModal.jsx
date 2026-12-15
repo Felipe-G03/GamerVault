@@ -18,6 +18,15 @@ import {
 
 const HIGHLIGHTS = [
   {
+    id: 'desafio_2027',
+    icon: Trophy,
+    color: 'from-amber-500/20 to-orange-500/10 text-amber-400 border-amber-500/30',
+    tag: 'EVENTO 2027',
+    tagColor: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+    title: 'Desafio 2027: Pool da Rapaziada & Pote Steam',
+    description: 'Crie uma pool fechada com seus amigos, monte seu grid balanceado de 8 jogos com 2 Vetos e 1 Carta Troca, acompanhe o pote de Gift Card Steam ao vivo e faça o sorteio direto na roleta!'
+  },
+  {
     id: 'vaultlive_hub',
     icon: Radio,
     color: 'from-emerald-500/20 to-teal-500/10 text-emerald-400 border-emerald-500/30',
@@ -60,7 +69,7 @@ export default function PatchNotesModal({ onClose }) {
 
   const handleUnderstand = () => {
     try {
-      localStorage.setItem('gamervault_last_patch_seen', '2.5.2');
+      localStorage.setItem('gamervault_last_patch_seen', '2.6.0');
     } catch (_) {}
     onClose();
   };
@@ -83,7 +92,7 @@ export default function PatchNotesModal({ onClose }) {
                   O QUE HÁ DE NOVO
                 </span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold">
-                  v2.5.2 • VaultLive (Central Unificada de Transmissões)
+                  v2.6.0 • Desafio 2027 & Pote Steam
                 </span>
               </div>
               <h2 className="text-base sm:text-xl font-gamer font-bold text-white tracking-wide">

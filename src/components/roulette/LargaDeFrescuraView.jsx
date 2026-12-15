@@ -27,7 +27,7 @@ import {
 import { getAllHubGames, launchGame } from '../../services/hubService';
 import { isWishlist } from '../../utils/gameUtils';
 import { searchRawgGames } from '../../config/rawg';
-import DiscoverGameModal from '../discover/DiscoverGameModal';
+import DiscoverGameModal from '../common/DiscoverGameModal';
 
 // Sons sintéticos via Web Audio API (Zero arquivos externos)
 function playTickSound() {
@@ -78,7 +78,7 @@ const SLICE_COLORS = [
   '#6366f1'  // indigo
 ];
 
-export default function LargaDeFrescuraView({ games = [], onDirectAddWishlist }) {
+export default function LargaDeFrescuraView({ games = [], challengeGames = [], onDirectAddWishlist }) {
   const [mode, setMode] = useState('roulette'); // 'roulette' | 'tournament'
   const [items, setItems] = useState(() => getRouletteItems());
 
@@ -413,6 +413,19 @@ export default function LargaDeFrescuraView({ games = [], onDirectAddWishlist })
     setSelectedBacklogIds(new Set());
   };
 
+  // 5b. Importação rápida dos pendentes do Desafio 2027
+  const handleImportChallengeGames = () => {
+    if (!challengeGames.length) return;
+    const mapped = challengeGames.map((g, i) => ({
+      id: `d27_${g.nominationId || i}`,
+      title: g.title,
+      imageUrl: g.imageUrl || '',
+      genres: g.genres || '',
+      source: 'Desafio 2027'
+    }));
+    saveRouletteItems(mapped);
+  };
+
   // 6. Busca rápida RAWG
   const handleSearchRawg = async (e) => {
     e.preventDefault();
@@ -725,6 +738,18 @@ export default function LargaDeFrescuraView({ games = [], onDirectAddWishlist })
               Do Backlog
             </button>
           </div>
+
+          {challengeGames.length > 0 && (
+            <button
+              type="button"
+              onClick={handleImportChallengeGames}
+              className="w-full p-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-xs font-gamer font-bold text-amber-300 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              title="Substitui a roleta pelos jogos pendentes do seu Desafio 2027"
+            >
+              <Trophy className="w-4 h-4 text-amber-400" />
+              Carregar Pendentes do Desafio 2027 ({challengeGames.length})
+            </button>
+          )}
 
           {/* Busca Rápida RAWG */}
           <form onSubmit={handleSearchRawg} className="relative">

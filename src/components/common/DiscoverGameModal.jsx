@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import { getRawgGameDetails, getRawgGameTrailers } from '../../config/rawg';
 import { searchGameTrailer } from '../../services/youtubeService';
-import { extractYouTubeId } from '../common/YouTubeThemePlayer';
+import { extractYouTubeId } from './YouTubeThemePlayer';
 import { translateText } from '../../services/translationService';
 
 // Cache em memória para detalhes de jogos consultados durante a sessão

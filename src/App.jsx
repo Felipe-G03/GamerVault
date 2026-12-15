@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { auth } from './config/firebase';
 import { getUserGames, addGame, updateGame, deleteGame } from './services/gamesService';
@@ -12,9 +12,9 @@ import HubView from './components/hub/HubView';
 import VaultLiveView from './components/vaultlive/VaultLiveView';
 import AddGameView from './components/add-game/AddGameView';
 import GuildView from './components/guild/GuildView';
+import ChallengeView from './components/challenge/ChallengeView';
 import StatsView from './components/stats/StatsView';
 import ProfileView from './components/profile/ProfileView';
-import DiscoverView from './components/discover/DiscoverView';
 import DealsRadarView from './components/deals/DealsRadarView';
 import AuthModal from './components/auth/AuthModal';
 import UpdateModal from './components/common/UpdateModal';
@@ -25,6 +25,7 @@ import StartupSplash from './components/common/StartupSplash';
 import LargaDeFrescuraView from './components/roulette/LargaDeFrescuraView';
 import DealsAppealCard from './components/deals/DealsAppealCard';
 import { listenToActiveCasts, endCastSession } from './services/vaultCastService';
+import { listenToUserChallenges, calculateChallengePot } from './services/challengeService';
 import { Loader2, Sparkles } from 'lucide-react';
 
 export default function App() {
@@ -50,6 +51,10 @@ export default function App() {
   const [vaultCastAutoStart, setVaultCastAutoStart] = useState(null);
   const [activeUserCast, setActiveUserCast] = useState(null);
   const [vaultPlayRoomCode, setVaultPlayRoomCode] = useState(null);
+
+  // Desafio 2027 (Pools do usuário + Pote ao vivo)
+  const [challenges, setChallenges] = useState([]);
+  const [selectedChallengeId, setSelectedChallengeId] = useState(null);
 
   // Escuta gatilhos do In-Game Overlay para iniciar live diretamente
   useEffect(() => {
@@ -85,6 +90,38 @@ export default function App() {
     });
     return unsub;
   }, [user]);
+
+  // Escuta pools do Desafio 2027 do usuário em tempo real
+  useEffect(() => {
+    if (!user?.uid) {
+      setChallenges([]);
+      return;
+    }
+    const unsub = listenToUserChallenges(user.uid, (list) => {
+      setChallenges(list);
+      setSelectedChallengeId((prev) => {
+        if (prev && list.some((c) => c.id === prev)) return prev;
+        return list[0]?.id || null;
+      });
+    });
+    return unsub;
+  }, [user]);
+
+  const activeChallenge = useMemo(() => {
+    if (!challenges.length) return null;
+    return challenges.find((c) => c.id === selectedChallengeId) || challenges[0];
+  }, [challenges, selectedChallengeId]);
+
+  const activeChallengePot = useMemo(() => {
+    if (!activeChallenge) return null;
+    return calculateChallengePot(activeChallenge).totalPot;
+  }, [activeChallenge]);
+
+  const pendingChallengeGames = useMemo(() => {
+    if (!activeChallenge || !user?.uid) return [];
+    const myGrid = activeChallenge.participants?.[user.uid]?.grid || [];
+    return myGrid.filter((g) => !g.completed);
+  }, [activeChallenge, user]);
 
   const handleStopActiveCast = async () => {
     if (activeUserCast?.id) {
@@ -296,25 +333,6 @@ export default function App() {
     }
   };
 
-  // Selecionar jogo da aba Explorar para registrar com formulário completo
-  const handleSelectGameToRegister = (rawgGame) => {
-    setEditingGame({
-      title: rawgGame.title,
-      imageUrl: rawgGame.imageUrl || '',
-      metacritic: rawgGame.metacritic || null,
-      genre: rawgGame.genres || '',
-      genre_slugs: rawgGame.genre_slugs || [],
-      tags: rawgGame.tags || [],
-      status: 'Finalizado',
-      dateFinished: new Date().toISOString().split('T')[0],
-      playtime: '',
-      rating: 8,
-      review: '',
-      screenshotsText: '',
-      themeUrl: ''
-    });
-    setActiveTab('adicionar');
-  };
 
   // Handlers para o Gamer's Hub
   const handleHubAddGame = async (gameData) => {
@@ -433,6 +451,7 @@ export default function App() {
             }}
             profile={profile}
             onLogout={handleLogout}
+            challengePot={activeChallengePot}
           />
 
           {/* Área de Visualização das Abas */}
@@ -481,17 +500,11 @@ export default function App() {
                 {activeTab === 'roleta' && (
                   <LargaDeFrescuraView
                     games={games}
+                    challengeGames={pendingChallengeGames}
                     onDirectAddWishlist={handleDirectAddWishlist}
                   />
                 )}
 
-                {activeTab === 'explorar' && (
-                  <DiscoverView
-                    games={games}
-                    onDirectAddWishlist={handleDirectAddWishlist}
-                    onSelectGameToRegister={handleSelectGameToRegister}
-                  />
-                )}
 
                 {activeTab === 'ofertas' && (
                   <DealsRadarView
@@ -520,6 +533,20 @@ export default function App() {
                       setEditingGame(null);
                       setActiveTab('adicionar');
                     }}
+                  />
+                )}
+
+                {activeTab === 'desafio2027' && (
+                  <ChallengeView
+                    user={user}
+                    profile={profile}
+                    games={games}
+                    challenges={challenges}
+                    selectedChallengeId={selectedChallengeId}
+                    onSelectChallengeId={setSelectedChallengeId}
+                    onAddGame={handleHubAddGame}
+                    onUpdateGame={handleHubUpdateGame}
+                    onGoToRoulette={() => setActiveTab('roleta')}
                   />
                 )}
 
@@ -555,7 +582,7 @@ export default function App() {
               O que há de novo?
             </span>
             <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-              v2.5.3
+              v2.6.0
             </span>
           </button>
 
