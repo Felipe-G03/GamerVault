@@ -237,14 +237,14 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
           {/* Sombra de leitura suave e aura de cor */}
           <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d14] via-[#0b0d14]/60 to-transparent" />
           <div
-            className="absolute inset-0 pointer-events-none transition-all duration-500"
+            className="absolute inset-0 pointer-events-none transition-colors duration-500"
             style={{ background: `radial-gradient(ellipse at top, ${accentColor}25 0%, transparent 70%)` }}
           />
 
           {/* Botão de Atalho para Customizar Banner */}
           <button
             onClick={() => setActiveTab('customizacao')}
-            className="absolute top-4 right-4 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/60 hover:bg-black/90 text-gray-300 hover:text-white border border-white/10 text-xs font-mono backdrop-blur-md transition-all cursor-pointer shadow-lg"
+            className="absolute top-4 right-4 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/60 hover:bg-black/90 text-gray-300 hover:text-white  text-xs font-mono backdrop-blur-md transition-colors cursor-pointer shadow-lg"
             title="Personalizar avatar, cor, banner e bio"
           >
             <Palette className="w-3.5 h-3.5" style={{ color: accentColor }} />
@@ -256,7 +256,7 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
             
             {/* Avatar com Borda e Brilho na cor customizada */}
             <div 
-              className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 shadow-2xl bg-black/80 flex items-center justify-center text-4xl shrink-0 group transition-all duration-300"
+              className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 shadow-2xl bg-black/80 flex items-center justify-center text-4xl shrink-0 group transition-colors duration-300"
               style={{ borderColor: accentColor, boxShadow: `0 0 25px ${accentColor}40` }}
             >
               {customAvatarUrl ? (
@@ -299,7 +299,7 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
                 <button
                   type="button"
                   onClick={handleCopyPilotId}
-                  className="flex items-center gap-1.5 text-[10px] font-mono text-gray-300 hover:text-white bg-black/40 hover:bg-black/70 px-3 py-1 rounded-lg border border-white/10 transition-colors"
+                  className="flex items-center gap-1.5 text-[10px] font-mono text-gray-300 hover:text-white bg-black/40 hover:bg-black/70 px-3 py-1 rounded-lg  transition-colors"
                   title="Copiar ID de Piloto para compartilhar com amigos"
                 >
                   {copiedPilotId ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -325,7 +325,7 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
           <div className="flex items-center gap-6">
             <button
               onClick={() => setActiveTab('vitrines')}
-              className={`py-3.5 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 border-b-2 transition-all cursor-pointer ${
+              className={`py-3.5 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 border-b-2 transition-colors cursor-pointer ${
                 activeTab === 'vitrines'
                   ? 'border-accent-bright text-accent-bright'
                   : 'border-transparent text-gray-400 hover:text-gray-200'
@@ -337,7 +337,7 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
 
             <button
               onClick={() => setActiveTab('zerados')}
-              className={`py-3.5 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 border-b-2 transition-all cursor-pointer ${
+              className={`py-3.5 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 border-b-2 transition-colors cursor-pointer ${
                 activeTab === 'zerados'
                   ? 'border-accent-bright text-accent-bright'
                   : 'border-transparent text-gray-400 hover:text-gray-200'
@@ -349,7 +349,7 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
 
             <button
               onClick={() => setActiveTab('amigos')}
-              className={`py-3.5 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 border-b-2 transition-all cursor-pointer ${
+              className={`py-3.5 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 border-b-2 transition-colors cursor-pointer ${
                 activeTab === 'amigos'
                   ? 'border-accent-bright text-accent-bright'
                   : 'border-transparent text-gray-400 hover:text-gray-200'
@@ -361,7 +361,7 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
 
             <button
               onClick={() => setActiveTab('customizacao')}
-              className={`py-3.5 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 border-b-2 transition-all cursor-pointer ${
+              className={`py-3.5 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 border-b-2 transition-colors cursor-pointer ${
                 activeTab === 'customizacao'
                   ? 'border-accent-bright text-accent-bright'
                   : 'border-transparent text-gray-400 hover:text-gray-200'
@@ -397,7 +397,7 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
                 setEditingShowcase(null);
                 setIsCreatingShowcase(true);
               }}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-accent-bright hover:bg-emerald-400 text-black font-gamer font-bold text-xs transition-all shadow-neon-green cursor-pointer"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-accent-bright hover:bg-emerald-400 text-black font-gamer font-bold text-xs transition-colors shadow-neon-green cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Criar Coleção</span>
@@ -418,7 +418,7 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
                   setEditingShowcase(null);
                   setIsCreatingShowcase(true);
                 }}
-                className="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent-bright hover:bg-emerald-400 text-black font-gamer font-bold text-xs transition-all shadow-neon-green cursor-pointer"
+                className="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent-bright hover:bg-emerald-400 text-black font-gamer font-bold text-xs transition-colors shadow-neon-green cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 Criar Primeira Coleção
@@ -469,14 +469,14 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
                   {showcase.games?.map((g, idx) => (
                     <div
                       key={idx}
-                      className="group rounded-xl overflow-hidden bg-[#141724] border border-[#23273a] hover:border-accent-bright/50 transition-all shadow-md hover:-translate-y-1"
+                      className="group rounded-xl overflow-hidden bg-[#141724] border border-[#23273a] hover:border-accent-bright/50 transition-colors shadow-md hover:-translate-y-1"
                     >
                       <div className="aspect-[3/4] w-full overflow-hidden bg-black/60 relative">
                         {g.coverUrl || g.imageUrl ? (
                           <img
                             src={g.coverUrl || g.imageUrl}
                             alt={g.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            className="w-full h-full object-cover group- transition-transform duration-300"
                           />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center p-2 text-center text-xs font-mono text-gray-500">
@@ -539,14 +539,14 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
               {myCompletedGames.map((game) => (
                 <div
                   key={game.id}
-                  className="group rounded-xl overflow-hidden bg-[#111420] border border-[#212638] hover:border-emerald-500/50 transition-all shadow-md hover:-translate-y-1"
+                  className="group rounded-xl overflow-hidden bg-[#111420] border border-[#212638] hover:border-emerald-500/50 transition-colors shadow-md hover:-translate-y-1"
                 >
                   <div className="aspect-[3/4] w-full overflow-hidden bg-black/60 relative">
                     {game.coverUrl || game.imageUrl ? (
                       <img
                         src={game.coverUrl || game.imageUrl}
                         alt={game.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-cover group- transition-transform duration-300"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center p-2 text-center text-xs font-mono text-gray-500">
@@ -610,7 +610,7 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
                 <button
                   type="submit"
                   disabled={isAddingFriend}
-                  className="px-6 py-2.5 rounded-xl bg-accent-bright hover:bg-emerald-400 text-black font-gamer font-bold text-xs transition-all shadow-neon-green disabled:opacity-50 cursor-pointer"
+                  className="px-6 py-2.5 rounded-xl bg-accent-bright hover:bg-emerald-400 text-black font-gamer font-bold text-xs transition-colors shadow-neon-green disabled:opacity-50 cursor-pointer"
                 >
                   {isAddingFriend ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Adicionar'}
                 </button>
@@ -722,7 +722,7 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
             <button
               type="submit"
               disabled={isSaving}
-              className="px-6 py-2.5 rounded-xl bg-accent-bright hover:bg-emerald-400 text-black font-gamer font-bold text-xs transition-all shadow-neon-green disabled:opacity-50 cursor-pointer flex items-center gap-2"
+              className="px-6 py-2.5 rounded-xl bg-accent-bright hover:bg-emerald-400 text-black font-gamer font-bold text-xs transition-colors shadow-neon-green disabled:opacity-50 cursor-pointer flex items-center gap-2"
             >
               {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
               <span>Salvar Alterações</span>
@@ -816,7 +816,7 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
                     setBannerTheme(theme.id);
                     setCustomBannerUrl('');
                   }}
-                  className={`h-20 rounded-2xl border p-3 flex flex-col justify-end relative overflow-hidden transition-all text-left cursor-pointer ${
+                  className={`h-20 rounded-2xl border p-3 flex flex-col justify-end relative overflow-hidden transition-colors text-left cursor-pointer ${
                     bannerTheme === theme.id && !customBannerUrl
                       ? 'border-accent-bright ring-2 ring-accent-bright/50'
                       : 'border-[#23273a] hover:border-white/20'
@@ -858,7 +858,7 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
                 <span>Aura e Cor do Perfil:</span>
               </label>
               <span
-                className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-white/5 border border-white/10"
+                className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-white/5 "
                 style={{ color: accentColor }}
               >
                 {accentColor.toUpperCase()}
@@ -880,7 +880,7 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
                       className="sr-only"
                     />
                     <div
-                      className="w-10 h-10 rounded-xl border-2 shadow-lg transition-transform group-hover:scale-105 flex items-center justify-center cursor-pointer"
+                      className="w-10 h-10 rounded-xl border-2 shadow-lg transition-transform group- flex items-center justify-center cursor-pointer"
                       style={{
                         backgroundColor: accentColor,
                         borderColor: 'rgba(255, 255, 255, 0.4)',
@@ -926,7 +926,7 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
                         key={preset.hex}
                         type="button"
                         onClick={() => setAccentColor(preset.hex)}
-                        className={`flex flex-col items-center gap-1.5 p-2 rounded-xl border transition-all cursor-pointer ${
+                        className={`flex flex-col items-center gap-1.5 p-2 rounded-xl border transition-colors cursor-pointer ${
                           isSelected
                             ? 'border-white/60 bg-white/10 scale-105 shadow-md'
                             : 'border-white/5 hover:border-white/20 hover:bg-white/5'
@@ -950,7 +950,7 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
 
               {/* Mini Prévia da Aura na Guilda */}
               <div
-                className="p-3.5 rounded-xl border border-white/10 flex items-center justify-between overflow-hidden relative"
+                className="p-3.5 rounded-xl  flex items-center justify-between overflow-hidden relative"
                 style={{
                   background: `radial-gradient(ellipse at left, ${accentColor}25 0%, rgba(14, 16, 23, 0.95) 70%)`
                 }}

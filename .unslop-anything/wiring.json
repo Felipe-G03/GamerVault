@@ -1,0 +1,4472 @@
+{
+  "version": 1,
+  "targets": [
+    "src"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "src/App.jsx",
+      "file": "src/App.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onFinish setSplashFinished",
+      "line": 366,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onStopActiveCast handleStopActiveCast",
+      "line": 388,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onOpenUpdateModal setIsUpdateModalOpen",
+      "line": 389,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onOpenSettings setIsSettingsModalOpen",
+      "line": 390,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCheckUpdate handleCheckUpdate",
+      "line": 391,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setIsSettingsModalOpen",
+      "line": 397,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCheckUpdate handleCheckUpdate",
+      "line": 398,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setIsVaultCastModalOpen",
+      "line": 410,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setIsUpdateModalOpen",
+      "line": 422,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setIsPatchNotesOpen",
+      "line": 429,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onAuthSuccess handleAuthSuccess",
+      "line": 441,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onLogout handleLogout",
+      "line": 453,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onAddGameClick setEditingGame",
+      "line": 469,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onEditGame handleEditGame",
+      "line": 473,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onDeleteGame handleDeleteGame",
+      "line": 474,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onAddGame handleHubAddGame",
+      "line": 482,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onUpdateGame handleHubUpdateGame",
+      "line": 483,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onOpenVaultCast setVaultCastRoomId",
+      "line": 493,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onDirectAddWishlist handleDirectAddWishlist",
+      "line": 504,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onGameAdded handleGameSaved",
+      "line": 519,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCancelEdit setEditingGame",
+      "line": 520,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onGoToProfile setActiveTab",
+      "line": 531,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onAddNewGame setEditingGame",
+      "line": 532,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSelectChallengeId setSelectedChallengeId",
+      "line": 546,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onAddGame handleHubAddGame",
+      "line": 547,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onUpdateGame handleHubUpdateGame",
+      "line": 548,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onGoToRoulette setActiveTab",
+      "line": 549,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onProfileUpdated loadUserProfile",
+      "line": 562,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setIsPatchNotesOpen",
+      "line": 572,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onNavigateToDeals setActiveTab",
+      "line": 592,
+      "file": "src/App.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/add-game/AddGameView.jsx",
+      "file": "src/components/add-game/AddGameView.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit handleSearch",
+      "line": 215,
+      "file": "src/components/add-game/AddGameView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSearchQuery",
+      "line": 221,
+      "file": "src/components/add-game/AddGameView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSelectGame",
+      "line": 253,
+      "file": "src/components/add-game/AddGameView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit handleSave",
+      "line": 292,
+      "file": "src/components/add-game/AddGameView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setStep",
+      "line": 300,
+      "file": "src/components/add-game/AddGameView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSelectedGame",
+      "line": 339,
+      "file": "src/components/add-game/AddGameView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSelectedGame",
+      "line": 359,
+      "file": "src/components/add-game/AddGameView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSelectedGame",
+      "line": 373,
+      "file": "src/components/add-game/AddGameView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSelectedGame",
+      "line": 394,
+      "file": "src/components/add-game/AddGameView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowRatingCalculator",
+      "line": 402,
+      "file": "src/components/add-game/AddGameView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onApplyRating setSelectedGame",
+      "line": 423,
+      "file": "src/components/add-game/AddGameView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onAppendReview setSelectedGame",
+      "line": 424,
+      "file": "src/components/add-game/AddGameView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setShowRatingCalculator",
+      "line": 425,
+      "file": "src/components/add-game/AddGameView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSelectedGame",
+      "line": 440,
+      "file": "src/components/add-game/AddGameView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSelectedGame",
+      "line": 465,
+      "file": "src/components/add-game/AddGameView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSelectedGame",
+      "line": 478,
+      "file": "src/components/add-game/AddGameView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSelectedGame",
+      "line": 492,
+      "file": "src/components/add-game/AddGameView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSelectedGame",
+      "line": 517,
+      "file": "src/components/add-game/AddGameView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSearchThemeManual",
+      "line": 533,
+      "file": "src/components/add-game/AddGameView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSelectedGame",
+      "line": 556,
+      "file": "src/components/add-game/AddGameView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onCancelEdit",
+      "line": 601,
+      "file": "src/components/add-game/AddGameView.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/add-game/RatingCalculator.jsx",
+      "file": "src/components/add-game/RatingCalculator.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 131,
+      "file": "src/components/add-game/RatingCalculator.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setScores",
+      "line": 163,
+      "file": "src/components/add-game/RatingCalculator.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setScores",
+      "line": 189,
+      "file": "src/components/add-game/RatingCalculator.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setIgnoreNarrative",
+      "line": 197,
+      "file": "src/components/add-game/RatingCalculator.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setScores",
+      "line": 221,
+      "file": "src/components/add-game/RatingCalculator.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setScores",
+      "line": 243,
+      "file": "src/components/add-game/RatingCalculator.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setScores",
+      "line": 265,
+      "file": "src/components/add-game/RatingCalculator.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setBonus",
+      "line": 282,
+      "file": "src/components/add-game/RatingCalculator.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setBonus",
+      "line": 304,
+      "file": "src/components/add-game/RatingCalculator.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setBonus",
+      "line": 326,
+      "file": "src/components/add-game/RatingCalculator.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setBonus",
+      "line": 348,
+      "file": "src/components/add-game/RatingCalculator.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleAppendReviewText",
+      "line": 395,
+      "file": "src/components/add-game/RatingCalculator.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleApply",
+      "line": 415,
+      "file": "src/components/add-game/RatingCalculator.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/auth/AuthModal.jsx",
+      "file": "src/components/auth/AuthModal.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setUsePilotIdDirectly",
+      "line": 106,
+      "file": "src/components/auth/AuthModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setUsePilotIdDirectly",
+      "line": 115,
+      "file": "src/components/auth/AuthModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit handleAuth",
+      "line": 125,
+      "file": "src/components/auth/AuthModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setExistingPilotId",
+      "line": 138,
+      "file": "src/components/auth/AuthModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setNickname",
+      "line": 161,
+      "file": "src/components/auth/AuthModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setEmail",
+      "line": 179,
+      "file": "src/components/auth/AuthModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setPassword",
+      "line": 196,
+      "file": "src/components/auth/AuthModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setIsRegister",
+      "line": 237,
+      "file": "src/components/auth/AuthModal.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/challenge/ChallengeGridSection.jsx",
+      "file": "src/components/challenge/ChallengeGridSection.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange const",
+      "line": 265,
+      "file": "src/components/challenge/ChallengeGridSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onUnveto",
+      "line": 294,
+      "file": "src/components/challenge/ChallengeGridSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onCardCheckClick",
+      "line": 364,
+      "file": "src/components/challenge/ChallengeGridSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSyncVaultCompleted",
+      "line": 405,
+      "file": "src/components/challenge/ChallengeGridSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onVetoSlot",
+      "line": 423,
+      "file": "src/components/challenge/ChallengeGridSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onRemoveFromGrid",
+      "line": 436,
+      "file": "src/components/challenge/ChallengeGridSection.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/challenge/ChallengeHeroBanner.jsx",
+      "file": "src/components/challenge/ChallengeHeroBanner.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onSelectChallengeId",
+      "line": 55,
+      "file": "src/components/challenge/ChallengeHeroBanner.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCopyCode",
+      "line": 90,
+      "file": "src/components/challenge/ChallengeHeroBanner.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onToggleLock",
+      "line": 112,
+      "file": "src/components/challenge/ChallengeHeroBanner.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setConfirmDelete",
+      "line": 137,
+      "file": "src/components/challenge/ChallengeHeroBanner.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setConfirmDelete",
+      "line": 147,
+      "file": "src/components/challenge/ChallengeHeroBanner.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setConfirmDelete",
+      "line": 157,
+      "file": "src/components/challenge/ChallengeHeroBanner.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onOpenCreateJoin",
+      "line": 169,
+      "file": "src/components/challenge/ChallengeHeroBanner.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onOpenRaffle",
+      "line": 200,
+      "file": "src/components/challenge/ChallengeHeroBanner.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onOpenNominate",
+      "line": 209,
+      "file": "src/components/challenge/ChallengeHeroBanner.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/challenge/ChallengeNominationsSection.jsx",
+      "file": "src/components/challenge/ChallengeNominationsSection.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onToggleGrid",
+      "line": 102,
+      "file": "src/components/challenge/ChallengeNominationsSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onVeto",
+      "line": 115,
+      "file": "src/components/challenge/ChallengeNominationsSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onOpenNominate",
+      "line": 142,
+      "file": "src/components/challenge/ChallengeNominationsSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onOpenNominate",
+      "line": 188,
+      "file": "src/components/challenge/ChallengeNominationsSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onTogglePrimary",
+      "line": 198,
+      "file": "src/components/challenge/ChallengeNominationsSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onRemoveNomination",
+      "line": 216,
+      "file": "src/components/challenge/ChallengeNominationsSection.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/challenge/ChallengePoolSection.jsx",
+      "file": "src/components/challenge/ChallengePoolSection.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onAddFriend",
+      "line": 42,
+      "file": "src/components/challenge/ChallengePoolSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onOpenNominate",
+      "line": 116,
+      "file": "src/components/challenge/ChallengePoolSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setConfirmRemoveUid",
+      "line": 130,
+      "file": "src/components/challenge/ChallengePoolSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setConfirmRemoveUid",
+      "line": 140,
+      "file": "src/components/challenge/ChallengePoolSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setConfirmRemoveUid",
+      "line": 150,
+      "file": "src/components/challenge/ChallengePoolSection.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setExpandedFriendUid",
+      "line": 162,
+      "file": "src/components/challenge/ChallengePoolSection.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/challenge/ChallengeView.jsx",
+      "file": "src/components/challenge/ChallengeView.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowCreateJoin",
+      "line": 229,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setShowCreateJoin",
+      "line": 243,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSuccess onSelectChallengeId",
+      "line": 244,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSelectChallengeId onSelectChallengeId",
+      "line": 269,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onToggleLock runAction",
+      "line": 270,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onDeletePool runAction",
+      "line": 271,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onOpenCreateJoin setShowCreateJoin",
+      "line": 272,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onOpenRaffle setShowRaffleModal",
+      "line": 273,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onOpenNominate setNominateModalTarget",
+      "line": 274,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActionError",
+      "line": 280,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setNominateModalTarget",
+      "line": 296,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSubTab",
+      "line": 309,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSubTab",
+      "line": 321,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSubTab",
+      "line": 333,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowSwapModal",
+      "line": 357,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSendPendingToRoulette",
+      "line": 371,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onOpenNominations setSubTab",
+      "line": 393,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCardCheckClick handleCardCheckClick",
+      "line": 394,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSyncVaultCompleted runAction",
+      "line": 395,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onVetoSlot runAction",
+      "line": 399,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onUnveto runAction",
+      "line": 400,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSelectNominationForGrid runAction",
+      "line": 401,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRemoveFromGrid runAction",
+      "line": 402,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onToggleGrid runAction",
+      "line": 423,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onVeto runAction",
+      "line": 424,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onOpenNominate setNominateModalTarget",
+      "line": 425,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRemoveNomination runAction",
+      "line": 426,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onTogglePrimary runAction",
+      "line": 427,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onUnveto runAction",
+      "line": 428,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onAddFriend runAction",
+      "line": 442,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onOpenNominate setNominateModalTarget",
+      "line": 443,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRemoveParticipant runAction",
+      "line": 444,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setShowCreateJoin",
+      "line": 452,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSuccess onSelectChallengeId",
+      "line": 453,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setNominateModalTarget",
+      "line": 463,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setShowSwapModal",
+      "line": 471,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setShowRaffleModal",
+      "line": 479,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setFinishTarget",
+      "line": 487,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onConfirm handleConfirmFinishModal",
+      "line": 488,
+      "file": "src/components/challenge/ChallengeView.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/challenge/CreateJoinPoolModal.jsx",
+      "file": "src/components/challenge/CreateJoinPoolModal.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 56,
+      "file": "src/components/challenge/CreateJoinPoolModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 60,
+      "file": "src/components/challenge/CreateJoinPoolModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 79,
+      "file": "src/components/challenge/CreateJoinPoolModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setMode",
+      "line": 90,
+      "file": "src/components/challenge/CreateJoinPoolModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setMode",
+      "line": 102,
+      "file": "src/components/challenge/CreateJoinPoolModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit handleSubmit",
+      "line": 120,
+      "file": "src/components/challenge/CreateJoinPoolModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setName",
+      "line": 132,
+      "file": "src/components/challenge/CreateJoinPoolModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setDeadline",
+      "line": 146,
+      "file": "src/components/challenge/CreateJoinPoolModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setEntryFee",
+      "line": 163,
+      "file": "src/components/challenge/CreateJoinPoolModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setPenaltyPerMissing",
+      "line": 177,
+      "file": "src/components/challenge/CreateJoinPoolModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setRaffleMode",
+      "line": 190,
+      "file": "src/components/challenge/CreateJoinPoolModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setRaffleMode",
+      "line": 204,
+      "file": "src/components/challenge/CreateJoinPoolModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setPrizeSplit",
+      "line": 226,
+      "file": "src/components/challenge/CreateJoinPoolModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setPrizeSplit",
+      "line": 237,
+      "file": "src/components/challenge/CreateJoinPoolModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setInviteCode",
+      "line": 263,
+      "file": "src/components/challenge/CreateJoinPoolModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 277,
+      "file": "src/components/challenge/CreateJoinPoolModal.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/challenge/NominateGameModal.jsx",
+      "file": "src/components/challenge/NominateGameModal.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 187,
+      "file": "src/components/challenge/NominateGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 191,
+      "file": "src/components/challenge/NominateGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 209,
+      "file": "src/components/challenge/NominateGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setTargetUid",
+      "line": 242,
+      "file": "src/components/challenge/NominateGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit handleSubmit",
+      "line": 295,
+      "file": "src/components/challenge/NominateGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setManualMode",
+      "line": 303,
+      "file": "src/components/challenge/NominateGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setManualTitle",
+      "line": 318,
+      "file": "src/components/challenge/NominateGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSearchQuery",
+      "line": 337,
+      "file": "src/components/challenge/NominateGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedGame",
+      "line": 370,
+      "file": "src/components/challenge/NominateGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedGame",
+      "line": 388,
+      "file": "src/components/challenge/NominateGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setPitch",
+      "line": 440,
+      "file": "src/components/challenge/NominateGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setIsPrimary",
+      "line": 453,
+      "file": "src/components/challenge/NominateGameModal.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/challenge/PotRaffleModal.jsx",
+      "file": "src/components/challenge/PotRaffleModal.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 228,
+      "file": "src/components/challenge/PotRaffleModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 232,
+      "file": "src/components/challenge/PotRaffleModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 249,
+      "file": "src/components/challenge/PotRaffleModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSpin",
+      "line": 268,
+      "file": "src/components/challenge/PotRaffleModal.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/challenge/SwapCardModal.jsx",
+      "file": "src/components/challenge/SwapCardModal.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 52,
+      "file": "src/components/challenge/SwapCardModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 56,
+      "file": "src/components/challenge/SwapCardModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 73,
+      "file": "src/components/challenge/SwapCardModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setMySlotIndex",
+      "line": 113,
+      "file": "src/components/challenge/SwapCardModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setTargetUid",
+      "line": 152,
+      "file": "src/components/challenge/SwapCardModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setTargetSlotIndex",
+      "line": 175,
+      "file": "src/components/challenge/SwapCardModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 232,
+      "file": "src/components/challenge/SwapCardModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleConfirmSwap",
+      "line": 240,
+      "file": "src/components/challenge/SwapCardModal.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/common/BgmFloatingCard.jsx",
+      "file": "src/components/common/BgmFloatingCard.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 49,
+      "file": "src/components/common/BgmFloatingCard.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onToggleShuffle",
+      "line": 73,
+      "file": "src/components/common/BgmFloatingCard.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSyncGithub",
+      "line": 87,
+      "file": "src/components/common/BgmFloatingCard.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 98,
+      "file": "src/components/common/BgmFloatingCard.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onTogglePlay",
+      "line": 112,
+      "file": "src/components/common/BgmFloatingCard.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSelectCollection",
+      "line": 159,
+      "file": "src/components/common/BgmFloatingCard.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSearchFilter",
+      "line": 185,
+      "file": "src/components/common/BgmFloatingCard.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSearchFilter",
+      "line": 191,
+      "file": "src/components/common/BgmFloatingCard.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onPlayTrack",
+      "line": 209,
+      "file": "src/components/common/BgmFloatingCard.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/common/BgmPlayer.jsx",
+      "file": "src/components/common/BgmPlayer.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onEnded nextTrack",
+      "line": 495,
+      "file": "src/components/common/BgmPlayer.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onError setIsPlaying",
+      "line": 496,
+      "file": "src/components/common/BgmPlayer.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowFloatingCard",
+      "line": 504,
+      "file": "src/components/common/BgmPlayer.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick togglePlay",
+      "line": 520,
+      "file": "src/components/common/BgmPlayer.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick nextTrack",
+      "line": 533,
+      "file": "src/components/common/BgmPlayer.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowFloatingCard",
+      "line": 542,
+      "file": "src/components/common/BgmPlayer.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseEnter handleVolumeMouseEnter",
+      "line": 556,
+      "file": "src/components/common/BgmPlayer.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseLeave handleVolumeMouseLeave",
+      "line": 557,
+      "file": "src/components/common/BgmPlayer.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick toggleMute",
+      "line": 560,
+      "file": "src/components/common/BgmPlayer.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseEnter handleVolumeMouseEnter",
+      "line": 575,
+      "file": "src/components/common/BgmPlayer.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseLeave handleVolumeMouseLeave",
+      "line": 576,
+      "file": "src/components/common/BgmPlayer.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange handleVolumeChange",
+      "line": 585,
+      "file": "src/components/common/BgmPlayer.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setShowFloatingCard",
+      "line": 601,
+      "file": "src/components/common/BgmPlayer.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSelectCollection handleSelectCollection",
+      "line": 604,
+      "file": "src/components/common/BgmPlayer.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onToggleShuffle handleToggleShuffle",
+      "line": 609,
+      "file": "src/components/common/BgmPlayer.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPlayTrack handlePlaySpecificTrack",
+      "line": 610,
+      "file": "src/components/common/BgmPlayer.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onTogglePlay togglePlay",
+      "line": 611,
+      "file": "src/components/common/BgmPlayer.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSyncGithub handleManualSync",
+      "line": 612,
+      "file": "src/components/common/BgmPlayer.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/common/DiscoverGameModal.jsx",
+      "file": "src/components/common/DiscoverGameModal.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 254,
+      "file": "src/components/common/DiscoverGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedScreenshotIndex",
+      "line": 273,
+      "file": "src/components/common/DiscoverGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedScreenshotIndex",
+      "line": 279,
+      "file": "src/components/common/DiscoverGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handlePrevScreenshot",
+      "line": 296,
+      "file": "src/components/common/DiscoverGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 307,
+      "file": "src/components/common/DiscoverGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleNextScreenshot",
+      "line": 320,
+      "file": "src/components/common/DiscoverGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 336,
+      "file": "src/components/common/DiscoverGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 351,
+      "file": "src/components/common/DiscoverGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowOriginal",
+      "line": 461,
+      "file": "src/components/common/DiscoverGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleTranslate",
+      "line": 471,
+      "file": "src/components/common/DiscoverGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleLoadYouTubeTrailer",
+      "line": 522,
+      "file": "src/components/common/DiscoverGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedScreenshotIndex",
+      "line": 580,
+      "file": "src/components/common/DiscoverGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onAddToWishlist",
+      "line": 618,
+      "file": "src/components/common/DiscoverGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onRegisterFull",
+      "line": 631,
+      "file": "src/components/common/DiscoverGameModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 645,
+      "file": "src/components/common/DiscoverGameModal.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/common/GameMediaModal.jsx",
+      "file": "src/components/common/GameMediaModal.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 151,
+      "file": "src/components/common/GameMediaModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 169,
+      "file": "src/components/common/GameMediaModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick openSteamGridDb",
+      "line": 187,
+      "file": "src/components/common/GameMediaModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onError e.target.src",
+      "line": 205,
+      "file": "src/components/common/GameMediaModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setImageUrl",
+      "line": 225,
+      "file": "src/components/common/GameMediaModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handlePickLocalImage",
+      "line": 235,
+      "file": "src/components/common/GameMediaModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setImageUrl",
+      "line": 267,
+      "file": "src/components/common/GameMediaModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleAutoSearchTheme",
+      "line": 309,
+      "file": "src/components/common/GameMediaModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setThemeUrl",
+      "line": 322,
+      "file": "src/components/common/GameMediaModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setPreviewAudio",
+      "line": 330,
+      "file": "src/components/common/GameMediaModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 363,
+      "file": "src/components/common/GameMediaModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSave",
+      "line": 371,
+      "file": "src/components/common/GameMediaModal.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/common/PatchNotesModal.jsx",
+      "file": "src/components/common/PatchNotesModal.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 81,
+      "file": "src/components/common/PatchNotesModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 105,
+      "file": "src/components/common/PatchNotesModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleUnderstand",
+      "line": 164,
+      "file": "src/components/common/PatchNotesModal.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/common/PlatformIcon.jsx",
+      "file": "src/components/common/PlatformIcon.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onError setHasError",
+      "line": 36,
+      "file": "src/components/common/PlatformIcon.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/common/StartupSplash.jsx",
+      "file": "src/components/common/StartupSplash.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick completeSplash",
+      "line": 74,
+      "file": "src/components/common/StartupSplash.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onEnded completeSplash",
+      "line": 86,
+      "file": "src/components/common/StartupSplash.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onError setVideoAvailable",
+      "line": 87,
+      "file": "src/components/common/StartupSplash.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/common/UpdateModal.jsx",
+      "file": "src/components/common/UpdateModal.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 94,
+      "file": "src/components/common/UpdateModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick window.open",
+      "line": 184,
+      "file": "src/components/common/UpdateModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 200,
+      "file": "src/components/common/UpdateModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleStartDownload",
+      "line": 206,
+      "file": "src/components/common/UpdateModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setDownloadState",
+      "line": 217,
+      "file": "src/components/common/UpdateModal.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/common/YouTubeThemePlayer.jsx",
+      "file": "src/components/common/YouTubeThemePlayer.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick toggleMute",
+      "line": 161,
+      "file": "src/components/common/YouTubeThemePlayer.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange handleVolumeChange",
+      "line": 177,
+      "file": "src/components/common/YouTubeThemePlayer.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick togglePlay",
+      "line": 188,
+      "file": "src/components/common/YouTubeThemePlayer.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onLoad handleIframeLoad",
+      "line": 208,
+      "file": "src/components/common/YouTubeThemePlayer.jsx"
+    },
+    {
+      "kind": "id",
+      "value": "gamervault-yt-player",
+      "line": 206,
+      "file": "src/components/common/YouTubeThemePlayer.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/deals/DealCard.jsx",
+      "file": "src/components/deals/DealCard.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClick",
+      "line": 22,
+      "file": "src/components/deals/DealCard.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onError e.target.src",
+      "line": 33,
+      "file": "src/components/deals/DealCard.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleTrackClick",
+      "line": 62,
+      "file": "src/components/deals/DealCard.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClick",
+      "line": 108,
+      "file": "src/components/deals/DealCard.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/deals/DealDetailModal.jsx",
+      "file": "src/components/deals/DealDetailModal.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 85,
+      "file": "src/components/deals/DealDetailModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 100,
+      "file": "src/components/deals/DealDetailModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleToggleTrack",
+      "line": 274,
+      "file": "src/components/deals/DealDetailModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit handleSaveTarget",
+      "line": 286,
+      "file": "src/components/deals/DealDetailModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setTargetPrice",
+      "line": 296,
+      "file": "src/components/deals/DealDetailModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 327,
+      "file": "src/components/deals/DealDetailModal.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/deals/DealsAppealCard.jsx",
+      "file": "src/components/deals/DealsAppealCard.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseEnter setIsHovered",
+      "line": 15,
+      "file": "src/components/deals/DealsAppealCard.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseLeave setIsHovered",
+      "line": 16,
+      "file": "src/components/deals/DealsAppealCard.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setDismissed",
+      "line": 40,
+      "file": "src/components/deals/DealsAppealCard.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onNavigateToDeals",
+      "line": 53,
+      "file": "src/components/deals/DealsAppealCard.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/deals/DealsRadarView.jsx",
+      "file": "src/components/deals/DealsRadarView.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedDeal",
+      "line": 225,
+      "file": "src/components/deals/DealsRadarView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleToggleTrack",
+      "line": 234,
+      "file": "src/components/deals/DealsRadarView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedDeal",
+      "line": 244,
+      "file": "src/components/deals/DealsRadarView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setViewMode",
+      "line": 266,
+      "file": "src/components/deals/DealsRadarView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setViewMode",
+      "line": 278,
+      "file": "src/components/deals/DealsRadarView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSearchTerm",
+      "line": 297,
+      "file": "src/components/deals/DealsRadarView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSearchTerm",
+      "line": 302,
+      "file": "src/components/deals/DealsRadarView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setFilterMode",
+      "line": 318,
+      "file": "src/components/deals/DealsRadarView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setFilterMode",
+      "line": 331,
+      "file": "src/components/deals/DealsRadarView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSelectedSort",
+      "line": 348,
+      "file": "src/components/deals/DealsRadarView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSelectedPriceRange",
+      "line": 362,
+      "file": "src/components/deals/DealsRadarView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSelectedStore",
+      "line": 379,
+      "file": "src/components/deals/DealsRadarView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setViewMode",
+      "line": 432,
+      "file": "src/components/deals/DealsRadarView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedDeal",
+      "line": 445,
+      "file": "src/components/deals/DealsRadarView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onToggleTrack handleToggleTrack",
+      "line": 446,
+      "file": "src/components/deals/DealsRadarView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handlePageChange",
+      "line": 460,
+      "file": "src/components/deals/DealsRadarView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handlePageChange",
+      "line": 475,
+      "file": "src/components/deals/DealsRadarView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setSelectedDeal",
+      "line": 489,
+      "file": "src/components/deals/DealsRadarView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onTrackChanged loadTracked",
+      "line": 490,
+      "file": "src/components/deals/DealsRadarView.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/guild/GuildView.jsx",
+      "file": "src/components/guild/GuildView.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onAddNewGame",
+      "line": 216,
+      "file": "src/components/guild/GuildView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onGoToProfile",
+      "line": 223,
+      "file": "src/components/guild/GuildView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveFilter",
+      "line": 236,
+      "file": "src/components/guild/GuildView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveFilter",
+      "line": 246,
+      "file": "src/components/guild/GuildView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveFilter",
+      "line": 256,
+      "file": "src/components/guild/GuildView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveFilter",
+      "line": 266,
+      "file": "src/components/guild/GuildView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSearchTerm",
+      "line": 283,
+      "file": "src/components/guild/GuildView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedFriend",
+      "line": 315,
+      "file": "src/components/guild/GuildView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onError e.target.style.display",
+      "line": 328,
+      "file": "src/components/guild/GuildView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedFriend",
+      "line": 339,
+      "file": "src/components/guild/GuildView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedGame",
+      "line": 430,
+      "file": "src/components/guild/GuildView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setRankingFilter",
+      "line": 497,
+      "file": "src/components/guild/GuildView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedFriend",
+      "line": 533,
+      "file": "src/components/guild/GuildView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedFriend",
+      "line": 583,
+      "file": "src/components/guild/GuildView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedFriend",
+      "line": 632,
+      "file": "src/components/guild/GuildView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedFriend",
+      "line": 692,
+      "file": "src/components/guild/GuildView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setSelectedGame",
+      "line": 848,
+      "file": "src/components/guild/GuildView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setSelectedFriend",
+      "line": 858,
+      "file": "src/components/guild/GuildView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSelectGame setSelectedGame",
+      "line": 859,
+      "file": "src/components/guild/GuildView.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/hub/HubCard.jsx",
+      "file": "src/components/hub/HubCard.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onCardClick",
+      "line": 81,
+      "file": "src/components/hub/HubCard.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onError e.target.onerror",
+      "line": 92,
+      "file": "src/components/hub/HubCard.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleLaunchClick",
+      "line": 156,
+      "file": "src/components/hub/HubCard.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCustomizeClick",
+      "line": 177,
+      "file": "src/components/hub/HubCard.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onHideGame",
+      "line": 188,
+      "file": "src/components/hub/HubCard.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/hub/HubFinishModal.jsx",
+      "file": "src/components/hub/HubFinishModal.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 59,
+      "file": "src/components/hub/HubFinishModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 78,
+      "file": "src/components/hub/HubFinishModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit handleSubmit",
+      "line": 107,
+      "file": "src/components/hub/HubFinishModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setRating",
+      "line": 125,
+      "file": "src/components/hub/HubFinishModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setPlaytime",
+      "line": 142,
+      "file": "src/components/hub/HubFinishModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setDateFinished",
+      "line": 159,
+      "file": "src/components/hub/HubFinishModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setNotes",
+      "line": 174,
+      "file": "src/components/hub/HubFinishModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 183,
+      "file": "src/components/hub/HubFinishModal.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/hub/HubFolderModal.jsx",
+      "file": "src/components/hub/HubFolderModal.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 50,
+      "file": "src/components/hub/HubFolderModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 66,
+      "file": "src/components/hub/HubFolderModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setFolderPath",
+      "line": 83,
+      "file": "src/components/hub/HubFolderModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleBrowseFolder",
+      "line": 89,
+      "file": "src/components/hub/HubFolderModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleResetDefault",
+      "line": 121,
+      "file": "src/components/hub/HubFolderModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 131,
+      "file": "src/components/hub/HubFolderModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSave",
+      "line": 138,
+      "file": "src/components/hub/HubFolderModal.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/hub/HubHiddenModal.jsx",
+      "file": "src/components/hub/HubHiddenModal.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 13,
+      "file": "src/components/hub/HubHiddenModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 32,
+      "file": "src/components/hub/HubHiddenModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onUnhideGame",
+      "line": 81,
+      "file": "src/components/hub/HubHiddenModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 100,
+      "file": "src/components/hub/HubHiddenModal.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/hub/HubView.jsx",
+      "file": "src/components/hub/HubView.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleAddManualGame",
+      "line": 409,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleScanAll",
+      "line": 418,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedPlatformFilter",
+      "line": 431,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedPlatformFilter",
+      "line": 449,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setIsViewingHiddenModal",
+      "line": 468,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSearchTerm",
+      "line": 490,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setViewMode",
+      "line": 505,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setViewMode",
+      "line": 518,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onLaunch handleLaunchGame",
+      "line": 550,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onHideGame handleHideGame",
+      "line": 551,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCustomizeMedia setCustomizingMediaGame",
+      "line": 552,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCardClick setSelectedExpandedGame",
+      "line": 555,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick toggleCollapse",
+      "line": 597,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 622,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setFolderModalPlatform",
+      "line": 624,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleScanPlatform",
+      "line": 632,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick toggleCollapse",
+      "line": 642,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onLaunch handleLaunchGame",
+      "line": 667,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onHideGame handleHideGame",
+      "line": 668,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCustomizeMedia setCustomizingMediaGame",
+      "line": 669,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCardClick setSelectedExpandedGame",
+      "line": 672,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setFolderModalPlatform",
+      "line": 701,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setFolderModalPlatform",
+      "line": 721,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPathUpdated handlePathUpdated",
+      "line": 722,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setFinishModalGame",
+      "line": 732,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onConfirm handleConfirmFinish",
+      "line": 733,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setSelectedExpandedGame",
+      "line": 741,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onLaunch handleLaunchGame",
+      "line": 742,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onFinish const",
+      "line": 743,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onDrop const",
+      "line": 748,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onEdit const",
+      "line": 753,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setCustomizingMediaGame",
+      "line": 780,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSave handleSaveMedia",
+      "line": 781,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onUnhideGame handleUnhideGame",
+      "line": 789,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setIsViewingHiddenModal",
+      "line": 790,
+      "file": "src/components/hub/HubView.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/layout/Navbar.jsx",
+      "file": "src/components/layout/Navbar.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onLogout",
+      "line": 26,
+      "file": "src/components/layout/Navbar.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveTab",
+      "line": 74,
+      "file": "src/components/layout/Navbar.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/layout/SettingsModal.jsx",
+      "file": "src/components/layout/SettingsModal.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 207,
+      "file": "src/components/layout/SettingsModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 226,
+      "file": "src/components/layout/SettingsModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleToggle",
+      "line": 256,
+      "file": "src/components/layout/SettingsModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleToggle",
+      "line": 287,
+      "file": "src/components/layout/SettingsModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleToggle",
+      "line": 314,
+      "file": "src/components/layout/SettingsModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleToggle",
+      "line": 350,
+      "file": "src/components/layout/SettingsModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setRecordingTarget",
+      "line": 379,
+      "file": "src/components/layout/SettingsModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSettings",
+      "line": 399,
+      "file": "src/components/layout/SettingsModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setRecordingTarget",
+      "line": 432,
+      "file": "src/components/layout/SettingsModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSettings",
+      "line": 452,
+      "file": "src/components/layout/SettingsModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSettings",
+      "line": 494,
+      "file": "src/components/layout/SettingsModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCheckUpdateClick",
+      "line": 530,
+      "file": "src/components/layout/SettingsModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 579,
+      "file": "src/components/layout/SettingsModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSave",
+      "line": 587,
+      "file": "src/components/layout/SettingsModal.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/layout/ThemeSelector.jsx",
+      "file": "src/components/layout/ThemeSelector.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setIsOpen",
+      "line": 56,
+      "file": "src/components/layout/ThemeSelector.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSelectTheme",
+      "line": 95,
+      "file": "src/components/layout/ThemeSelector.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/layout/TitleBar.jsx",
+      "file": "src/components/layout/TitleBar.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleManualCheck",
+      "line": 48,
+      "file": "src/components/layout/TitleBar.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onStopActiveCast",
+      "line": 70,
+      "file": "src/components/layout/TitleBar.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onOpenUpdateModal",
+      "line": 82,
+      "file": "src/components/layout/TitleBar.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onOpenSettings",
+      "line": 95,
+      "file": "src/components/layout/TitleBar.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleMinimize",
+      "line": 108,
+      "file": "src/components/layout/TitleBar.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleMaximize",
+      "line": 115,
+      "file": "src/components/layout/TitleBar.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleClose",
+      "line": 122,
+      "file": "src/components/layout/TitleBar.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/overlay/InGameOverlay.jsx",
+      "file": "src/components/overlay/InGameOverlay.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleStopLiveFromOverlay",
+      "line": 517,
+      "file": "src/components/overlay/InGameOverlay.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleStartLiveFromOverlay",
+      "line": 529,
+      "file": "src/components/overlay/InGameOverlay.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick toggleSection",
+      "line": 551,
+      "file": "src/components/overlay/InGameOverlay.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick toggleSection",
+      "line": 567,
+      "file": "src/components/overlay/InGameOverlay.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleHideOverlay",
+      "line": 588,
+      "file": "src/components/overlay/InGameOverlay.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleReturnFocusToGame",
+      "line": 625,
+      "file": "src/components/overlay/InGameOverlay.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick insertNoteSnippet",
+      "line": 640,
+      "file": "src/components/overlay/InGameOverlay.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick insertNoteSnippet",
+      "line": 647,
+      "file": "src/components/overlay/InGameOverlay.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick insertNoteSnippet",
+      "line": 654,
+      "file": "src/components/overlay/InGameOverlay.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick insertNoteSnippet",
+      "line": 661,
+      "file": "src/components/overlay/InGameOverlay.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange handleNotesChange",
+      "line": 670,
+      "file": "src/components/overlay/InGameOverlay.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleReturnFocusToGame",
+      "line": 700,
+      "file": "src/components/overlay/InGameOverlay.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setGuideQuery",
+      "line": 717,
+      "file": "src/components/overlay/InGameOverlay.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveGuideCategory",
+      "line": 727,
+      "file": "src/components/overlay/InGameOverlay.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveGuideCategory",
+      "line": 737,
+      "file": "src/components/overlay/InGameOverlay.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveGuideCategory",
+      "line": 747,
+      "file": "src/components/overlay/InGameOverlay.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveGuideCategory",
+      "line": 757,
+      "file": "src/components/overlay/InGameOverlay.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCopyCode",
+      "line": 798,
+      "file": "src/components/overlay/InGameOverlay.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick insertNoteSnippet",
+      "line": 817,
+      "file": "src/components/overlay/InGameOverlay.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/profile/FriendProfileModal.jsx",
+      "file": "src/components/profile/FriendProfileModal.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 98,
+      "file": "src/components/profile/FriendProfileModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 115,
+      "file": "src/components/profile/FriendProfileModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onError e.target.style.display",
+      "line": 154,
+      "file": "src/components/profile/FriendProfileModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCopyId",
+      "line": 189,
+      "file": "src/components/profile/FriendProfileModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveTab",
+      "line": 209,
+      "file": "src/components/profile/FriendProfileModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveTab",
+      "line": 221,
+      "file": "src/components/profile/FriendProfileModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSelectGame",
+      "line": 277,
+      "file": "src/components/profile/FriendProfileModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSelectGame",
+      "line": 338,
+      "file": "src/components/profile/FriendProfileModal.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/profile/ProfileView.jsx",
+      "file": "src/components/profile/ProfileView.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveTab",
+      "line": 246,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onError e.target.style.display",
+      "line": 267,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCopyPilotId",
+      "line": 301,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveTab",
+      "line": 327,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveTab",
+      "line": 339,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveTab",
+      "line": 351,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveTab",
+      "line": 363,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setEditingShowcase",
+      "line": 396,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setEditingShowcase",
+      "line": 417,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setEditingShowcase",
+      "line": 448,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleDeleteShowcase",
+      "line": 458,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit handleAddFriend",
+      "line": 598,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setFriendPilotId",
+      "line": 607,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedFriendId",
+      "line": 660,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedFriendId",
+      "line": 679,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleRemoveFriend",
+      "line": 689,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit handleSaveProfile",
+      "line": 710,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setNickname",
+      "line": 748,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setBio",
+      "line": 762,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onError e.target.style.display",
+      "line": 781,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setCustomAvatarUrl",
+      "line": 791,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setBannerTheme",
+      "line": 815,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setCustomBannerUrl",
+      "line": 844,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setAccentColor",
+      "line": 879,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange const",
+      "line": 903,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setAccentColor",
+      "line": 928,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSave handleSaveShowcase",
+      "line": 999,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setIsCreatingShowcase",
+      "line": 1000,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setSelectedFriendId",
+      "line": 1011,
+      "file": "src/components/profile/ProfileView.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/profile/ShowcaseEditModal.jsx",
+      "file": "src/components/profile/ShowcaseEditModal.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 163,
+      "file": "src/components/profile/ShowcaseEditModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit handleSave",
+      "line": 171,
+      "file": "src/components/profile/ShowcaseEditModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setTitle",
+      "line": 181,
+      "file": "src/components/profile/ShowcaseEditModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setTitle",
+      "line": 193,
+      "file": "src/components/profile/ShowcaseEditModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setDescription",
+      "line": 210,
+      "file": "src/components/profile/ShowcaseEditModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setIsAddingCustom",
+      "line": 224,
+      "file": "src/components/profile/ShowcaseEditModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setCustomGameTitle",
+      "line": 240,
+      "file": "src/components/profile/ShowcaseEditModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setCustomGameCover",
+      "line": 247,
+      "file": "src/components/profile/ShowcaseEditModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setCustomGameNote",
+      "line": 255,
+      "file": "src/components/profile/ShowcaseEditModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setIsAddingCustom",
+      "line": 261,
+      "file": "src/components/profile/ShowcaseEditModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleAddCustomGame",
+      "line": 268,
+      "file": "src/components/profile/ShowcaseEditModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange handleUpdateNote",
+      "line": 305,
+      "file": "src/components/profile/ShowcaseEditModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleRemoveGame",
+      "line": 313,
+      "file": "src/components/profile/ShowcaseEditModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSourceMode",
+      "line": 332,
+      "file": "src/components/profile/ShowcaseEditModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSourceMode",
+      "line": 345,
+      "file": "src/components/profile/ShowcaseEditModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSearchQuery",
+      "line": 364,
+      "file": "src/components/profile/ShowcaseEditModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSourceMode",
+      "line": 381,
+      "file": "src/components/profile/ShowcaseEditModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleAddGame",
+      "line": 396,
+      "file": "src/components/profile/ShowcaseEditModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSourceMode",
+      "line": 429,
+      "file": "src/components/profile/ShowcaseEditModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleAddGame",
+      "line": 459,
+      "file": "src/components/profile/ShowcaseEditModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 510,
+      "file": "src/components/profile/ShowcaseEditModal.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/roulette/LargaDeFrescuraView.jsx",
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setMode",
+      "line": 471,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setMode",
+      "line": 482,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSpinRoulette",
+      "line": 524,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick startTournament",
+      "line": 578,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedGameForModal",
+      "line": 585,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSelectTournamentWinner",
+      "line": 613,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSelectTournamentWinner",
+      "line": 629,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSelectTournamentWinner",
+      "line": 651,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick startTournament",
+      "line": 685,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick clearRouletteItems",
+      "line": 714,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowHubModal",
+      "line": 727,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowBacklogModal",
+      "line": 734,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleImportChallengeGames",
+      "line": 745,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit handleSearchRawg",
+      "line": 755,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSearchQuery",
+      "line": 759,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick addRouletteItem",
+      "line": 784,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick removeRouletteItem",
+      "line": 817,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedGameForModal",
+      "line": 859,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick removeRouletteItem",
+      "line": 870,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setWinnerGame",
+      "line": 882,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowHubModal",
+      "line": 901,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick const",
+      "line": 921,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedHubIds",
+      "line": 945,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowHubModal",
+      "line": 955,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleConfirmHubImport",
+      "line": 961,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowBacklogModal",
+      "line": 982,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick const",
+      "line": 1002,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedBacklogIds",
+      "line": 1026,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowBacklogModal",
+      "line": 1036,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleConfirmBacklogImport",
+      "line": 1042,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setSelectedGameForModal",
+      "line": 1060,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onAddToWishlist onDirectAddWishlist",
+      "line": 1061,
+      "file": "src/components/roulette/LargaDeFrescuraView.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/stats/StatsView.jsx",
+      "file": "src/components/stats/StatsView.jsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/vault/GameCard.jsx",
+      "file": "src/components/vault/GameCard.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClick",
+      "line": 42,
+      "file": "src/components/vault/GameCard.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/vault/GameExpandedModal.jsx",
+      "file": "src/components/vault/GameExpandedModal.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 153,
+      "file": "src/components/vault/GameExpandedModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedScreenshotIndex",
+      "line": 175,
+      "file": "src/components/vault/GameExpandedModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedScreenshotIndex",
+      "line": 181,
+      "file": "src/components/vault/GameExpandedModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handlePrevScreenshot",
+      "line": 198,
+      "file": "src/components/vault/GameExpandedModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 209,
+      "file": "src/components/vault/GameExpandedModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleNextScreenshot",
+      "line": 222,
+      "file": "src/components/vault/GameExpandedModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 242,
+      "file": "src/components/vault/GameExpandedModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 262,
+      "file": "src/components/vault/GameExpandedModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onLaunch",
+      "line": 313,
+      "file": "src/components/vault/GameExpandedModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedScreenshotIndex",
+      "line": 437,
+      "file": "src/components/vault/GameExpandedModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onDelete",
+      "line": 475,
+      "file": "src/components/vault/GameExpandedModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 490,
+      "file": "src/components/vault/GameExpandedModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 503,
+      "file": "src/components/vault/GameExpandedModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 516,
+      "file": "src/components/vault/GameExpandedModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowMediaModal",
+      "line": 533,
+      "file": "src/components/vault/GameExpandedModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 542,
+      "file": "src/components/vault/GameExpandedModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setShowMediaModal",
+      "line": 560,
+      "file": "src/components/vault/GameExpandedModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSave onEdit",
+      "line": 561,
+      "file": "src/components/vault/GameExpandedModal.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/vault/VaultView.jsx",
+      "file": "src/components/vault/VaultView.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setStatusFilter",
+      "line": 243,
+      "file": "src/components/vault/VaultView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSearchTerm",
+      "line": 264,
+      "file": "src/components/vault/VaultView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSortBy",
+      "line": 274,
+      "file": "src/components/vault/VaultView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick toggleSortOrder",
+      "line": 284,
+      "file": "src/components/vault/VaultView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onAddGameClick",
+      "line": 294,
+      "file": "src/components/vault/VaultView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick toggleYearCollapse",
+      "line": 317,
+      "file": "src/components/vault/VaultView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedGame",
+      "line": 392,
+      "file": "src/components/vault/VaultView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedGame",
+      "line": 451,
+      "file": "src/components/vault/VaultView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onAddGameClick",
+      "line": 472,
+      "file": "src/components/vault/VaultView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setSelectedGame",
+      "line": 485,
+      "file": "src/components/vault/VaultView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onEdit setSelectedGame",
+      "line": 486,
+      "file": "src/components/vault/VaultView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onDelete onDeleteGame",
+      "line": 490,
+      "file": "src/components/vault/VaultView.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/vaultcast/VaultCastFloatingWindow.jsx",
+      "file": "src/components/vaultcast/VaultCastFloatingWindow.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseDown handleMouseDownHeader",
+      "line": 297,
+      "file": "src/components/vaultcast/VaultCastFloatingWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowPresetsMenu",
+      "line": 334,
+      "file": "src/components/vaultcast/VaultCastFloatingWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick applySizePreset",
+      "line": 348,
+      "file": "src/components/vaultcast/VaultCastFloatingWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick applySizePreset",
+      "line": 355,
+      "file": "src/components/vaultcast/VaultCastFloatingWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick applySizePreset",
+      "line": 362,
+      "file": "src/components/vaultcast/VaultCastFloatingWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick applySizePreset",
+      "line": 369,
+      "file": "src/components/vaultcast/VaultCastFloatingWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleToggleFullscreen",
+      "line": 381,
+      "file": "src/components/vaultcast/VaultCastFloatingWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onExpandModal",
+      "line": 390,
+      "file": "src/components/vaultcast/VaultCastFloatingWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onStopBroadcast",
+      "line": 400,
+      "file": "src/components/vaultcast/VaultCastFloatingWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onCopyDiscord",
+      "line": 465,
+      "file": "src/components/vaultcast/VaultCastFloatingWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onCopyDirectLink",
+      "line": 474,
+      "file": "src/components/vaultcast/VaultCastFloatingWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSwitchSource",
+      "line": 486,
+      "file": "src/components/vaultcast/VaultCastFloatingWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onToggleMonitorAudio",
+      "line": 495,
+      "file": "src/components/vaultcast/VaultCastFloatingWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onStopBroadcast",
+      "line": 508,
+      "file": "src/components/vaultcast/VaultCastFloatingWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setIsMuted",
+      "line": 527,
+      "file": "src/components/vaultcast/VaultCastFloatingWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange const",
+      "line": 544,
+      "file": "src/components/vaultcast/VaultCastFloatingWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onStopWatching",
+      "line": 559,
+      "file": "src/components/vaultcast/VaultCastFloatingWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseDown handleMouseDownResize",
+      "line": 579,
+      "file": "src/components/vaultcast/VaultCastFloatingWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseDown handleMouseDownResize",
+      "line": 584,
+      "file": "src/components/vaultcast/VaultCastFloatingWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseDown handleMouseDownResize",
+      "line": 589,
+      "file": "src/components/vaultcast/VaultCastFloatingWindow.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/vaultcast/VaultCastModal.jsx",
+      "file": "src/components/vaultcast/VaultCastModal.jsx",
+      "line": 1
+    },
+    {
+      "kind": "field",
+      "value": "audioMode",
+      "line": 1631,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "field",
+      "value": "audioMode",
+      "line": 1651,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "field",
+      "value": "audioMode",
+      "line": 1670,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setIsDetached",
+      "line": 963,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleStopBroadcast",
+      "line": 976,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onToggleMonitorAudio setMonitorAudio",
+      "line": 1014,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCopyDiscord handleCopyDiscordInvite",
+      "line": 1015,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCopyDirectLink handleCopyDirectLink",
+      "line": 1017,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSwitchSource detachedWindow.close",
+      "line": 1019,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onStopBroadcast handleStopBroadcast",
+      "line": 1028,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onStopWatching setWatchingCast",
+      "line": 1035,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onExpandModal detachedWindow.close",
+      "line": 1042,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose detachedWindow.close",
+      "line": 1049,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveTab",
+      "line": 1106,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveTab",
+      "line": 1118,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleDetachWindow",
+      "line": 1136,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleClose",
+      "line": 1146,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setIsSwitchingSource",
+      "line": 1175,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSwitchSource",
+      "line": 1186,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCopyDiscordInvite",
+      "line": 1272,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setIsSwitchingSource",
+      "line": 1290,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setMonitorAudio",
+      "line": 1303,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowImageControls",
+      "line": 1317,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCopyDirectLink",
+      "line": 1331,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleStopBroadcast",
+      "line": 1341,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowImageControls",
+      "line": 1361,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick applyPreset",
+      "line": 1372,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick applyPreset",
+      "line": 1382,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick applyPreset",
+      "line": 1392,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setBrightness",
+      "line": 1417,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setContrast",
+      "line": 1433,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSaturation",
+      "line": 1449,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSourceType",
+      "line": 1465,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSourceType",
+      "line": 1477,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick loadSources",
+      "line": 1490,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedSource",
+      "line": 1520,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setStreamTitle",
+      "line": 1584,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange const",
+      "line": 1598,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setTargetFps",
+      "line": 1614,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setAudioMode",
+      "line": 1636,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setAudioMode",
+      "line": 1656,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setAudioMode",
+      "line": 1675,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleStartBroadcast",
+      "line": 1694,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setWatchingCast",
+      "line": 1718,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleDetachWindow",
+      "line": 1742,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setWatchingCast",
+      "line": 1751,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleDetachWindow",
+      "line": 1766,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setWatchingCast",
+      "line": 1773,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveTab",
+      "line": 1848,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setWatchingCast",
+      "line": 1887,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick navigator.clipboard.writeText",
+      "line": 1930,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setResolution",
+      "line": 1951,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setResolution",
+      "line": 1962,
+      "file": "src/components/vaultcast/VaultCastModal.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/vaultcast/VaultCastStandaloneWindow.jsx",
+      "file": "src/components/vaultcast/VaultCastStandaloneWindow.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleToggleAlwaysOnTop",
+      "line": 299,
+      "file": "src/components/vaultcast/VaultCastStandaloneWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleRestoreToApp",
+      "line": 312,
+      "file": "src/components/vaultcast/VaultCastStandaloneWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setFilterPreset",
+      "line": 355,
+      "file": "src/components/vaultcast/VaultCastStandaloneWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleToggleMute",
+      "line": 380,
+      "file": "src/components/vaultcast/VaultCastStandaloneWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange handleVolumeChange",
+      "line": 397,
+      "file": "src/components/vaultcast/VaultCastStandaloneWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleApplyPreset",
+      "line": 413,
+      "file": "src/components/vaultcast/VaultCastStandaloneWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowFilters",
+      "line": 430,
+      "file": "src/components/vaultcast/VaultCastStandaloneWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCopyDiscordInvite",
+      "line": 439,
+      "file": "src/components/vaultcast/VaultCastStandaloneWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSwitchSource",
+      "line": 453,
+      "file": "src/components/vaultcast/VaultCastStandaloneWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleToggleFullscreen",
+      "line": 463,
+      "file": "src/components/vaultcast/VaultCastStandaloneWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleStopBroadcast",
+      "line": 473,
+      "file": "src/components/vaultcast/VaultCastStandaloneWindow.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleStopWatching",
+      "line": 482,
+      "file": "src/components/vaultcast/VaultCastStandaloneWindow.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/vaultlive/VaultLiveView.jsx",
+      "file": "src/components/vaultlive/VaultLiveView.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onOpenVaultCast",
+      "line": 102,
+      "file": "src/components/vaultlive/VaultLiveView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setIsViGEmModalOpen",
+      "line": 111,
+      "file": "src/components/vaultlive/VaultLiveView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveSubTab",
+      "line": 129,
+      "file": "src/components/vaultlive/VaultLiveView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit handleJoinCoop",
+      "line": 180,
+      "file": "src/components/vaultlive/VaultLiveView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setGuestRoomCode",
+      "line": 186,
+      "file": "src/components/vaultlive/VaultLiveView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onOpenVaultCast",
+      "line": 215,
+      "file": "src/components/vaultlive/VaultLiveView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onOpenVaultCast",
+      "line": 280,
+      "file": "src/components/vaultlive/VaultLiveView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onOpenVaultCast",
+      "line": 307,
+      "file": "src/components/vaultlive/VaultLiveView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveSubTab",
+      "line": 316,
+      "file": "src/components/vaultlive/VaultLiveView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onGoToTester setActiveSubTab",
+      "line": 335,
+      "file": "src/components/vaultlive/VaultLiveView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onOpenViGEmGuide setIsViGEmModalOpen",
+      "line": 345,
+      "file": "src/components/vaultlive/VaultLiveView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setIsViGEmModalOpen",
+      "line": 359,
+      "file": "src/components/vaultlive/VaultLiveView.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/vaultplay/GamepadVisualizerHUD.jsx",
+      "file": "src/components/vaultplay/GamepadVisualizerHUD.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setActivePadIndex",
+      "line": 138,
+      "file": "src/components/vaultplay/GamepadVisualizerHUD.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleTestRumble",
+      "line": 152,
+      "file": "src/components/vaultplay/GamepadVisualizerHUD.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setDeadzone",
+      "line": 362,
+      "file": "src/components/vaultplay/GamepadVisualizerHUD.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/vaultplay/VaultPlayGuestPanel.jsx",
+      "file": "src/components/vaultplay/VaultPlayGuestPanel.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onGoToTester",
+      "line": 310,
+      "file": "src/components/vaultplay/VaultPlayGuestPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit handleJoin",
+      "line": 318,
+      "file": "src/components/vaultplay/VaultPlayGuestPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setRoomCode",
+      "line": 328,
+      "file": "src/components/vaultplay/VaultPlayGuestPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick toggleFullscreen",
+      "line": 379,
+      "file": "src/components/vaultplay/VaultPlayGuestPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setKeyboardFallback",
+      "line": 389,
+      "file": "src/components/vaultplay/VaultPlayGuestPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleDisconnect",
+      "line": 411,
+      "file": "src/components/vaultplay/VaultPlayGuestPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick toggleFullscreen",
+      "line": 433,
+      "file": "src/components/vaultplay/VaultPlayGuestPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowFullscreenBanner",
+      "line": 440,
+      "file": "src/components/vaultplay/VaultPlayGuestPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onDoubleClick toggleFullscreen",
+      "line": 451,
+      "file": "src/components/vaultplay/VaultPlayGuestPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setIsMuted",
+      "line": 483,
+      "file": "src/components/vaultplay/VaultPlayGuestPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick toggleFullscreen",
+      "line": 492,
+      "file": "src/components/vaultplay/VaultPlayGuestPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleDisconnect",
+      "line": 502,
+      "file": "src/components/vaultplay/VaultPlayGuestPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setIsMuted",
+      "line": 524,
+      "file": "src/components/vaultplay/VaultPlayGuestPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick toggleFullscreen",
+      "line": 533,
+      "file": "src/components/vaultplay/VaultPlayGuestPanel.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/vaultplay/VaultPlayHostPanel.jsx",
+      "file": "src/components/vaultplay/VaultPlayHostPanel.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onOpenViGEmGuide",
+      "line": 406,
+      "file": "src/components/vaultplay/VaultPlayHostPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick loadWindowSources",
+      "line": 427,
+      "file": "src/components/vaultplay/VaultPlayHostPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSourceType",
+      "line": 440,
+      "file": "src/components/vaultplay/VaultPlayHostPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSourceType",
+      "line": 453,
+      "file": "src/components/vaultplay/VaultPlayHostPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSourceType",
+      "line": 466,
+      "file": "src/components/vaultplay/VaultPlayHostPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedSource",
+      "line": 490,
+      "file": "src/components/vaultplay/VaultPlayHostPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedHubGame",
+      "line": 528,
+      "file": "src/components/vaultplay/VaultPlayHostPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSelectedSource",
+      "line": 571,
+      "file": "src/components/vaultplay/VaultPlayHostPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setResolution",
+      "line": 600,
+      "file": "src/components/vaultplay/VaultPlayHostPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setFps",
+      "line": 613,
+      "file": "src/components/vaultplay/VaultPlayHostPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setAudioMode",
+      "line": 626,
+      "file": "src/components/vaultplay/VaultPlayHostPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setBlockKeyboard",
+      "line": 654,
+      "file": "src/components/vaultplay/VaultPlayHostPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleStartSession",
+      "line": 662,
+      "file": "src/components/vaultplay/VaultPlayHostPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleEndSession",
+      "line": 757,
+      "file": "src/components/vaultplay/VaultPlayHostPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCopyInvite",
+      "line": 792,
+      "file": "src/components/vaultplay/VaultPlayHostPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCopyInvite",
+      "line": 804,
+      "file": "src/components/vaultplay/VaultPlayHostPanel.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleKickSlot",
+      "line": 841,
+      "file": "src/components/vaultplay/VaultPlayHostPanel.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/vaultplay/VaultPlayView.jsx",
+      "file": "src/components/vaultplay/VaultPlayView.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setIsViGEmModalOpen",
+      "line": 70,
+      "file": "src/components/vaultplay/VaultPlayView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveSubTab",
+      "line": 86,
+      "file": "src/components/vaultplay/VaultPlayView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onOpenViGEmGuide setIsViGEmModalOpen",
+      "line": 108,
+      "file": "src/components/vaultplay/VaultPlayView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onGoToTester setActiveSubTab",
+      "line": 119,
+      "file": "src/components/vaultplay/VaultPlayView.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setIsViGEmModalOpen",
+      "line": 130,
+      "file": "src/components/vaultplay/VaultPlayView.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/vaultplay/ViGEmBusModal.jsx",
+      "file": "src/components/vaultplay/ViGEmBusModal.jsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 27,
+      "file": "src/components/vaultplay/ViGEmBusModal.jsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 99,
+      "file": "src/components/vaultplay/ViGEmBusModal.jsx"
+    },
+    {
+      "kind": "file",
+      "value": "src/config/firebase.js",
+      "file": "src/config/firebase.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/config/rawg.js",
+      "file": "src/config/rawg.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/index.css",
+      "file": "src/index.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/main.jsx",
+      "file": "src/main.jsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/bgmService.js",
+      "file": "src/services/bgmService.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/challengeService.js",
+      "file": "src/services/challengeService.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/dealTrackerService.js",
+      "file": "src/services/dealTrackerService.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/detachedWindowService.js",
+      "file": "src/services/detachedWindowService.js",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "about:blank",
+      "line": 85,
+      "file": "src/services/detachedWindowService.js"
+    },
+    {
+      "kind": "file",
+      "value": "src/services/driveUtils.js",
+      "file": "src/services/driveUtils.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/gamesService.js",
+      "file": "src/services/gamesService.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/guildService.js",
+      "file": "src/services/guildService.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/hubService.js",
+      "file": "src/services/hubService.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/itadService.js",
+      "file": "src/services/itadService.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/livekitService.js",
+      "file": "src/services/livekitService.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/profileService.js",
+      "file": "src/services/profileService.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/rouletteStorageService.js",
+      "file": "src/services/rouletteStorageService.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/themeService.js",
+      "file": "src/services/themeService.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/translationService.js",
+      "file": "src/services/translationService.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/updateService.js",
+      "file": "src/services/updateService.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/vaultCastAudioService.js",
+      "file": "src/services/vaultCastAudioService.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/vaultCastService.js",
+      "file": "src/services/vaultCastService.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/vaultCastWebRTC.js",
+      "file": "src/services/vaultCastWebRTC.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/vaultPlayService.js",
+      "file": "src/services/vaultPlayService.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/services/youtubeService.js",
+      "file": "src/services/youtubeService.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/utils/gamepadManager.js",
+      "file": "src/utils/gamepadManager.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/utils/gameUtils.js",
+      "file": "src/utils/gameUtils.js",
+      "line": 1
+    }
+  ]
+}

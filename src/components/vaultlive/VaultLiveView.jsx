@@ -70,10 +70,10 @@ export default function VaultLiveView({
   return (
     <div className="w-full flex flex-col gap-6 animate-page-enter">
       {/* Hero Header Estilo Gamer HUD */}
-      <div className="relative p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-surface-low via-surface-default to-surface-low border border-border shadow-[0_16px_50px_rgba(0,0,0,0.6)] overflow-hidden">
+      <div className="relative p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-surface-low via-surface-default to-surface-low  shadow-[0_16px_50px_rgba(0,0,0,0.6)] overflow-hidden">
         {/* Glows Decorativos de Fundo */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-accent-bright/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-        <div className="absolute bottom-0 left-1/3 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="hero-motion-pattern" />
+        <div className="hero-motion-pattern" />
 
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
@@ -100,7 +100,7 @@ export default function VaultLiveView({
             <button
               type="button"
               onClick={() => onOpenVaultCast?.()}
-              className="flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-black font-gamer font-extrabold text-xs tracking-wider transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] active-press cursor-pointer whitespace-nowrap"
+              className="flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-black font-gamer font-extrabold text-xs tracking-wider transition-colors shadow-[0_0_20px_rgba(16,185,129,0.3)] active-press cursor-pointer whitespace-nowrap"
             >
               <Radio className="w-4 h-4 animate-pulse" />
               <span>Iniciar Transmissão</span>
@@ -109,7 +109,7 @@ export default function VaultLiveView({
             <button
               type="button"
               onClick={() => setIsViGEmModalOpen(true)}
-              className="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-surface-high hover:bg-surface-higher border border-border text-xs font-gamer font-bold text-zinc-200 transition-all active-press cursor-pointer whitespace-nowrap justify-center"
+              className="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-surface-high hover:bg-surface-higher  text-xs font-gamer font-bold text-zinc-200 transition-colors active-press cursor-pointer whitespace-nowrap justify-center"
               title="Informações sobre o driver de controle virtual"
             >
               <ShieldCheck className="w-4 h-4 text-accent-bright" />
@@ -134,10 +134,10 @@ export default function VaultLiveView({
                     setActiveSubTab(tab.id);
                   }
                 }}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-gamer font-bold tracking-wide transition-all whitespace-nowrap active-press cursor-pointer ${
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-gamer font-bold tracking-wide transition-colors whitespace-nowrap active-press cursor-pointer ${
                   isActive
                     ? 'bg-accent-bright text-black shadow-[0_0_16px_var(--accent-glow)]'
-                    : 'bg-surface/80 hover:bg-surface-high text-zinc-300 border border-border/60 hover:border-white/10'
+                    : 'bg-surface/80 hover:bg-surface-high text-zinc-300  hover:border-white/10'
                 }`}
               >
                 <Icon className={`w-4 h-4 ${isActive ? 'text-black' : 'text-zinc-400'}`} />
@@ -156,7 +156,7 @@ export default function VaultLiveView({
         {activeSubTab === 'home' && (
           <div className="w-full space-y-6">
             {/* Bloco de Entrada Rápida no VaultPlay Together via Código */}
-            <div className="p-6 rounded-3xl bg-gradient-to-r from-surface-default via-surface-high to-surface-default border border-border shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6">
+            <div className="p-6 rounded-3xl bg-gradient-to-r from-surface-default via-surface-high to-surface-default  shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6">
               <div className="flex items-center gap-4">
                 <div className="p-3.5 rounded-2xl bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 shrink-0">
                   <Gamepad2 className="w-6 h-6" />
@@ -184,12 +184,12 @@ export default function VaultLiveView({
                   placeholder="VP-XXXX"
                   value={guestRoomCode}
                   onChange={(e) => setGuestRoomCode(e.target.value.toUpperCase())}
-                  className="w-36 text-center py-2.5 px-3 rounded-xl bg-surface-low border border-border focus:border-cyan-400 text-sm font-gamer font-extrabold tracking-widest text-white uppercase transition-all"
+                  className="w-36 text-center py-2.5 px-3 rounded-xl bg-surface-low  focus:border-cyan-400 text-sm font-gamer font-extrabold tracking-widest text-white uppercase transition-colors"
                 />
                 <button
                   type="submit"
                   disabled={!guestRoomCode.trim()}
-                  className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-gamer font-extrabold text-xs tracking-wider transition-all shadow-[0_0_15px_rgba(6,182,212,0.3)] active-press cursor-pointer disabled:opacity-50 whitespace-nowrap"
+                  className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-gamer font-extrabold text-xs tracking-wider transition-colors shadow-[0_0_15px_rgba(6,182,212,0.3)] active-press cursor-pointer disabled:opacity-50 whitespace-nowrap"
                 >
                   <Zap className="w-3.5 h-3.5" />
                   <span>Conectar e Jogar</span>
@@ -213,7 +213,7 @@ export default function VaultLiveView({
                 <button
                   type="button"
                   onClick={() => onOpenVaultCast?.()}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface hover:bg-surface-high border border-border text-xs font-mono text-accent-bright transition-all active-press cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface hover:bg-surface-high  text-xs font-mono text-accent-bright transition-colors active-press cursor-pointer"
                 >
                   <MonitorPlay className="w-3.5 h-3.5" />
                   <span>Abrir Minha Live</span>
@@ -226,10 +226,10 @@ export default function VaultLiveView({
                   {activeCasts.map((cast) => (
                     <div
                       key={cast.id}
-                      className="group relative p-4 rounded-3xl bg-surface-default/80 hover:bg-surface-default border border-border hover:border-emerald-500/40 transition-all shadow-lg flex flex-col justify-between gap-4"
+                      className="group relative p-4 rounded-3xl bg-surface-default/80 hover:bg-surface-default  hover:border-emerald-500/40 transition-colors shadow-lg flex flex-col justify-between gap-4"
                     >
                       {/* Miniatura do Jogo / Preview */}
-                      <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-white/5 flex items-center justify-center">
+                      <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-black  flex items-center justify-center">
                         {cast.gameImage ? (
                           <img
                             src={cast.gameImage}
@@ -252,7 +252,7 @@ export default function VaultLiveView({
                         </div>
 
                         {/* Badge de Resolução */}
-                        <div className="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-[10px] font-mono text-zinc-300">
+                        <div className="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-black/70 backdrop-blur-md  text-[10px] font-mono text-zinc-300">
                           {cast.resolution || '720p'} @ {cast.fps || 60}fps
                         </div>
                       </div>
@@ -278,7 +278,7 @@ export default function VaultLiveView({
                       <button
                         type="button"
                         onClick={() => onOpenVaultCast?.(cast.id)}
-                        className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-black font-gamer font-extrabold text-xs tracking-wider transition-all border border-emerald-500/30 active-press cursor-pointer"
+                        className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-black font-gamer font-extrabold text-xs tracking-wider transition-colors  active-press cursor-pointer"
                       >
                         <Play className="w-3.5 h-3.5 fill-current" />
                         <span>Assistir ao Vivo</span>
@@ -288,8 +288,8 @@ export default function VaultLiveView({
                 </div>
               ) : (
                 /* Estado Vazio: Nenhuma Live Ativa */
-                <div className="p-8 sm:p-12 rounded-3xl bg-surface-default/40 border border-border/80 flex flex-col items-center justify-center text-center gap-4">
-                  <div className="w-16 h-16 rounded-3xl bg-surface-high border border-border flex items-center justify-center text-zinc-500">
+                <div className="p-8 sm:p-12 rounded-3xl bg-surface-default/40  flex flex-col items-center justify-center text-center gap-4">
+                  <div className="w-16 h-16 rounded-3xl bg-surface-high  flex items-center justify-center text-zinc-500">
                     <Tv className="w-8 h-8" />
                   </div>
                   <div className="space-y-1 max-w-sm">
@@ -305,7 +305,7 @@ export default function VaultLiveView({
                     <button
                       type="button"
                       onClick={() => onOpenVaultCast?.()}
-                      className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent-bright hover:bg-accent-bright/90 text-black font-gamer font-extrabold text-xs tracking-wider transition-all shadow-[0_0_15px_var(--accent-glow)] active-press cursor-pointer"
+                      className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent-bright hover:bg-accent-bright/90 text-black font-gamer font-extrabold text-xs tracking-wider transition-colors shadow-[0_0_15px_var(--accent-glow)] active-press cursor-pointer"
                     >
                       <Radio className="w-4 h-4" />
                       <span>Transmitir Agora</span>
@@ -314,7 +314,7 @@ export default function VaultLiveView({
                     <button
                       type="button"
                       onClick={() => setActiveSubTab('host')}
-                      className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface hover:bg-surface-high border border-border text-xs font-gamer font-bold text-zinc-300 transition-all active-press cursor-pointer"
+                      className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface hover:bg-surface-high  text-xs font-gamer font-bold text-zinc-300 transition-colors active-press cursor-pointer"
                     >
                       <Gamepad2 className="w-4 h-4 text-cyan-400" />
                       <span>Hospedar VaultPlay Together</span>

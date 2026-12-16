@@ -42,8 +42,8 @@ export default function ChallengeHeroBanner({
   };
 
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#191307] via-surface-container to-[#0c1614] border border-amber-500/35 p-5 sm:p-6 shadow-2xl">
-      <div className="absolute -top-24 right-10 w-64 h-64 bg-amber-500/15 rounded-full blur-3xl pointer-events-none" />
+    <div className="relative overflow-hidden rounded-3xl bg-surface-container/90 p-5 sm:p-6">
+      <div className="hero-motion-pattern" />
 
       <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         {/* Esquerda: Título, Pool Selector, Status & Código */}
@@ -53,7 +53,7 @@ export default function ChallengeHeroBanner({
               <select
                 value={activeChallenge.id}
                 onChange={(e) => onSelectChallengeId?.(e.target.value)}
-                className="bg-surface border border-amber-500/40 rounded-xl px-3 py-1.5 text-sm font-gamer font-bold text-amber-200 focus:outline-none cursor-pointer"
+                className="bg-surface border border-amber-500/40 rounded-xl px-3 py-1.5 text-sm font-gamer font-bold text-white focus:outline-none focus:border-accent-bright focus-visible:ring-2 focus-visible:ring-accent-bright/50 cursor-pointer"
               >
                 {challenges.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -63,7 +63,7 @@ export default function ChallengeHeroBanner({
               </select>
             ) : (
               <h2 className="text-2xl sm:text-3xl font-gamer font-extrabold tracking-wide text-white flex items-center gap-2.5">
-                <Trophy className="w-7 h-7 text-amber-400" />
+                <Trophy className="w-7 h-7 text-accent-bright" />
                 {activeChallenge.name}
               </h2>
             )}
@@ -71,8 +71,8 @@ export default function ChallengeHeroBanner({
             <span
               className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold border ${
                 locked
-                  ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
-                  : 'bg-amber-500/15 border-amber-500/40 text-amber-300'
+                  ? 'bg-accent-subtle text-accent-bright'
+                  : 'bg-accent-subtle text-accent-bright'
               }`}
             >
               {locked ? <Lock className="w-3 h-3" /> : <Calendar className="w-3 h-3" />}
@@ -88,11 +88,11 @@ export default function ChallengeHeroBanner({
             <button
               type="button"
               onClick={handleCopyCode}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface/90 hover:bg-white/10 border border-border text-zinc-200 font-mono transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-low/75 hover:bg-white/[0.08] text-zinc-200 font-mono transition-colors cursor-pointer"
               title="Copiar código de convite da pool"
             >
               <span className="text-zinc-400">Código:</span>
-              <strong className="text-amber-300 tracking-wider">{activeChallenge.code}</strong>
+              <strong className="text-accent-bright tracking-wider">{activeChallenge.code}</strong>
               {copiedCode ? (
                 <Check className="w-3.5 h-3.5 text-emerald-400" />
               ) : (
@@ -100,8 +100,8 @@ export default function ChallengeHeroBanner({
               )}
             </button>
 
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface/60 border border-border/60 text-zinc-300 font-mono">
-              <Users className="w-3.5 h-3.5 text-cyan-400" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-low/60  text-zinc-300 font-mono">
+              <Users className="w-3.5 h-3.5 text-accent-bright" />
               {potInfo.participantBreakdown.length} participante(s)
             </span>
 
@@ -110,12 +110,12 @@ export default function ChallengeHeroBanner({
                 type="button"
                 disabled={actionBusy}
                 onClick={onToggleLock}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface/80 hover:bg-white/10 border border-border text-zinc-300 hover:text-white font-mono transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-low/75 hover:bg-white/[0.08] text-zinc-300 hover:text-white font-mono transition-colors cursor-pointer"
                 title="Criador pode travar ou destravar os grids manualmente"
               >
                 {activeChallenge.locked ? (
                   <>
-                    <Unlock className="w-3.5 h-3.5 text-amber-400" />
+                    <Unlock className="w-3.5 h-3.5 text-accent-bright" />
                     Destravar Grids
                   </>
                 ) : (
@@ -155,7 +155,7 @@ export default function ChallengeHeroBanner({
                   type="button"
                   disabled={actionBusy}
                   onClick={() => setConfirmDelete(true)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 font-mono transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20  text-rose-300 font-mono transition-colors cursor-pointer"
                   title="Excluir esta pool permanentemente"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -167,7 +167,7 @@ export default function ChallengeHeroBanner({
             <button
               type="button"
               onClick={onOpenCreateJoin}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface/60 hover:bg-white/10 border border-border/70 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-low/60 hover:bg-white/[0.08]  text-zinc-400 hover:text-white transition-colors cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               Nova / Entrar
@@ -177,15 +177,15 @@ export default function ChallengeHeroBanner({
 
         {/* Direita: CARD DE DESTAQUE DO POTE ATUAL */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          <div className="px-5 py-3.5 rounded-2xl bg-gradient-to-br from-amber-500/20 via-amber-500/10 to-orange-500/15 border border-amber-400/50 shadow-[0_0_30px_rgba(245,158,11,0.18)] flex items-center gap-4">
-            <div className="p-2.5 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-300">
+          <div className="px-5 py-3.5 rounded-2xl bg-surface-low/80 backdrop-blur-md flex items-center gap-4">
+            <div className="p-2.5 rounded-xl bg-accent-subtle text-accent-bright">
               <Coins className="w-7 h-7" />
             </div>
             <div>
-              <div className="text-[10px] font-mono uppercase tracking-widest text-amber-200/80">
+              <div className="text-[10px] font-mono uppercase tracking-widest text-zinc-400">
                 Pote Atual • Steam Gift Card
               </div>
-              <div className="text-2xl sm:text-3xl font-gamer font-extrabold text-amber-300 leading-tight">
+              <div className="text-2xl sm:text-3xl font-gamer font-extrabold text-accent-bright leading-tight">
                 R$ {potInfo.totalPot}
               </div>
               <div className="text-[11px] font-mono text-zinc-300/90 mt-0.5">
@@ -198,7 +198,7 @@ export default function ChallengeHeroBanner({
             <button
               type="button"
               onClick={onOpenRaffle}
-              className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-black font-gamer font-bold text-xs tracking-wide shadow-md shadow-amber-500/20 transition-all cursor-pointer"
+              className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-accent hover:bg-accent-bright text-black font-gamer font-bold text-xs tracking-wide transition-all cursor-pointer"
             >
               <Dices className="w-4 h-4" />
               Sorteio do Pote
@@ -207,7 +207,7 @@ export default function ChallengeHeroBanner({
               <button
                 type="button"
                 onClick={onOpenNominate}
-                className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-gamer font-bold text-xs tracking-wide transition-all cursor-pointer"
+                className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-white font-gamer font-bold text-xs tracking-wide transition-all cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 Indicar Jogo

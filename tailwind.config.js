@@ -17,8 +17,8 @@ export default {
           higher: 'rgba(var(--surface-higher-rgb, 33, 67, 51), <alpha-value>)'
         },
         border: {
-          DEFAULT: 'rgba(var(--border-default-rgb, 25, 56, 41), <alpha-value>)',
-          subtle: 'rgba(var(--border-subtle-rgb, 15, 36, 26), <alpha-value>)',
+          DEFAULT: 'rgba(var(--border-default-rgb, 25, 56, 41), calc(<alpha-value> * 0.26))',
+          subtle: 'rgba(var(--border-subtle-rgb, 15, 36, 26), calc(<alpha-value> * 0.16))',
           bright: 'rgba(var(--border-bright-rgb, 38, 89, 65), <alpha-value>)'
         },
         accent: {

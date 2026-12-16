@@ -28,8 +28,8 @@ export default function ChallengePoolSection({
   return (
     <div className="space-y-5">
       {!locked && friendsNotInPool.length > 0 && (
-        <div className="p-4 rounded-2xl bg-surface-container border border-border space-y-3">
-          <div className="flex items-center gap-2 text-xs font-gamer font-bold uppercase tracking-wider text-cyan-300">
+        <div className="p-4 rounded-2xl bg-surface-container  space-y-3">
+          <div className="flex items-center gap-2 text-xs font-gamer font-bold uppercase tracking-wider text-accent-bright">
             <UserPlus className="w-4 h-4" />
             Adicionar Amigos do GamerVault nesta Pool
           </div>
@@ -40,7 +40,7 @@ export default function ChallengePoolSection({
                 type="button"
                 disabled={actionBusy}
                 onClick={() => onAddFriend(fp.id)}
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface hover:bg-cyan-500/15 border border-border hover:border-cyan-500/40 text-xs font-bold text-zinc-200 hover:text-cyan-300 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface hover:bg-cyan-500/15  hover:border-cyan-500/40 text-xs font-bold text-zinc-200 hover:text-accent-bright transition-all cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 {fp.nickname || fp.email}
@@ -58,7 +58,7 @@ export default function ChallengePoolSection({
           const pct = Math.round((p.completedCount / gridSize) * 100);
 
           return (
-            <div key={p.uid} className="rounded-2xl bg-surface-container border border-border overflow-hidden">
+            <div key={p.uid} className="rounded-2xl bg-surface-container  overflow-hidden">
               <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3 min-w-0">
                   <div
@@ -71,12 +71,12 @@ export default function ChallengePoolSection({
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-gamer font-bold text-white truncate">{p.nickname}</span>
                       {p.uid === user?.uid && (
-                        <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-mono">
+                        <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-accent-bright text-[10px] font-mono">
                           Você
                         </span>
                       )}
                       {p.isComplete && (
-                        <span className="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px] font-bold">
+                        <span className="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-accent-bright text-[10px] font-bold">
                           8/8 COMPLETO
                         </span>
                       )}
@@ -89,9 +89,9 @@ export default function ChallengePoolSection({
                     <div className="flex items-center gap-3 mt-1 text-[11px] font-mono text-zinc-400">
                       <span>Grid: {p.gridCount}/{gridSize}</span>
                       <span>•</span>
-                      <span className="text-emerald-300">Zerados: {p.completedCount}/{gridSize}</span>
+                      <span className="text-accent-bright">Zerados: {p.completedCount}/{gridSize}</span>
                       <span>•</span>
-                      <span className="text-amber-300 inline-flex items-center gap-1">
+                      <span className="text-accent-bright inline-flex items-center gap-1">
                         <Ticket className="w-3 h-3" />
                         {p.tickets} bilhete(s)
                       </span>
@@ -114,7 +114,7 @@ export default function ChallengePoolSection({
                     <button
                       type="button"
                       onClick={() => onOpenNominate(p.uid)}
-                      className="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-xs font-gamer font-bold cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25  text-accent-bright text-xs font-gamer font-bold cursor-pointer"
                     >
                       Indicar
                     </button>
@@ -148,7 +148,7 @@ export default function ChallengePoolSection({
                         type="button"
                         disabled={actionBusy}
                         onClick={() => setConfirmRemoveUid(p.uid)}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-gamer font-bold transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20  text-rose-300 text-xs font-gamer font-bold transition-colors cursor-pointer"
                         title="Remover participante da pool (apenas criador)"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -170,7 +170,7 @@ export default function ChallengePoolSection({
 
               <div className="h-1.5 w-full bg-surface">
                 <div
-                  className="h-full bg-gradient-to-r from-emerald-500 to-amber-400 transition-all duration-500"
+                  className="h-full bg-gradient-to-r from-accent to-accent-bright transition-all duration-500"
                   style={{ width: `${pct}%` }}
                 />
               </div>

@@ -38,10 +38,10 @@ export default function VaultPlayView({ user, profile, games = [], initialRoomCo
   return (
     <div className="w-full flex flex-col gap-6 animate-page-enter">
       {/* Hero Header Estilo Gamer HUD */}
-      <div className="relative p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-surface-low via-surface-default to-surface-low border border-border shadow-[0_16px_50px_rgba(0,0,0,0.6)] overflow-hidden">
+      <div className="relative p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-surface-low via-surface-default to-surface-low  shadow-[0_16px_50px_rgba(0,0,0,0.6)] overflow-hidden">
         {/* Glows Decorativos de Fundo */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-accent-bright/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-        <div className="absolute bottom-0 left-1/3 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="hero-motion-pattern" />
+        <div className="hero-motion-pattern" />
 
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
@@ -68,7 +68,7 @@ export default function VaultPlayView({ user, profile, games = [], initialRoomCo
           <button
             type="button"
             onClick={() => setIsViGEmModalOpen(true)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-surface-high hover:bg-surface-higher border border-border hover:border-accent-bright/50 text-xs font-gamer font-bold text-zinc-200 transition-all active-press cursor-pointer whitespace-nowrap self-stretch md:self-auto justify-center"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-surface-high hover:bg-surface-higher  hover:border-accent-bright/50 text-xs font-gamer font-bold text-zinc-200 transition-colors active-press cursor-pointer whitespace-nowrap self-stretch md:self-auto justify-center"
           >
             <ShieldCheck className="w-4 h-4 text-accent-bright" />
             <span>Como Funciona o Driver?</span>
@@ -84,10 +84,10 @@ export default function VaultPlayView({ user, profile, games = [], initialRoomCo
               <button
                 key={tab.id}
                 onClick={() => setActiveSubTab(tab.id)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-gamer font-bold tracking-wide transition-all whitespace-nowrap active-press cursor-pointer ${
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-gamer font-bold tracking-wide transition-colors whitespace-nowrap active-press cursor-pointer ${
                   isActive
                     ? 'bg-accent-bright text-black shadow-[0_0_16px_var(--accent-glow)]'
-                    : 'bg-surface/80 hover:bg-surface-high text-zinc-300 border border-border/60 hover:border-white/10'
+                    : 'bg-surface/80 hover:bg-surface-high text-zinc-300  hover:border-white/10'
                 }`}
               >
                 <Icon className={`w-4 h-4 ${isActive ? 'text-black' : 'text-zinc-400'}`} />

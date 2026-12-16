@@ -20,7 +20,7 @@ export default function DealCard({ deal, onClick, onToggleTrack }) {
   return (
     <div
       onClick={() => onClick?.(deal)}
-      className="group relative flex flex-col rounded-xl bg-[#111420] border border-[#202538] hover:border-cyan-400/60 shadow-md hover:shadow-[0_6px_25px_rgba(6,182,212,0.18)] transition-all duration-200 overflow-hidden cursor-pointer hover:-translate-y-0.5 select-none"
+      className="group relative flex flex-col rounded-xl bg-[#111420] border border-[#202538] hover:border-cyan-400/60 shadow-md hover:shadow-[0_6px_25px_rgba(6,182,212,0.18)] transition-colors duration-200 overflow-hidden cursor-pointer hover:-translate-y-0.5 select-none"
     >
       {/* Capa Compacta 16:9 */}
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-black/80">
@@ -43,7 +43,7 @@ export default function DealCard({ deal, onClick, onToggleTrack }) {
         <div className="absolute inset-0 bg-gradient-to-t from-[#111420] via-transparent to-black/40" />
 
         {/* Badge da Loja */}
-        <div className="absolute top-1.5 left-1.5 flex items-center gap-1 px-1.5 py-0.5 rounded bg-black/85 backdrop-blur-md border border-white/10 text-[9px] font-mono font-bold text-gray-200 shadow-sm">
+        <div className="absolute top-1.5 left-1.5 flex items-center gap-1 px-1.5 py-0.5 rounded bg-black/85 backdrop-blur-md  text-[9px] font-mono font-bold text-gray-200 shadow-sm">
           <Store className="w-2.5 h-2.5 text-cyan-400" />
           <span className="truncate max-w-[80px]">{deal.store?.name || 'Oficial'}</span>
         </div>
@@ -60,7 +60,7 @@ export default function DealCard({ deal, onClick, onToggleTrack }) {
         <button
           type="button"
           onClick={handleTrackClick}
-          className={`absolute bottom-1.5 right-1.5 p-1 rounded-lg border backdrop-blur-md transition-all active:scale-90 ${
+          className={`absolute bottom-1.5 right-1.5 p-1 rounded-lg border backdrop-blur-md transition-colors active:scale-90 ${
             isTracked
               ? 'bg-purple-600 border-purple-400 text-white shadow-[0_0_8px_rgba(168,85,247,0.5)]'
               : 'bg-black/60 border-white/20 text-gray-300 hover:text-white hover:border-purple-400'
@@ -106,7 +106,7 @@ export default function DealCard({ deal, onClick, onToggleTrack }) {
           <button
             type="button"
             onClick={() => onClick?.(deal)}
-            className="p-1.5 rounded-lg bg-surface-high hover:bg-surface-mid border border-white/10 group-hover:border-cyan-500/50 group-hover:text-cyan-300 text-gray-200 transition-colors"
+            className="p-1.5 rounded-lg bg-surface-high hover:bg-surface-mid  group-hover:border-cyan-500/50 group-hover:text-cyan-300 text-gray-200 transition-colors"
             title="Ver detalhes e comparar lojas"
           >
             <ShoppingBag className="w-3 h-3" />

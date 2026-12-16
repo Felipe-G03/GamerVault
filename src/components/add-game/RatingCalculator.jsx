@@ -118,7 +118,7 @@ export default function RatingCalculator({ currentRating, onApplyRating, onAppen
   };
 
   return (
-    <div className="p-4 sm:p-5 rounded-2xl bg-[#11131c] border border-cyan-500/30 shadow-[0_4px_25px_rgba(0,0,0,0.5)] space-y-5 animate-fadeIn">
+    <div className="p-4 sm:p-5 rounded-2xl bg-[#11131c]  shadow-[0_4px_25px_rgba(0,0,0,0.5)] space-y-5 animate-fadeIn">
       {/* Top Header */}
       <div className="flex items-center justify-between border-b border-border/70 pb-3">
         <div className="flex items-center gap-2 text-cyan-400 font-bold font-mono text-xs uppercase tracking-wider">
@@ -144,7 +144,7 @@ export default function RatingCalculator({ currentRating, onApplyRating, onAppen
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* 1. GAMEPLAY */}
-          <div className="p-3 rounded-xl bg-surface/50 border border-border/60 space-y-2">
+          <div className="p-3 rounded-xl bg-surface/50  space-y-2">
             <div className="flex justify-between items-center text-xs">
               <span className="font-semibold text-gray-200 flex items-center gap-1.5">
                 <Gamepad2 className="w-3.5 h-3.5 text-emerald-400" />
@@ -166,7 +166,7 @@ export default function RatingCalculator({ currentRating, onApplyRating, onAppen
           </div>
 
           {/* 2. HISTÓRIA COM TOGGLE DE IGNORAR */}
-          <div className={`p-3 rounded-xl bg-surface/50 border border-border/60 space-y-2 transition-opacity ${ignoreNarrative ? 'opacity-50' : 'opacity-100'}`}>
+          <div className={`p-3 rounded-xl bg-surface/50  space-y-2 transition-opacity ${ignoreNarrative ? 'opacity-50' : 'opacity-100'}`}>
             <div className="flex justify-between items-center text-xs">
               <span className="font-semibold text-gray-200 flex items-center gap-1.5">
                 <BookOpen className="w-3.5 h-3.5 text-blue-400" />
@@ -202,7 +202,7 @@ export default function RatingCalculator({ currentRating, onApplyRating, onAppen
           </div>
 
           {/* 3. ARTE E GRÁFICOS */}
-          <div className="p-3 rounded-xl bg-surface/50 border border-border/60 space-y-2">
+          <div className="p-3 rounded-xl bg-surface/50  space-y-2">
             <div className="flex justify-between items-center text-xs">
               <span className="font-semibold text-gray-200 flex items-center gap-1.5">
                 <Palette className="w-3.5 h-3.5 text-purple-400" />
@@ -224,7 +224,7 @@ export default function RatingCalculator({ currentRating, onApplyRating, onAppen
           </div>
 
           {/* 4. SOM E TRILHA SONORA */}
-          <div className="p-3 rounded-xl bg-surface/50 border border-border/60 space-y-2">
+          <div className="p-3 rounded-xl bg-surface/50  space-y-2">
             <div className="flex justify-between items-center text-xs">
               <span className="font-semibold text-gray-200 flex items-center gap-1.5">
                 <Music className="w-3.5 h-3.5 text-amber-400" />
@@ -246,7 +246,7 @@ export default function RatingCalculator({ currentRating, onApplyRating, onAppen
           </div>
 
           {/* 5. PERFORMANCE */}
-          <div className="p-3 rounded-xl bg-surface/50 border border-border/60 space-y-2 md:col-span-2">
+          <div className="p-3 rounded-xl bg-surface/50  space-y-2 md:col-span-2">
             <div className="flex justify-between items-center text-xs">
               <span className="font-semibold text-gray-200 flex items-center gap-1.5">
                 <Cpu className="w-3.5 h-3.5 text-cyan-400" />
@@ -280,7 +280,7 @@ export default function RatingCalculator({ currentRating, onApplyRating, onAppen
           <button
             type="button"
             onClick={() => setBonus({ ...bonus, innovation: !bonus.innovation })}
-            className={`p-2.5 rounded-xl border flex items-center justify-between text-left transition-all ${
+            className={`p-2.5 rounded-xl border flex items-center justify-between text-left transition-colors ${
               bonus.innovation 
                 ? 'bg-amber-950/30 border-amber-500/60 text-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.15)]' 
                 : 'bg-surface/40 border-border/60 text-gray-400 hover:border-gray-500'
@@ -302,7 +302,7 @@ export default function RatingCalculator({ currentRating, onApplyRating, onAppen
           <button
             type="button"
             onClick={() => setBonus({ ...bonus, replay: !bonus.replay })}
-            className={`p-2.5 rounded-xl border flex items-center justify-between text-left transition-all ${
+            className={`p-2.5 rounded-xl border flex items-center justify-between text-left transition-colors ${
               bonus.replay 
                 ? 'bg-cyan-950/30 border-cyan-500/60 text-cyan-300 shadow-[0_0_12px_rgba(6,182,212,0.15)]' 
                 : 'bg-surface/40 border-border/60 text-gray-400 hover:border-gray-500'
@@ -315,7 +315,7 @@ export default function RatingCalculator({ currentRating, onApplyRating, onAppen
                 <span className="text-[10px] text-gray-400">Dá vontade de zerar de novo</span>
               </div>
             </div>
-            <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${bonus.replay ? 'bg-cyan-500/20 text-cyan-300' : 'bg-surface-high text-white/40'}`}>
+            <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${bonus.replay ? 'bg-accent-subtle text-accent-bright' : 'bg-surface-high text-white/40'}`}>
               +0.3
             </span>
           </button>
@@ -324,7 +324,7 @@ export default function RatingCalculator({ currentRating, onApplyRating, onAppen
           <button
             type="button"
             onClick={() => setBonus({ ...bonus, value: !bonus.value })}
-            className={`p-2.5 rounded-xl border flex items-center justify-between text-left transition-all ${
+            className={`p-2.5 rounded-xl border flex items-center justify-between text-left transition-colors ${
               bonus.value 
                 ? 'bg-emerald-950/30 border-emerald-500/60 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.15)]' 
                 : 'bg-surface/40 border-border/60 text-gray-400 hover:border-gray-500'
@@ -337,7 +337,7 @@ export default function RatingCalculator({ currentRating, onApplyRating, onAppen
                 <span className="text-[10px] text-gray-400">Valeu cada centavo e minuto</span>
               </div>
             </div>
-            <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${bonus.value ? 'bg-emerald-500/20 text-emerald-300' : 'bg-surface-high text-white/40'}`}>
+            <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${bonus.value ? 'bg-accent-subtle text-accent-bright' : 'bg-surface-high text-white/40'}`}>
               +0.2
             </span>
           </button>
@@ -346,7 +346,7 @@ export default function RatingCalculator({ currentRating, onApplyRating, onAppen
           <button
             type="button"
             onClick={() => setBonus({ ...bonus, pacing: !bonus.pacing })}
-            className={`p-2.5 rounded-xl border flex items-center justify-between text-left transition-all ${
+            className={`p-2.5 rounded-xl border flex items-center justify-between text-left transition-colors ${
               bonus.pacing 
                 ? 'bg-indigo-950/30 border-indigo-500/60 text-indigo-300 shadow-[0_0_12px_rgba(99,102,241,0.15)]' 
                 : 'bg-surface/40 border-border/60 text-gray-400 hover:border-gray-500'
@@ -367,7 +367,7 @@ export default function RatingCalculator({ currentRating, onApplyRating, onAppen
       </div>
 
       {/* Painel de Resultado & Ações */}
-      <div className="p-4 rounded-xl bg-gradient-to-r from-cyan-950/40 via-surface to-emerald-950/40 border border-cyan-500/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="p-4 rounded-xl bg-gradient-to-r from-cyan-950/40 via-surface to-emerald-950/40  flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
           <span className="text-[10px] font-mono uppercase text-gray-400 tracking-wider">
             Nota Sugerida Calculada
@@ -378,7 +378,7 @@ export default function RatingCalculator({ currentRating, onApplyRating, onAppen
             </span>
             <span className="text-sm font-mono text-cyan-400 font-bold">/ 10</span>
             {totalBonus > 0 && (
-              <span className="text-[11px] font-mono text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-full ml-1">
+              <span className="text-[11px] font-mono text-amber-400 bg-amber-500/10  px-2 py-0.5 rounded-full ml-1">
                 +{totalBonus} bônus
               </span>
             )}
@@ -413,7 +413,7 @@ export default function RatingCalculator({ currentRating, onApplyRating, onAppen
           <button
             type="button"
             onClick={handleApply}
-            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-black font-bold font-mono text-xs tracking-wide transition-all shadow-[0_0_15px_rgba(6,182,212,0.3)] hover:shadow-[0_0_20px_rgba(6,182,212,0.5)] active:scale-95"
+            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-black font-bold font-mono text-xs tracking-wide transition-colors shadow-[0_0_15px_rgba(6,182,212,0.3)] hover:shadow-[0_0_20px_rgba(6,182,212,0.5)] active:scale-95"
           >
             <Check className="w-4 h-4" />
             <span>Aplicar no Slider</span>

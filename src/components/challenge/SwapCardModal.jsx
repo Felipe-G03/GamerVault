@@ -55,7 +55,7 @@ export default function SwapCardModal({ challenge, currentUser, onClose }) {
         className="relative w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl bg-surface-container border border-purple-500/40 shadow-2xl text-white overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-border/60 shrink-0 bg-gradient-to-r from-purple-500/10 to-fuchsia-500/5">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-border/60 shrink-0 bg-surface-high/60">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-xl bg-purple-500/20 border border-purple-500/40 text-purple-300">
               <ArrowLeftRight className="w-5 h-5" />
@@ -205,7 +205,7 @@ export default function SwapCardModal({ challenge, currentUser, onClose }) {
 
           {/* Preview da troca */}
           {mySelected && targetSelected && (
-            <div className="p-3.5 rounded-xl bg-gradient-to-r from-purple-500/15 via-surface to-fuchsia-500/15 border border-purple-500/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <div className="p-3.5 rounded-xl bg-surface-high/70 border border-amber-500/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
               <div className="text-center sm:text-left">
                 <span className="text-zinc-400 block text-[10px] uppercase font-mono">Você envia</span>
                 <strong className="text-white">{mySelected.title}</strong>
@@ -238,7 +238,7 @@ export default function SwapCardModal({ challenge, currentUser, onClose }) {
               type="button"
               disabled={loading || !mySelected || !targetSelected}
               onClick={handleConfirmSwap}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-fuchsia-500 hover:from-purple-400 hover:to-fuchsia-400 text-white font-gamer font-bold text-xs tracking-wide disabled:opacity-40 transition-all cursor-pointer"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-gamer font-bold text-xs tracking-wide disabled:opacity-40 transition-all cursor-pointer"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
               Confirmar Troca Irreversível

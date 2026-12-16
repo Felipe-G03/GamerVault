@@ -177,7 +177,7 @@ export default function AddGameView({ onGameAdded, editingGame, onCancelEdit }) 
             className={`w-7 h-7 rounded-full flex items-center justify-center font-mono font-bold text-xs ${
               step === 1
                 ? 'bg-cyan-500 text-black shadow-neon-cyan'
-                : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+                : 'bg-emerald-500/20 text-emerald-400 '
             }`}
           >
             1
@@ -226,7 +226,7 @@ export default function AddGameView({ onGameAdded, editingGame, onCancelEdit }) 
             <button
               type="submit"
               disabled={isSearching}
-              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-sm transition-all shadow-neon-cyan disabled:opacity-50"
+              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-sm transition-colors shadow-neon-cyan disabled:opacity-50"
             >
               {isSearching ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
               <span>Buscar</span>
@@ -251,7 +251,7 @@ export default function AddGameView({ onGameAdded, editingGame, onCancelEdit }) 
                   <div
                     key={game.id}
                     onClick={() => handleSelectGame(game)}
-                    className="flex gap-3 p-2.5 rounded-xl bg-[#141620] border border-border hover:border-cyan-400/70 hover:bg-[#1a1d2c] cursor-pointer transition-all group"
+                    className="flex gap-3 p-2.5 rounded-xl bg-[#141620] border border-border hover:border-cyan-400/70 hover:bg-[#1a1d2c] cursor-pointer transition-colors group"
                   >
                     <div className="w-20 h-16 rounded-lg overflow-hidden bg-black shrink-0">
                       {game.imageUrl ? (
@@ -400,7 +400,7 @@ export default function AddGameView({ onGameAdded, editingGame, onCancelEdit }) 
                   <button
                     type="button"
                     onClick={() => setShowRatingCalculator(!showRatingCalculator)}
-                    className={`w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border text-xs font-mono font-semibold transition-all ${
+                    className={`w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border text-xs font-mono font-semibold transition-colors ${
                       showRatingCalculator
                         ? 'bg-cyan-950/40 border-cyan-500/60 text-cyan-300 shadow-[0_0_15px_rgba(6,182,212,0.2)]'
                         : 'bg-[#151722] hover:bg-[#1a1e2d] border-border hover:border-cyan-500/50 text-gray-300 hover:text-cyan-400'
@@ -496,7 +496,7 @@ export default function AddGameView({ onGameAdded, editingGame, onCancelEdit }) 
             </div>
           ) : (
             /* MODO QUERO JOGAR (Campos simplificados) */
-            <div className="p-4 rounded-xl bg-surface-container/60 border border-border/80 space-y-4">
+            <div className="p-4 rounded-xl bg-surface-container/60  space-y-4">
               <div className="flex items-center gap-2 text-cyan-400 text-xs font-mono">
                 <CheckCircle className="w-4 h-4" />
                 <span>Modo Backlog / Desejo ativado</span>
@@ -587,7 +587,7 @@ export default function AddGameView({ onGameAdded, editingGame, onCancelEdit }) 
             <button
               type="submit"
               disabled={isSaving}
-              className="w-full py-3.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-sm tracking-wide transition-all shadow-neon-orange disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-sm tracking-wide transition-colors shadow-neon-orange disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {isSaving ? (
                 <Loader2 className="w-5 h-5 animate-spin" />

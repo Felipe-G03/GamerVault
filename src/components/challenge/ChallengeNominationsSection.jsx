@@ -32,7 +32,7 @@ export default function ChallengeNominationsSection({
       {/* Recebidas para mim */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-gamer font-bold uppercase tracking-wider text-amber-300 flex items-center gap-2">
+          <h3 className="text-sm font-gamer font-bold uppercase tracking-wider text-accent-bright flex items-center gap-2">
             <Sparkles className="w-4 h-4" />
             Indicados para Você ({receivedNoms.filter((n) => n.status !== 'vetoed').length})
           </h3>
@@ -42,9 +42,9 @@ export default function ChallengeNominationsSection({
         </div>
 
         {receivedNoms.length === 0 ? (
-          <div className="p-8 rounded-2xl bg-surface-container border border-border text-center text-zinc-400 text-sm">
+          <div className="p-8 rounded-2xl bg-surface-container  text-center text-zinc-400 text-sm">
             Seus amigos ainda não enviaram indicações para você. Compartilhe o código{' '}
-            <strong className="text-amber-300 font-mono">{activeChallenge.code}</strong>!
+            <strong className="text-accent-bright font-mono">{activeChallenge.code}</strong>!
           </div>
         ) : (
           <div className="space-y-2.5">
@@ -74,9 +74,9 @@ export default function ChallengeNominationsSection({
                   <div className="flex-1 min-w-0 space-y-1.5">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="text-sm font-bold text-white truncate flex items-center gap-1.5"><span className="truncate">{nom.title}</span>{nom.isPrimary && !isVetoed && (<span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/25 border border-amber-400/50 text-amber-300 text-[10px] font-bold shrink-0"><Star className="w-2.5 h-2.5 fill-amber-400" />Principal</span>)}</div>
+                        <div className="text-sm font-bold text-white truncate flex items-center gap-1.5"><span className="truncate">{nom.title}</span>{nom.isPrimary && !isVetoed && (<span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/25  text-accent-bright text-[10px] font-bold shrink-0"><Star className="w-2.5 h-2.5 fill-amber-400" />Principal</span>)}</div>
                         <div className="text-[11px] font-mono text-zinc-400">
-                          Indicado por <strong className="text-amber-300">{nom.fromName}</strong>
+                          Indicado por <strong className="text-accent-bright">{nom.fromName}</strong>
                           {nom.released ? ` • ${nom.released.slice(0, 4)}` : ''}
                         </div>
                       </div>
@@ -102,8 +102,8 @@ export default function ChallengeNominationsSection({
                           onClick={() => onToggleGrid(nom)}
                           className={`px-3 py-1 rounded-lg text-xs font-gamer font-bold transition-all cursor-pointer ${
                             inGrid
-                              ? 'bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/30'
-                              : 'bg-amber-500 hover:bg-amber-400 text-black'
+                              ? 'bg-emerald-500/20  text-accent-bright hover:bg-emerald-500/30'
+                              : 'bg-accent hover:bg-accent-bright text-black'
                           }`}
                         >
                           {inGrid ? 'No Meu Grid ✓' : '+ Adicionar ao Grid'}
@@ -113,7 +113,7 @@ export default function ChallengeNominationsSection({
                           type="button"
                           disabled={actionBusy || vetoesLeft <= 0}
                           onClick={() => onVeto(nom.id)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-xs font-bold disabled:opacity-35 transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25  text-rose-300 text-xs font-bold disabled:opacity-35 transition-all cursor-pointer"
                           title="Usa 1 veto e obriga seu amigo a indicar outro jogo no lugar"
                         >
                           <Ban className="w-3.5 h-3.5" />
@@ -132,7 +132,7 @@ export default function ChallengeNominationsSection({
       {/* Minhas indicações enviadas */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-gamer font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-2">
+          <h3 className="text-sm font-gamer font-bold uppercase tracking-wider text-accent-bright flex items-center gap-2">
             <Send className="w-4 h-4" />
             Suas Indicações Enviadas ({sentNoms.filter((n) => n.status !== 'vetoed').length})
           </h3>
@@ -140,7 +140,7 @@ export default function ChallengeNominationsSection({
             <button
               type="button"
               onClick={() => onOpenNominate(null)}
-              className="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-gamer font-bold cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-accent-subtle hover:bg-accent/30 text-accent-bright text-xs font-gamer font-bold cursor-pointer"
             >
               + Nova Indicação
             </button>
@@ -148,7 +148,7 @@ export default function ChallengeNominationsSection({
         </div>
 
         {sentNoms.length === 0 ? (
-          <div className="p-8 rounded-2xl bg-surface-container border border-border text-center text-zinc-400 text-sm">
+          <div className="p-8 rounded-2xl bg-surface-container  text-center text-zinc-400 text-sm">
             Você ainda não indicou nenhum jogo para os amigos da pool.
           </div>
         ) : (
@@ -171,9 +171,9 @@ export default function ChallengeNominationsSection({
                     </div>
                   )}
                   <div className="flex-1 min-w-0">
-                    <div className="text-sm font-bold text-white truncate flex items-center gap-1.5"><span className="truncate">{nom.title}</span>{nom.isPrimary && !isVetoed && (<span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/25 border border-amber-400/50 text-amber-300 text-[10px] font-bold shrink-0"><Star className="w-2.5 h-2.5 fill-amber-400" />Principal</span>)}</div>
+                    <div className="text-sm font-bold text-white truncate flex items-center gap-1.5"><span className="truncate">{nom.title}</span>{nom.isPrimary && !isVetoed && (<span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/25  text-accent-bright text-[10px] font-bold shrink-0"><Star className="w-2.5 h-2.5 fill-amber-400" />Principal</span>)}</div>
                     <div className="text-[11px] font-mono text-zinc-400">
-                      Para <strong className="text-cyan-300">{targetName}</strong>
+                      Para <strong className="text-accent-bright">{targetName}</strong>
                     </div>
                     {isVetoed && (
                       <div className="text-[11px] text-rose-300 font-bold mt-0.5">
@@ -198,8 +198,8 @@ export default function ChallengeNominationsSection({
                           onClick={() => onTogglePrimary?.(nom.id)}
                           className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-[11px] font-gamer font-bold transition-all cursor-pointer ${
                             nom.isPrimary
-                              ? 'bg-amber-500/25 border-amber-400 text-amber-300'
-                              : 'bg-surface hover:bg-amber-500/15 border-border hover:border-amber-500/40 text-zinc-300 hover:text-amber-300'
+                              ? 'bg-amber-500/25 border-amber-400 text-accent-bright'
+                              : 'bg-surface hover:bg-amber-500/15 border-border hover:border-amber-500/40 text-zinc-300 hover:text-accent-bright'
                           }`}
                           title={
                             nom.isPrimary

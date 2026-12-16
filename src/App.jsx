@@ -26,7 +26,7 @@ import LargaDeFrescuraView from './components/roulette/LargaDeFrescuraView';
 import DealsAppealCard from './components/deals/DealsAppealCard';
 import { listenToActiveCasts, endCastSession } from './services/vaultCastService';
 import { listenToUserChallenges, calculateChallengePot } from './services/challengeService';
-import { Loader2, Sparkles } from 'lucide-react';
+import { Loader2, FileText } from 'lucide-react';
 
 export default function App() {
   const [splashFinished, setSplashFinished] = useState(false);
@@ -570,18 +570,14 @@ export default function App() {
           <button
             type="button"
             onClick={() => setIsPatchNotesOpen(true)}
-            className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-[#0c101a]/90 hover:bg-[#141a2a] border border-cyan-500/40 hover:border-cyan-400 text-cyan-400 hover:text-cyan-300 shadow-[0_4px_24px_rgba(6,182,212,0.25)] backdrop-blur-md transition-all duration-200 hover:scale-105 active:scale-95 group cursor-pointer"
+            className="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-low/95 hover:bg-surface-high border border-border hover:border-accent/50 text-zinc-200 hover:text-white shadow-lg backdrop-blur-md transition-colors duration-150 cursor-pointer"
             title="Ver novidades e o que há de novo no GamerVault"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
-            </span>
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400 group-hover:rotate-12 transition-transform" />
+            <FileText className="w-3.5 h-3.5 text-accent-bright" />
             <span className="text-xs font-gamer font-bold tracking-wide">
-              O que há de novo?
+              Novidades
             </span>
-            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface-high text-accent-bright border border-border">
               v2.6.2
             </span>
           </button>

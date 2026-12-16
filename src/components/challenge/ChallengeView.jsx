@@ -189,8 +189,8 @@ export default function ChallengeView({
   if (!activeChallenge) {
     return (
       <div className="space-y-6">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#161209] via-surface-container to-[#0d1514] border border-amber-500/30 p-8 sm:p-10 shadow-2xl">
-          <div className="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="relative overflow-hidden rounded-3xl bg-surface-container/90  p-8 sm:p-10 shadow-2xl">
+          <div className="hero-motion-pattern" />
           <div className="relative max-w-2xl space-y-5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-mono font-bold tracking-wider uppercase">
               <Trophy className="w-3.5 h-3.5" />
@@ -198,7 +198,7 @@ export default function ChallengeView({
             </div>
 
             <h2 className="text-3xl sm:text-4xl font-gamer font-extrabold tracking-wide text-white leading-tight">
-              Desafio <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-400">2027</span>
+              Desafio <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-accent-bright to-accent">2027</span>
             </h2>
 
             <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
@@ -209,15 +209,15 @@ export default function ChallengeView({
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-              <div className="p-3.5 rounded-2xl bg-black/30 border border-white/10">
+              <div className="p-3.5 rounded-2xl bg-black/30 ">
                 <div className="text-amber-400 font-gamer font-bold text-sm">8 Jogos no Grid</div>
                 <div className="text-xs text-zinc-400 mt-1">Sem data fixa. Vai zerando no seu ritmo ao longo de 2027.</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-black/30 border border-white/10">
+              <div className="p-3.5 rounded-2xl bg-black/30 ">
                 <div className="text-purple-400 font-gamer font-bold text-sm">2 Vetos + 1 Troca</div>
                 <div className="text-xs text-zinc-400 mt-1">Veta o que não quiser ou troca 1 jogo obrigatório com um amigo.</div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-black/30 border border-white/10">
+              <div className="p-3.5 rounded-2xl bg-black/30 ">
                 <div className="text-emerald-400 font-gamer font-bold text-sm">Pote Steam</div>
                 <div className="text-xs text-zinc-400 mt-1">R$ 20 pra entrar + R$ 10 por jogo não zerado no sorteio final!</div>
               </div>
@@ -227,7 +227,7 @@ export default function ChallengeView({
               <button
                 type="button"
                 onClick={() => setShowCreateJoin(true)}
-                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-black font-gamer font-bold text-sm tracking-wide shadow-lg shadow-amber-500/25 transition-all active:scale-95 cursor-pointer"
+                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-accent to-accent-bright hover:brightness-110 text-black font-gamer font-bold text-sm tracking-wide transition-all active:scale-95 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 Criar Pool ou Entrar com Código
@@ -303,13 +303,13 @@ export default function ChallengeView({
 
       {/* SUB-NAVEGAÇÃO + CARTAS ESPECIAIS */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-surface-container border border-border">
+        <div className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-surface-container ">
           <button
             type="button"
             onClick={() => setSubTab('grid')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-gamer font-bold transition-all cursor-pointer ${
               subTab === 'grid'
-                ? 'bg-accent-subtle text-accent-bright border border-accent/40'
+                ? 'bg-accent-subtle text-accent-bright '
                 : 'text-zinc-400 hover:text-white'
             }`}
           >
@@ -321,7 +321,7 @@ export default function ChallengeView({
             onClick={() => setSubTab('nominations')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-gamer font-bold transition-all cursor-pointer ${
               subTab === 'nominations'
-                ? 'bg-accent-subtle text-accent-bright border border-accent/40'
+                ? 'bg-accent-subtle text-accent-bright '
                 : 'text-zinc-400 hover:text-white'
             }`}
           >
@@ -333,7 +333,7 @@ export default function ChallengeView({
             onClick={() => setSubTab('pool')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-gamer font-bold transition-all cursor-pointer ${
               subTab === 'pool'
-                ? 'bg-accent-subtle text-accent-bright border border-accent/40'
+                ? 'bg-accent-subtle text-accent-bright '
                 : 'text-zinc-400 hover:text-white'
             }`}
           >
@@ -343,7 +343,7 @@ export default function ChallengeView({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container border border-border text-xs font-mono">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container  text-xs font-mono">
             <Ban className="w-3.5 h-3.5 text-rose-400" />
             <span className="text-zinc-400">Vetos:</span>
             <strong className={vetoesLeft > 0 ? 'text-white' : 'text-zinc-500'}>
@@ -369,7 +369,7 @@ export default function ChallengeView({
             <button
               type="button"
               onClick={handleSendPendingToRoulette}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 text-xs font-gamer font-bold transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-container hover:bg-surface-high text-accent-bright text-xs font-gamer font-bold transition-all cursor-pointer"
             >
               <Dices className="w-3.5 h-3.5" />
               Roletar Pendentes

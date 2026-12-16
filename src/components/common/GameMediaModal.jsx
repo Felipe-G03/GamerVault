@@ -203,7 +203,7 @@ export default function GameMediaModal({ game, onClose, onSave }) {
                     alt="Preview"
                     className="w-full h-full object-cover"
                     onError={(e) => {
-                      e.target.src = 'https://via.placeholder.com/300x180?text=Imagem+Inválida';
+                      e.target.style.display = 'none';
                     }}
                   />
                 ) : (

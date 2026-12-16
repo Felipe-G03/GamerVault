@@ -236,14 +236,14 @@ export default function VaultView({ games = [], onAddGameClick, onEditGame, onDe
       {/* Barra de Filtros de Status, Busca e Ordenação */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3.5">
         {/* Filtro de Status em Abas Segmentadas */}
-        <div className="flex items-center gap-1 p-1 bg-surface-container/80 rounded-2xl border border-white/5 backdrop-blur-md shadow-inner overflow-x-auto scrollbar-none">
+        <div className="flex items-center gap-1 p-1 bg-surface-container/80 rounded-2xl  backdrop-blur-md shadow-inner overflow-x-auto scrollbar-none">
           {filterOptions.map(opt => (
             <button
               key={opt.id}
               onClick={() => setStatusFilter(opt.id)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 active-press cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors duration-200 active-press cursor-pointer ${
                 statusFilter === opt.id
-                  ? 'bg-surface-high text-white shadow-sm border border-white/10 font-bold'
+                  ? 'bg-surface-high text-white shadow-sm  font-bold'
                   : 'text-zinc-400 hover:text-white hover:bg-surface/50'
               }`}
             >
@@ -262,17 +262,17 @@ export default function VaultView({ games = [], onAddGameClick, onEditGame, onDe
               placeholder="Filtrar por nome ou gênero..."
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 bg-surface/80 border border-white/10 focus:border-accent-bright/80 rounded-xl text-xs font-sans text-white placeholder-zinc-500 focus:outline-none transition-all shadow-inner focus:shadow-[0_0_15px_var(--accent-glow)]"
+              className="w-full pl-9 pr-3 py-2 bg-surface/80  focus:border-accent-bright/80 rounded-xl text-xs font-sans text-white placeholder-zinc-500 focus:outline-none focus:border-accent-bright focus-visible:ring-2 focus-visible:ring-accent-bright/50 transition-colors shadow-inner focus:shadow-[0_0_15px_var(--accent-glow)]"
             />
           </div>
 
           {/* Seletor "Ordenar por" */}
-          <div className="flex items-center gap-2 bg-surface/80 border border-white/10 px-3 py-2 rounded-xl text-xs text-zinc-300 backdrop-blur-md">
+          <div className="flex items-center gap-2 bg-surface/80  px-3 py-2 rounded-xl text-xs text-zinc-300 backdrop-blur-md">
             <span className="text-[11px] font-mono text-zinc-400 hidden sm:inline">Ordenar:</span>
             <select
               value={sortBy}
               onChange={e => setSortBy(e.target.value)}
-              className="bg-transparent text-xs text-white focus:outline-none cursor-pointer font-medium"
+              className="bg-transparent text-xs text-white focus:outline-none focus:border-accent-bright focus-visible:ring-2 focus-visible:ring-accent-bright/50 cursor-pointer font-medium"
             >
               <option value="dateFinished" className="bg-surface-low text-zinc-200">Data</option>
               <option value="rating" className="bg-surface-low text-zinc-200">Nota</option>
@@ -292,7 +292,7 @@ export default function VaultView({ games = [], onAddGameClick, onEditGame, onDe
           {/* Botão Adicionar Jogo */}
           <button
             onClick={onAddGameClick}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-accent-bright hover:bg-accent text-black font-gamer font-bold text-xs tracking-wider transition-all shadow-[0_0_20px_var(--accent-glow)] active:scale-95 whitespace-nowrap cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-accent-bright hover:bg-accent text-black font-gamer font-bold text-xs tracking-wider transition-colors shadow-[0_0_20px_var(--accent-glow)] active:scale-95 whitespace-nowrap cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Adicionar Jogo</span>
@@ -315,7 +315,7 @@ export default function VaultView({ games = [], onAddGameClick, onEditGame, onDe
                   {/* Header da Coleção */}
                   <div
                     onClick={() => toggleYearCollapse(grp.category)}
-                    className="flex items-center justify-between p-4 rounded-2xl border border-white/5 bg-surface-container/60 hover:bg-surface-container/90 backdrop-blur-md cursor-pointer select-none transition-all duration-300 shadow-md group"
+                    className="flex items-center justify-between p-4 rounded-2xl  bg-surface-container/60 hover:bg-surface-container/90 backdrop-blur-md cursor-pointer select-none transition-colors duration-300 shadow-md group"
                   >
                     <div className="flex items-center gap-3">
                       <div
@@ -344,7 +344,7 @@ export default function VaultView({ games = [], onAddGameClick, onEditGame, onDe
                           ) : (
                             <span>Outros / Sem Data</span>
                           )}
-                          <span className="text-xs font-mono font-bold text-zinc-300 bg-surface-high/80 px-2.5 py-0.5 rounded-full border border-white/10">
+                          <span className="text-xs font-mono font-bold text-zinc-300 bg-surface-high/80 px-2.5 py-0.5 rounded-full ">
                             {grp.games.length} {grp.games.length === 1 ? 'jogo' : 'jogos'}
                           </span>
                         </h2>
@@ -470,7 +470,7 @@ export default function VaultView({ games = [], onAddGameClick, onEditGame, onDe
           </div>
           <button
             onClick={onAddGameClick}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition-all shadow-neon-orange"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition-colors shadow-neon-orange"
           >
             <Plus className="w-4 h-4" />
             Cadastrar Primeiro Jogo

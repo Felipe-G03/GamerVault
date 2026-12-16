@@ -238,14 +238,14 @@ export default function ShowcaseEditModal({ showcase, userGames = [], onSave, on
                     placeholder="Nome do Jogo"
                     value={customGameTitle}
                     onChange={(e) => setCustomGameTitle(e.target.value)}
-                    className="px-3 py-1.5 bg-[#0f111a] border border-[#262a3d] rounded-lg text-xs text-white placeholder-gray-500 focus:outline-none"
+                    className="px-3 py-1.5 bg-[#0f111a] border border-[#262a3d] rounded-lg text-xs text-white placeholder-gray-500 focus:outline-none focus:border-accent-bright focus-visible:ring-2 focus-visible:ring-accent-bright/50"
                   />
                   <input
                     type="url"
                     placeholder="URL da Capa (opcional)"
                     value={customGameCover}
                     onChange={(e) => setCustomGameCover(e.target.value)}
-                    className="px-3 py-1.5 bg-[#0f111a] border border-[#262a3d] rounded-lg text-xs text-white placeholder-gray-500 focus:outline-none"
+                    className="px-3 py-1.5 bg-[#0f111a] border border-[#262a3d] rounded-lg text-xs text-white placeholder-gray-500 focus:outline-none focus:border-accent-bright focus-visible:ring-2 focus-visible:ring-accent-bright/50"
                   />
                 </div>
                 <input
@@ -253,7 +253,7 @@ export default function ShowcaseEditModal({ showcase, userGames = [], onSave, on
                   placeholder="Comentário ou motivo (ex: História horrível)"
                   value={customGameNote}
                   onChange={(e) => setCustomGameNote(e.target.value)}
-                  className="w-full px-3 py-1.5 bg-[#0f111a] border border-[#262a3d] rounded-lg text-xs text-white placeholder-gray-500 focus:outline-none"
+                  className="w-full px-3 py-1.5 bg-[#0f111a] border border-[#262a3d] rounded-lg text-xs text-white placeholder-gray-500 focus:outline-none focus:border-accent-bright focus-visible:ring-2 focus-visible:ring-accent-bright/50"
                 />
                 <div className="flex justify-end gap-2 pt-1">
                   <button
@@ -330,7 +330,7 @@ export default function ShowcaseEditModal({ showcase, userGames = [], onSave, on
                 <button
                   type="button"
                   onClick={() => setSourceMode('library')}
-                  className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                  className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition-colors cursor-pointer flex items-center gap-1.5 ${
                     sourceMode === 'library'
                       ? 'bg-accent-bright text-black shadow-neon-green/30'
                       : 'text-gray-400 hover:text-white'
@@ -343,7 +343,7 @@ export default function ShowcaseEditModal({ showcase, userGames = [], onSave, on
                 <button
                   type="button"
                   onClick={() => setSourceMode('rawg')}
-                  className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                  className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition-colors cursor-pointer flex items-center gap-1.5 ${
                     sourceMode === 'rawg'
                       ? 'bg-cyan-500 text-black shadow-neon-cyan/30'
                       : 'text-gray-400 hover:text-white'
@@ -379,7 +379,7 @@ export default function ShowcaseEditModal({ showcase, userGames = [], onSave, on
                       <button
                         type="button"
                         onClick={() => setSourceMode('rawg')}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-gamer font-bold text-xs transition-all shadow-neon-cyan/30 cursor-pointer"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-gamer font-bold text-xs transition-colors shadow-neon-cyan/30 cursor-pointer"
                       >
                         <Globe className="w-3.5 h-3.5" />
                         <span>Pesquisar "{searchQuery}" no Catálogo Global RAWG (500k+ Jogos)</span>
@@ -399,11 +399,11 @@ export default function ShowcaseEditModal({ showcase, userGames = [], onSave, on
                             coverUrl: libGame.coverUrl || libGame.imageUrl,
                             rating: libGame.rating
                           })}
-                          className="flex flex-col p-2 rounded-xl bg-[#131624] hover:bg-[#1b2034] border border-[#24293d] hover:border-accent-bright/50 text-left transition-all group cursor-pointer"
+                          className="flex flex-col p-2 rounded-xl bg-[#131624] hover:bg-[#1b2034] border border-[#24293d] hover:border-accent-bright/50 text-left transition-colors group cursor-pointer"
                         >
                           <div className="aspect-[3/4] w-full rounded-lg overflow-hidden bg-black/60 relative">
                             {libGame.coverUrl || libGame.imageUrl ? (
-                              <img src={libGame.coverUrl || libGame.imageUrl} alt={libGame.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                              <img src={libGame.coverUrl || libGame.imageUrl} alt={libGame.title} className="w-full h-full object-cover group- transition-transform" />
                             ) : (
                               <div className="w-full h-full flex items-center justify-center text-xs text-gray-500">
                                 🎮
@@ -462,11 +462,11 @@ export default function ShowcaseEditModal({ showcase, userGames = [], onSave, on
                             coverUrl: gameCover,
                             rating: rawgGame.rating
                           })}
-                          className="flex flex-col p-2 rounded-xl bg-[#131624] hover:bg-[#1a2238] border border-[#24293d] hover:border-cyan-400/50 text-left transition-all group cursor-pointer"
+                          className="flex flex-col p-2 rounded-xl bg-[#131624] hover:bg-[#1a2238] border border-[#24293d] hover:border-cyan-400/50 text-left transition-colors group cursor-pointer"
                         >
                           <div className="aspect-[3/4] w-full rounded-lg overflow-hidden bg-black/60 relative">
                             {gameCover ? (
-                              <img src={gameCover} alt={gameTitle} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                              <img src={gameCover} alt={gameTitle} className="w-full h-full object-cover group- transition-transform" />
                             ) : (
                               <div className="w-full h-full flex items-center justify-center text-xs text-gray-500">
                                 🎮
@@ -514,7 +514,7 @@ export default function ShowcaseEditModal({ showcase, userGames = [], onSave, on
             </button>
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-xl bg-accent-bright hover:bg-emerald-400 text-black font-gamer font-bold text-xs transition-all shadow-neon-green cursor-pointer"
+              className="px-6 py-2.5 rounded-xl bg-accent-bright hover:bg-emerald-400 text-black font-gamer font-bold text-xs transition-colors shadow-neon-green cursor-pointer"
             >
               Salvar Vitrine
             </button>

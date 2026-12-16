@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "unslop-anything": {
+      "source": "erkamyaman/unslop-anything",
+      "sourceType": "github",
+      "skillPath": "skills/unslop-anything/SKILL.md",
+      "computedHash": "001d2e8f6780d82afc164499406f4294cdd1c0f99c8f3180c46609b662c35a33"
+    }
+  }
+}

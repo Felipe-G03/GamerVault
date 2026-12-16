@@ -164,7 +164,7 @@ export default function DealsRadarView({ user }) {
       {/* 1. HERO SPOTLIGHT BANNER: ESTILO LOJA DIGITAL (STEAM / EPIC) */}
       {/* ============================================================ */}
       {heroDeal && (
-        <div className="relative rounded-3xl overflow-hidden border border-cyan-500/40 shadow-[0_0_50px_rgba(6,182,212,0.2)] bg-[#0d1017]">
+        <div className="relative rounded-3xl overflow-hidden  shadow-[0_0_50px_rgba(6,182,212,0.2)] bg-[#0d1017]">
           {/* Imagem de Fundo Panorâmica */}
           <div className="absolute inset-0">
             <img 
@@ -179,7 +179,7 @@ export default function DealsRadarView({ user }) {
           <div className="relative z-10 p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="space-y-3 max-w-xl">
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-extrabold uppercase tracking-widest bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 flex items-center gap-1.5 shadow-[0_0_15px_rgba(6,182,212,0.3)]">
+                <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-extrabold uppercase tracking-widest bg-accent-subtle text-accent-bright  flex items-center gap-1.5 shadow-[0_0_15px_rgba(6,182,212,0.3)]">
                   <Sparkles className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
                   DESTAQUE DA SEMANA NO BRASIL
                 </span>
@@ -223,7 +223,7 @@ export default function DealsRadarView({ user }) {
                 <button
                   type="button"
                   onClick={() => setSelectedDeal(heroDeal)}
-                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black text-xs sm:text-sm font-gamer font-extrabold tracking-wider shadow-[0_0_25px_rgba(6,182,212,0.4)] transition-all active-press"
+                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black text-xs sm:text-sm font-gamer font-extrabold tracking-wider shadow-[0_0_25px_rgba(6,182,212,0.4)] transition-colors active-press"
                 >
                   <ShoppingBag className="w-4 h-4" />
                   <span>Ver Oferta & Comparar Lojas</span>
@@ -245,7 +245,7 @@ export default function DealsRadarView({ user }) {
               <img 
                 src={heroDeal.coverUrl} 
                 alt={heroDeal.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                className="w-full h-full object-cover group- transition-transform duration-300"
               />
             </div>
           </div>
@@ -264,10 +264,10 @@ export default function DealsRadarView({ user }) {
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <button
               onClick={() => { setViewMode('store'); setSearchTerm(''); }}
-              className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-gamer font-bold transition-all ${
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-gamer font-bold transition-colors ${
                 viewMode === 'store'
                   ? 'bg-cyan-500 text-black font-extrabold shadow-[0_0_15px_rgba(6,182,212,0.3)]'
-                  : 'bg-surface hover:bg-surface-high text-gray-300 border border-white/10'
+                  : 'bg-surface hover:bg-surface-high text-gray-300 '
               }`}
             >
               <Store className="w-4 h-4" />
@@ -276,10 +276,10 @@ export default function DealsRadarView({ user }) {
 
             <button
               onClick={() => setViewMode('tracked')}
-              className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-gamer font-bold transition-all ${
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-gamer font-bold transition-colors ${
                 viewMode === 'tracked'
                   ? 'bg-purple-600 text-white shadow-[0_0_15px_rgba(168,85,247,0.4)]'
-                  : 'bg-surface hover:bg-surface-high text-gray-300 border border-white/10'
+                  : 'bg-surface hover:bg-surface-high text-gray-300 '
               }`}
             >
               <Bell className="w-4 h-4 text-purple-300" />
@@ -295,7 +295,7 @@ export default function DealsRadarView({ user }) {
               placeholder="Buscar qualquer jogo por nome..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-9 py-2 rounded-xl bg-black/40 border border-[#2c3247] focus:border-cyan-400 text-xs font-mono text-white placeholder-gray-500 focus:outline-none transition-colors"
+              className="w-full pl-10 pr-9 py-2 rounded-xl bg-black/40 border border-[#2c3247] focus:border-cyan-400 text-xs font-mono text-white placeholder-gray-500 focus:outline-none focus:border-accent-bright focus-visible:ring-2 focus-visible:ring-accent-bright/50 transition-colors"
             />
             {searchTerm && (
               <button 
@@ -316,7 +316,7 @@ export default function DealsRadarView({ user }) {
               <button
                 type="button"
                 onClick={() => setFilterMode('curated')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-colors ${
                   filterMode === 'curated'
                     ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 shadow-[0_0_12px_rgba(6,182,212,0.4)]'
                     : 'text-gray-400 hover:text-white'
@@ -329,7 +329,7 @@ export default function DealsRadarView({ user }) {
               <button
                 type="button"
                 onClick={() => setFilterMode('all')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-colors ${
                   filterMode === 'all'
                     ? 'bg-zinc-700 text-white shadow-sm'
                     : 'text-gray-400 hover:text-white'
@@ -346,7 +346,7 @@ export default function DealsRadarView({ user }) {
               <select
                 value={selectedSort}
                 onChange={(e) => setSelectedSort(e.target.value)}
-                className="bg-transparent text-xs font-mono text-cyan-300 focus:outline-none cursor-pointer"
+                className="bg-transparent text-xs font-mono text-cyan-300 focus:outline-none focus:border-accent-bright focus-visible:ring-2 focus-visible:ring-accent-bright/50 cursor-pointer"
               >
                 <option value="popular" className="bg-[#0f121a] text-white">🌟 Destaques & Mais Vendidos</option>
                 <option value="-cut" className="bg-[#0f121a] text-white">📉 Maior Desconto %</option>
@@ -360,7 +360,7 @@ export default function DealsRadarView({ user }) {
               <select
                 value={selectedPriceRange}
                 onChange={(e) => setSelectedPriceRange(e.target.value)}
-                className="bg-transparent text-xs font-mono text-emerald-400 focus:outline-none cursor-pointer"
+                className="bg-transparent text-xs font-mono text-emerald-400 focus:outline-none focus:border-accent-bright focus-visible:ring-2 focus-visible:ring-accent-bright/50 cursor-pointer"
               >
                 <option value="all" className="bg-[#0f121a] text-white">Todos os Preços</option>
                 <option value="under20" className="bg-[#0f121a] text-white">Até R$ 20,00</option>
@@ -377,7 +377,7 @@ export default function DealsRadarView({ user }) {
               <select
                 value={selectedStore}
                 onChange={(e) => setSelectedStore(e.target.value)}
-                className="bg-transparent text-xs font-mono text-white focus:outline-none cursor-pointer"
+                className="bg-transparent text-xs font-mono text-white focus:outline-none focus:border-accent-bright focus-visible:ring-2 focus-visible:ring-accent-bright/50 cursor-pointer"
               >
                 {POPULAR_SHOPS.map(s => (
                   <option key={s.id} value={s.id} className="bg-[#0f121a] text-white">
@@ -389,12 +389,12 @@ export default function DealsRadarView({ user }) {
 
             {/* Selo Informativo do Modo */}
             {filterMode === 'curated' ? (
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-[10px] font-mono text-cyan-300 font-semibold">
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-cyan-500/10  text-[10px] font-mono text-cyan-300 font-semibold">
                 <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
                 <span>Rank Global & Validação Steam</span>
               </div>
             ) : (
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[10px] font-mono text-amber-300 font-semibold">
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-500/10  text-[10px] font-mono text-amber-300 font-semibold">
                 <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
                 <span>Catálogo Aberto (Sem DLCs/OSTs)</span>
               </div>
@@ -430,7 +430,7 @@ export default function DealsRadarView({ user }) {
           {viewMode === 'tracked' && (
             <button
               onClick={() => setViewMode('store')}
-              className="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black text-xs font-gamer font-extrabold transition-all shadow-md"
+              className="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black text-xs font-gamer font-extrabold transition-colors shadow-md"
             >
               Explorar Ofertas da Loja
             </button>
@@ -458,13 +458,13 @@ export default function DealsRadarView({ user }) {
             type="button"
             disabled={currentPage <= 1 || loading}
             onClick={() => handlePageChange(currentPage - 1)}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0f121a] hover:bg-surface-high border border-border text-xs font-mono font-bold text-white transition-all disabled:opacity-30 disabled:pointer-events-none active:scale-95"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0f121a] hover:bg-surface-high border border-border text-xs font-mono font-bold text-white transition-colors disabled:opacity-30 disabled:pointer-events-none active:scale-95"
           >
             <ChevronLeft className="w-4 h-4" />
             <span>Anterior</span>
           </button>
 
-          <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface border border-white/10 text-xs font-mono">
+          <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface  text-xs font-mono">
             <span className="text-gray-400">Página</span>
             <span className="font-bold text-cyan-400">{currentPage}</span>
           </div>
@@ -473,7 +473,7 @@ export default function DealsRadarView({ user }) {
             type="button"
             disabled={!hasMore || loading}
             onClick={() => handlePageChange(currentPage + 1)}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0f121a] hover:bg-surface-high border border-border text-xs font-mono font-bold text-white transition-all disabled:opacity-30 disabled:pointer-events-none active:scale-95"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0f121a] hover:bg-surface-high border border-border text-xs font-mono font-bold text-white transition-colors disabled:opacity-30 disabled:pointer-events-none active:scale-95"
           >
             <span>Próxima</span>
             <ChevronRight className="w-4 h-4" />

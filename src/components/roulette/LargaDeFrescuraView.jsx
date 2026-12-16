@@ -203,8 +203,9 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
   }, [items]);
 
   // 2. Animação de Giro da Roleta
-  const handleSpinRoulette = () => {
-    if (items.length < 2 || isSpinning) return;
+  const handleSpinRoulette = (overrideItems = null) => {
+    const spinItems = Array.isArray(overrideItems) ? overrideItems : getRouletteItems();
+    if (spinItems.length < 2 || isSpinning) return;
     setIsSpinning(true);
     setWinnerGame(null);
 
@@ -222,7 +223,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
       rotationRef.current = currentRotation;
 
       // Som de tick ao trocar de fatia no ponteiro
-      const numSlices = items.length;
+      const numSlices = spinItems.length;
       const sliceAngle = (2 * Math.PI) / numSlices;
       // Ponteiro está no topo (3 * PI / 2 radianos)
       const pointerAngle = (3 * Math.PI) / 2;
@@ -265,7 +266,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
           ctx.font = numSlices > 10 ? 'bold 11px sans-serif' : 'bold 13px sans-serif';
           ctx.shadowColor = 'rgba(0,0,0,0.85)';
           ctx.shadowBlur = 4;
-          const title = items[i].title;
+          const title = spinItems[i].title;
           const displayTitle = title.length > 18 ? title.slice(0, 16) + '...' : title;
           ctx.fillText(displayTitle, r - 18, 5);
           ctx.restore();
@@ -289,7 +290,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
       } else {
         setIsSpinning(false);
         playWinSound();
-        const winner = items[currentSlice % items.length];
+        const winner = spinItems[currentSlice % spinItems.length];
         setWinnerGame(winner);
       }
     };
@@ -469,7 +470,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
         <div className="flex items-center gap-1.5 p-1 bg-surface rounded-xl border border-border self-start md:self-auto">
           <button
             onClick={() => setMode('roulette')}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all ${
+            className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
               mode === 'roulette'
                 ? 'bg-accent-bright text-surface-low shadow-sm font-bold'
                 : 'text-gray-400 hover:text-white hover:bg-surface-high'
@@ -483,7 +484,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
               setMode('tournament');
               startTournament();
             }}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all ${
+            className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
               mode === 'tournament'
                 ? 'bg-orange-500 text-surface-low shadow-sm font-bold'
                 : 'text-gray-400 hover:text-white hover:bg-surface-high'
@@ -521,9 +522,9 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
 
               {/* Botão de Giro */}
               <button
-                onClick={handleSpinRoulette}
+                onClick={() => handleSpinRoulette()}
                 disabled={items.length < 2 || isSpinning}
-                className="px-8 py-3.5 rounded-xl bg-accent-bright hover:bg-accent-bright/90 disabled:opacity-40 text-surface-low font-gamer font-bold text-sm tracking-wider uppercase shadow-[0_0_25px_var(--accent-glow)] transition-all active-press flex items-center gap-2"
+                className="px-8 py-3.5 rounded-xl bg-accent-bright hover:bg-accent-bright/90 disabled:opacity-40 text-surface-low font-gamer font-bold text-sm tracking-wider uppercase shadow-[0_0_25px_var(--accent-glow)] transition-colors active-press flex items-center gap-2"
               >
                 <Dices className={`w-5 h-5 ${isSpinning ? 'animate-spin' : ''}`} />
                 {isSpinning ? 'GIRANDO...' : 'GIRAR / LARGA DE FRESCURA'}
@@ -569,7 +570,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
                     <img
                       src={tournamentWinner.imageUrl}
                       alt={tournamentWinner.title}
-                      className="w-full h-44 rounded-xl object-cover border border-white/10 shadow-lg mx-auto"
+                      className="w-full h-44 rounded-xl object-cover  shadow-lg mx-auto"
                     />
                   )}
 
@@ -602,7 +603,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
 
                   {/* Se for partida com Bye (Ímpar que passa direto) */}
                   {matches[currentMatchIndex].isBye ? (
-                    <div className="p-6 rounded-2xl bg-surface border border-amber-500/30 text-center space-y-3">
+                    <div className="p-6 rounded-2xl bg-surface  text-center space-y-3">
                       <span className="text-xs font-mono text-amber-400 uppercase font-semibold">
                         Sorteio Ímpar • Passou Direto de Fase!
                       </span>
@@ -611,7 +612,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
                       </h3>
                       <button
                         onClick={() => handleSelectTournamentWinner(matches[currentMatchIndex].gameA)}
-                        className="px-6 py-2.5 bg-accent-bright text-surface-low font-bold rounded-xl text-xs hover:bg-accent-bright/90 transition-all"
+                        className="px-6 py-2.5 bg-accent-bright text-surface-low font-bold rounded-xl text-xs hover:bg-accent-bright/90 transition-colors"
                       >
                         Avançar para o Próximo Round
                       </button>
@@ -627,7 +628,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
                       {/* Card Jogo A */}
                       <div
                         onClick={() => handleSelectTournamentWinner(matches[currentMatchIndex].gameA)}
-                        className="p-4 rounded-2xl bg-surface border border-border/80 hover:border-accent-bright/60 transition-all cursor-pointer group flex flex-col justify-between h-64 relative overflow-hidden shadow-sm"
+                        className="p-4 rounded-2xl bg-surface  hover:border-accent-bright/60 transition-colors cursor-pointer group flex flex-col justify-between h-64 relative overflow-hidden shadow-sm"
                       >
                         {matches[currentMatchIndex].gameA.imageUrl && (
                           <div
@@ -641,7 +642,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
                             {matches[currentMatchIndex].gameA.title}
                           </h4>
                         </div>
-                        <button className="relative z-10 w-full py-2 bg-accent-bright/15 group-hover:bg-accent-bright text-accent-bright group-hover:text-surface-low font-bold text-xs rounded-xl border border-accent-bright/30 transition-all">
+                        <button className="relative z-10 w-full py-2 bg-accent-bright/15 group-hover:bg-accent-bright text-accent-bright group-hover:text-surface-low font-bold text-xs rounded-xl border border-accent-bright/30 transition-colors">
                           Escolher Este Jogo
                         </button>
                       </div>
@@ -649,7 +650,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
                       {/* Card Jogo B */}
                       <div
                         onClick={() => handleSelectTournamentWinner(matches[currentMatchIndex].gameB)}
-                        className="p-4 rounded-2xl bg-surface border border-border/80 hover:border-orange-500/60 transition-all cursor-pointer group flex flex-col justify-between h-64 relative overflow-hidden shadow-sm"
+                        className="p-4 rounded-2xl bg-surface  hover:border-orange-500/60 transition-colors cursor-pointer group flex flex-col justify-between h-64 relative overflow-hidden shadow-sm"
                       >
                         {matches[currentMatchIndex].gameB.imageUrl && (
                           <div
@@ -663,7 +664,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
                             {matches[currentMatchIndex].gameB.title}
                           </h4>
                         </div>
-                        <button className="relative z-10 w-full py-2 bg-orange-500/15 group-hover:bg-orange-500 text-orange-400 group-hover:text-surface-low font-bold text-xs rounded-xl border border-orange-500/30 transition-all">
+                        <button className="relative z-10 w-full py-2 bg-orange-500/15 group-hover:bg-orange-500 text-orange-400 group-hover:text-surface-low font-bold text-xs rounded-xl border border-orange-500/30 transition-colors">
                           Escolher Este Jogo
                         </button>
                       </div>
@@ -683,7 +684,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
                   </div>
                   <button
                     onClick={startTournament}
-                    className="px-6 py-3 bg-orange-500 hover:bg-orange-600 text-surface-low font-gamer font-bold text-xs tracking-wider uppercase rounded-xl shadow-md transition-all active-press flex items-center justify-center gap-2 mx-auto"
+                    className="px-6 py-3 bg-orange-500 hover:bg-orange-600 text-surface-low font-gamer font-bold text-xs tracking-wider uppercase rounded-xl shadow-md transition-colors active-press flex items-center justify-center gap-2 mx-auto"
                   >
                     <Play className="w-4 h-4 fill-current" />
                     Iniciar Mata-Mata Agora
@@ -725,14 +726,14 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
           <div className="grid grid-cols-2 gap-2">
             <button
               onClick={() => setShowHubModal(true)}
-              className="p-2.5 rounded-xl bg-surface hover:bg-surface-high border border-border text-xs font-semibold text-gray-200 transition-all flex items-center justify-center gap-2"
+              className="p-2.5 rounded-xl bg-surface hover:bg-surface-high border border-border text-xs font-semibold text-gray-200 transition-colors flex items-center justify-center gap-2"
             >
               <Layers className="w-4 h-4 text-sky-400" />
               Do Meu Hub
             </button>
             <button
               onClick={() => setShowBacklogModal(true)}
-              className="p-2.5 rounded-xl bg-surface hover:bg-surface-high border border-border text-xs font-semibold text-gray-200 transition-all flex items-center justify-center gap-2"
+              className="p-2.5 rounded-xl bg-surface hover:bg-surface-high border border-border text-xs font-semibold text-gray-200 transition-colors flex items-center justify-center gap-2"
             >
               <Bookmark className="w-4 h-4 text-pink-400" />
               Do Backlog
@@ -743,7 +744,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
             <button
               type="button"
               onClick={handleImportChallengeGames}
-              className="w-full p-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-xs font-gamer font-bold text-amber-300 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full p-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-xs font-gamer font-bold text-amber-300 transition-colors flex items-center justify-center gap-2 cursor-pointer"
               title="Substitui a roleta pelos jogos pendentes do seu Desafio 2027"
             >
               <Trophy className="w-4 h-4 text-amber-400" />
@@ -804,7 +805,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
               items.map((item, idx) => (
                 <div
                   key={item.id || idx}
-                  className="flex items-center justify-between p-2 rounded-xl bg-surface/70 border border-border/60 hover:border-border text-xs text-slate-200 group"
+                  className="flex items-center justify-between p-2 rounded-xl bg-surface/70  hover:border-border text-xs text-slate-200 group"
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     <span
@@ -814,7 +815,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
                     <span className="truncate font-medium">{item.title}</span>
                   </div>
                   <button
-                    onClick={() => removeRouletteItem(item.id)}
+                    onClick={() => { const next = removeRouletteItem(item.id) || getRouletteItems(); setItems(next); }}
                     className="p-1 rounded text-white/60 hover:text-rose-300 hover:bg-rose-950/40 transition-colors"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -850,7 +851,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
               <img
                 src={winnerGame.imageUrl}
                 alt={winnerGame.title}
-                className="w-full h-40 rounded-xl object-cover border border-white/10 shadow-md"
+                className="w-full h-40 rounded-xl object-cover  shadow-md"
               />
             )}
 
@@ -860,7 +861,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
                   setSelectedGameForModal(winnerGame);
                   setWinnerGame(null);
                 }}
-                className="w-full py-2.5 bg-accent-bright hover:bg-accent-bright/90 text-surface-low font-bold text-xs rounded-xl transition-all shadow-sm flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 bg-accent-bright hover:bg-accent-bright/90 text-surface-low font-bold text-xs rounded-xl transition-colors shadow-sm flex items-center justify-center gap-1.5"
               >
                 <Play className="w-4 h-4 fill-current" />
                 Bora Jogar / Ver Detalhes
@@ -868,9 +869,14 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
 
               <button
                 onClick={() => {
-                  removeRouletteItem(winnerGame.id);
+                  const nextItems = removeRouletteItem(winnerGame.id) || getRouletteItems();
+                  setItems(nextItems);
                   setWinnerGame(null);
-                  handleSpinRoulette();
+                  if (nextItems.length >= 2) {
+                    handleSpinRoulette(nextItems);
+                  } else if (nextItems.length === 1) {
+                    setWinnerGame(nextItems[0]);
+                  }
                 }}
                 className="w-full py-2 bg-surface-high hover:bg-surface-higher text-gray-300 text-xs font-semibold rounded-xl border border-border transition-colors flex items-center justify-center gap-1.5"
               >
@@ -924,7 +930,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
                         else next.add(g.id || g.title);
                         setSelectedHubIds(next);
                       }}
-                      className={`p-2.5 rounded-xl border transition-all cursor-pointer flex items-center gap-3 ${
+                      className={`p-2.5 rounded-xl border transition-colors cursor-pointer flex items-center gap-3 ${
                         isChecked
                           ? 'bg-sky-500/15 border-sky-400 text-white'
                           : 'bg-surface border-border/80 text-gray-300 hover:border-gray-600'
@@ -1005,7 +1011,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
                         else next.add(g.id || g.title);
                         setSelectedBacklogIds(next);
                       }}
-                      className={`p-2.5 rounded-xl border transition-all cursor-pointer flex items-center gap-3 ${
+                      className={`p-2.5 rounded-xl border transition-colors cursor-pointer flex items-center gap-3 ${
                         isChecked
                           ? 'bg-pink-500/15 border-pink-400 text-white'
                           : 'bg-surface border-border/80 text-gray-300 hover:border-gray-600'

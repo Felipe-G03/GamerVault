@@ -381,7 +381,7 @@ export default function HubView({ games = [], onAddGame, onUpdateGame, userId })
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6 animate-in fade-in duration-300">
       {/* Top Banner / Header do Hub */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-r from-surface-container via-surface to-surface-low border border-border/80 shadow-xl relative overflow-hidden">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-r from-surface-container via-surface to-surface-low  shadow-xl relative overflow-hidden">
         <div className="absolute top-0 right-0 w-80 h-32 bg-accent-bright/5 rounded-full blur-3xl pointer-events-none"></div>
 
         <div className="space-y-1 z-10">
@@ -407,7 +407,7 @@ export default function HubView({ games = [], onAddGame, onUpdateGame, userId })
         <div className="flex items-center gap-2.5 z-10 flex-wrap">
           <button
             onClick={handleAddManualGame}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-high hover:bg-surface border border-border hover:border-purple-500/60 text-xs font-gamer font-bold text-white tracking-wide transition-all shadow-sm active-press"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-high hover:bg-surface border border-border hover:border-purple-500/60 text-xs font-gamer font-bold text-white tracking-wide transition-colors shadow-sm active-press"
             title="Selecionar um executável (.exe) de jogo independente ou repack"
           >
             <Plus className="w-4 h-4 text-purple-400" />
@@ -417,7 +417,7 @@ export default function HubView({ games = [], onAddGame, onUpdateGame, userId })
           <button
             onClick={handleScanAll}
             disabled={globalScanning}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-accent-bright hover:bg-accent-bright/90 text-surface-low text-xs font-gamer font-bold tracking-wider shadow-neon-green transition-all active-press disabled:opacity-50"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-accent-bright hover:bg-accent-bright/90 text-surface-low text-xs font-gamer font-bold tracking-wider shadow-neon-green transition-colors active-press disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${globalScanning ? 'animate-spin' : ''}`} />
             <span>{globalScanning ? 'Escaneando PC...' : 'Escanear Todas'}</span>
@@ -429,7 +429,7 @@ export default function HubView({ games = [], onAddGame, onUpdateGame, userId })
       <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none select-none">
         <button
           onClick={() => setSelectedPlatformFilter('all')}
-          className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-gamer font-bold tracking-wide transition-all whitespace-nowrap active-press ${
+          className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-gamer font-bold tracking-wide transition-colors whitespace-nowrap active-press ${
             selectedPlatformFilter === 'all'
               ? 'bg-accent-bright text-surface-low shadow-neon-green'
               : 'bg-surface hover:bg-surface-high border border-border text-gray-300'
@@ -447,7 +447,7 @@ export default function HubView({ games = [], onAddGame, onUpdateGame, userId })
             <button
               key={platform.id}
               onClick={() => setSelectedPlatformFilter(platform.id)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-gamer font-bold tracking-wide transition-all whitespace-nowrap active-press border ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-gamer font-bold tracking-wide transition-colors whitespace-nowrap active-press border ${
                 isSelected
                   ? 'bg-surface-high border-accent-bright text-white shadow-sm'
                   : 'bg-surface hover:bg-surface-high border-border text-gray-300'
@@ -466,7 +466,7 @@ export default function HubView({ games = [], onAddGame, onUpdateGame, userId })
         {hiddenGames.length > 0 && (
           <button
             onClick={() => setIsViewingHiddenModal(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-gamer font-bold tracking-wide transition-all whitespace-nowrap border bg-rose-500/10 border-rose-500/30 text-rose-300 hover:bg-rose-500/20 active-press cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-gamer font-bold tracking-wide transition-colors whitespace-nowrap border bg-rose-500/10 border-rose-500/30 text-rose-300 hover:bg-rose-500/20 active-press cursor-pointer"
             title="Ver e restaurar jogos ocultados do Hub"
           >
             <EyeOff className="w-3.5 h-3.5 text-rose-400" />
@@ -488,7 +488,7 @@ export default function HubView({ games = [], onAddGame, onUpdateGame, userId })
             placeholder="Buscar jogo no Hub..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 rounded-xl bg-surface border border-border text-xs text-white placeholder-gray-500 focus:outline-none focus:border-accent-bright transition-all"
+            className="w-full pl-9 pr-3 py-2 rounded-xl bg-surface border border-border text-xs text-white placeholder-gray-500 focus:outline-none focus:border-accent-bright transition-colors"
           />
         </div>
 
@@ -503,7 +503,7 @@ export default function HubView({ games = [], onAddGame, onUpdateGame, userId })
           <div className="flex items-center gap-1 p-1 rounded-xl bg-surface border border-border">
             <button
               onClick={() => setViewMode('accordions')}
-              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono transition-all ${
+              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono transition-colors ${
                 viewMode === 'accordions'
                   ? 'bg-accent-bright/20 border border-accent-bright/40 text-accent-bright font-bold'
                   : 'text-gray-400 hover:text-white'
@@ -516,7 +516,7 @@ export default function HubView({ games = [], onAddGame, onUpdateGame, userId })
 
             <button
               onClick={() => setViewMode('grid')}
-              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono transition-all ${
+              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono transition-colors ${
                 viewMode === 'grid'
                   ? 'bg-accent-bright/20 border border-accent-bright/40 text-accent-bright font-bold'
                   : 'text-gray-400 hover:text-white'
@@ -590,7 +590,7 @@ export default function HubView({ games = [], onAddGame, onUpdateGame, userId })
             return (
               <section
                 key={platform.id}
-                className="rounded-2xl border border-border bg-surface-low/50 overflow-hidden shadow-sm transition-all"
+                className="rounded-2xl border border-border bg-surface-low/50 overflow-hidden shadow-sm transition-colors"
               >
                 {/* Cabeçalho da Sanfona */}
                 <div
@@ -622,7 +622,7 @@ export default function HubView({ games = [], onAddGame, onUpdateGame, userId })
                   <div className="flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
                     <button
                       onClick={() => setFolderModalPlatform(platform)}
-                      className="p-1.5 rounded-lg bg-surface hover:bg-surface-high border border-border hover:border-accent-bright/60 text-gray-400 hover:text-white transition-all active-press"
+                      className="p-1.5 rounded-lg bg-surface hover:bg-surface-high border border-border hover:border-accent-bright/60 text-gray-400 hover:text-white transition-colors active-press"
                       title="Configurar pasta de jogos desta coleção"
                     >
                       <Settings className="w-3.5 h-3.5" />
@@ -631,7 +631,7 @@ export default function HubView({ games = [], onAddGame, onUpdateGame, userId })
                     <button
                       onClick={() => handleScanPlatform(platform.id)}
                       disabled={isScanning}
-                      className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface hover:bg-surface-high border border-border hover:border-accent-bright/60 text-[11px] font-mono text-gray-300 hover:text-white transition-all active-press disabled:opacity-50"
+                      className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface hover:bg-surface-high border border-border hover:border-accent-bright/60 text-[11px] font-mono text-gray-300 hover:text-white transition-colors active-press disabled:opacity-50"
                       title="Escanear apenas esta pasta"
                     >
                       <RefreshCw className={`w-3 h-3 ${isScanning ? 'animate-spin text-accent-bright' : ''}`} />
@@ -699,7 +699,7 @@ export default function HubView({ games = [], onAddGame, onUpdateGame, userId })
                         </div>
                         <button
                           onClick={() => setFolderModalPlatform(platform)}
-                          className="px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-high border border-border hover:border-accent-bright text-[11px] font-gamer font-bold text-accent-bright transition-all"
+                          className="px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-high border border-border hover:border-accent-bright text-[11px] font-gamer font-bold text-accent-bright transition-colors"
                         >
                           Configurar Pasta
                         </button>

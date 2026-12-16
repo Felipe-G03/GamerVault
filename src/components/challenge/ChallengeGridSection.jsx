@@ -124,7 +124,7 @@ export default function ChallengeGridSection({
     <div className="space-y-5">
       {/* Barra de resumo pessoal + balanceamento */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div className="p-4 rounded-2xl bg-surface-container border border-border flex items-center justify-between gap-4">
+        <div className="p-4 rounded-2xl bg-surface-container  flex items-center justify-between gap-4">
           <div>
             <div className="text-[11px] font-mono uppercase text-zinc-400">Seu Progresso em 2027</div>
             <div className="text-lg font-gamer font-bold text-white mt-0.5">
@@ -139,19 +139,19 @@ export default function ChallengeGridSection({
                 <span>
                   Multa atual se encerrar hoje:{' '}
                   <strong className="text-rose-300 font-mono">R$ {myBreakdown?.penalty || 0}</strong> •{' '}
-                  <span className="text-amber-300 font-mono">{myBreakdown?.tickets || 0} bilhete(s)</span>
+                  <span className="text-accent-bright font-mono">{myBreakdown?.tickets || 0} bilhete(s)</span>
                 </span>
               )}
             </div>
           </div>
-          <div className="w-14 h-14 rounded-2xl bg-surface border border-border flex flex-col items-center justify-center shrink-0">
-            <span className="text-lg font-gamer font-extrabold text-emerald-400">
+          <div className="w-14 h-14 rounded-2xl bg-surface  flex flex-col items-center justify-center shrink-0">
+            <span className="text-lg font-gamer font-extrabold text-accent-bright">
               {Math.round(((myBreakdown?.completedCount || 0) / gridSize) * 100)}%
             </span>
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-surface-container border border-border space-y-2">
+        <div className="p-4 rounded-2xl bg-surface-container  space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono uppercase text-zinc-400">
               Balanceamento entre Amigos
@@ -162,7 +162,7 @@ export default function ChallengeGridSection({
                 Grid Balanceado!
               </span>
             ) : (
-              <span className="text-[11px] font-mono text-amber-300">
+              <span className="text-[11px] font-mono text-accent-bright">
                 Mín. {balanceRules.minPerFriend} de cada amigo
               </span>
             )}
@@ -181,8 +181,8 @@ export default function ChallengeGridSection({
                     f.availableCount === 0
                       ? 'bg-surface border-border text-zinc-500'
                       : f.satisfied
-                      ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
-                      : 'bg-amber-500/10 border-amber-500/30 text-amber-300'
+                      ? 'bg-accent-subtle text-accent-bright'
+                      : 'bg-white/[0.05] text-zinc-300'
                   }`}
                 >
                   <span>{f.nickname}:</span>
@@ -218,18 +218,18 @@ export default function ChallengeGridSection({
             return (
               <div
                 key={`empty_${type}_${friend?.uid || idx}`}
-                className="min-h-[260px] rounded-2xl border-2 border-dashed border-border/80 bg-surface/40 p-4 flex flex-col justify-between gap-3"
+                className="min-h-[260px] rounded-2xl border border-dashed border-white/[0.09] bg-surface-low/45 p-4 flex flex-col justify-between gap-3"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="px-2 py-0.5 rounded-md bg-black/50 border border-white/10 text-[10px] font-mono font-bold text-zinc-300">
+                    <span className="px-2 py-0.5 rounded-md bg-black/50  text-[10px] font-mono font-bold text-zinc-300">
                       #{idx + 1}
                     </span>
                     <span
                       className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-gamer font-bold ${
                         type === 'friend'
-                          ? 'bg-cyan-500/15 border border-cyan-500/35 text-cyan-300'
-                          : 'bg-amber-500/15 border border-amber-500/35 text-amber-300'
+                          ? 'bg-white/[0.06] text-zinc-200'
+                          : 'bg-amber-500/15  text-accent-bright'
                       }`}
                     >
                       {type === 'friend' ? <User className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />}
@@ -269,7 +269,7 @@ export default function ChallengeGridSection({
                         if (found) onSelectNominationForGrid?.(found);
                         e.target.value = '';
                       }}
-                      className="w-full px-3 py-2 rounded-xl bg-surface-container border border-amber-500/40 focus:border-amber-400 focus:outline-none text-xs text-white cursor-pointer"
+                      className="w-full px-3 py-2 rounded-xl bg-surface-container border border-white/10 focus:border-accent-bright focus:outline-none text-xs text-white cursor-pointer"
                     >
                       <option value="">
                         {type === 'friend'
@@ -292,7 +292,7 @@ export default function ChallengeGridSection({
                           type="button"
                           disabled={actionBusy}
                           onClick={() => onUnveto?.(vn.id)}
-                          className="w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface hover:bg-amber-500/15 border border-border hover:border-amber-500/40 text-[11px] text-zinc-300 hover:text-amber-300 transition-colors cursor-pointer"
+                          className="w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface hover:bg-amber-500/15  hover:border-amber-500/40 text-[11px] text-zinc-300 hover:text-accent-bright transition-colors cursor-pointer"
                           title="Desfazer veto e recuperar seu ponto de veto"
                         >
                           <RotateCcw className="w-3 h-3" />
@@ -312,13 +312,13 @@ export default function ChallengeGridSection({
           return (
             <div
               key={`${slot.title}_${realIndex}`}
-              className={`group relative rounded-2xl overflow-hidden border flex flex-col transition-all ${
+              className={`group relative rounded-2xl overflow-hidden flex flex-col transition-all ${
                 slot.completed
-                  ? 'bg-emerald-950/25 border-emerald-500/50 shadow-[0_0_24px_rgba(16,185,129,0.14)]'
+                  ? 'bg-emerald-950/25 border-emerald-500/50 '
                   : slot.isMandatorySwap
-                  ? 'bg-surface-container border-purple-500/45'
+                  ? 'bg-surface-container'
                   : slot.isPrimaryNomination
-                  ? 'bg-surface-container border-amber-500/50'
+                  ? 'bg-surface-container'
                   : 'bg-surface-container border-border hover:border-white/25'
               }`}
             >
@@ -364,7 +364,7 @@ export default function ChallengeGridSection({
                   onClick={() => onCardCheckClick(realIndex, slot)}
                   className={`absolute top-2.5 right-2.5 p-2 rounded-xl border backdrop-blur-md transition-all cursor-pointer ${
                     slot.completed
-                      ? 'bg-emerald-500 border-emerald-300 text-black shadow-[0_0_15px_rgba(16,185,129,0.7)]'
+                      ? 'bg-emerald-500 border-emerald-300 text-black '
                       : 'bg-black/65 hover:bg-emerald-500/90 border-white/25 hover:border-emerald-300 text-white hover:text-black'
                   }`}
                   title={slot.completed ? 'Zerado! Clique para desmarcar' : 'Marcar como Zerado (salva nos Zerados do Vault)'}
@@ -383,7 +383,7 @@ export default function ChallengeGridSection({
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between text-[11px] font-mono">
                     <span className="text-zinc-400 truncate">
-                      Por <strong className="text-amber-300">{slot.nominatedByName}</strong>
+                      Por <strong className="text-accent-bright">{slot.nominatedByName}</strong>
                     </span>
                     {slot.completed && (
                       <span className="inline-flex items-center gap-1 text-emerald-400 font-bold shrink-0">
@@ -394,7 +394,7 @@ export default function ChallengeGridSection({
                   </div>
 
                   {slot.pitch && (
-                    <p className="text-xs text-zinc-300/90 italic line-clamp-2 bg-surface/70 rounded-lg px-2.5 py-1.5 border border-border/50">
+                    <p className="text-xs text-zinc-300/90 italic line-clamp-2 bg-surface/70 rounded-lg px-2.5 py-1.5 ">
                       "{slot.pitch}"
                     </p>
                   )}
@@ -403,7 +403,7 @@ export default function ChallengeGridSection({
                     <button
                       type="button"
                       onClick={() => onSyncVaultCompleted(realIndex, vaultMatch.id)}
-                      className="w-full py-1 px-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold transition-colors cursor-pointer"
+                      className="w-full py-1 px-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25  text-emerald-300 text-[11px] font-bold transition-colors cursor-pointer"
                     >
                       Já tá Zerado no Vault! Sincronizar ✓
                     </button>
@@ -414,14 +414,14 @@ export default function ChallengeGridSection({
                   <div className="flex items-center justify-between gap-1.5 pt-1 border-t border-border/50">
                     {slot.isPrimaryNomination ? (
                       <>
-                        <span className="text-[10px] font-mono text-amber-300/80">
+                        <span className="text-[10px] font-mono text-accent-bright/80">
                           Sai só com Veto ou Troca
                         </span>
                         <button
                           type="button"
                           disabled={actionBusy || vetoesLeft <= 0 || !slot.nominationId}
                           onClick={() => onVetoSlot?.(slot.nominationId)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-[11px] font-bold disabled:opacity-35 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25  text-rose-300 text-[11px] font-bold disabled:opacity-35 transition-colors cursor-pointer"
                           title="Gastar 1 Veto para tirar esta Indicação Principal e escolher outro jogo desse amigo"
                         >
                           <Ban className="w-3 h-3" />

@@ -40,7 +40,7 @@ export default function GameCard({ game, onClick }) {
   return (
     <div
       onClick={() => onClick(game)}
-      className="group relative flex flex-col rounded-2xl overflow-hidden bg-surface border border-border/80 hover:border-accent-bright/60 transition-all duration-300 cursor-pointer shadow-md hover:shadow-[0_12px_30px_-5px_rgba(0,0,0,0.8),0_0_20px_-5px_var(--accent-glow)] hover:-translate-y-1 select-none active-press"
+      className="group relative flex flex-col rounded-2xl overflow-hidden bg-surface  hover:border-accent-bright/60 transition-colors duration-300 cursor-pointer shadow-md hover:shadow-[0_12px_30px_-5px_rgba(0,0,0,0.8),0_0_20px_-5px_var(--accent-glow)] hover:-translate-y-1 select-none active-press"
     >
       {/* Imagem de Capa do Jogo com Aspect Ratio 16:9 / 3:2 */}
       <div className="relative aspect-video sm:aspect-[16/10] w-full overflow-hidden bg-surface-container">
@@ -86,7 +86,7 @@ export default function GameCard({ game, onClick }) {
         {/* Status Pill (se não for finalizado nem dropado) */}
         {game.status && game.status !== 'Finalizado' && !isDrop && (
           <div className="absolute top-2.5 left-2.5 z-10">
-            <span className="px-2 py-0.5 rounded-lg bg-surface/90 backdrop-blur-md border border-cyan-500/40 text-[10px] font-mono font-semibold text-cyan-300 shadow-sm">
+            <span className="px-2 py-0.5 rounded-lg bg-surface/90 backdrop-blur-md  text-[10px] font-mono font-semibold text-cyan-300 shadow-sm">
               {game.status}
             </span>
           </div>
