@@ -5,7 +5,8 @@ import {
   Gamepad2,
   MessageSquareQuote,
   Ban,
-  Trash2
+  Trash2,
+  Star
 } from 'lucide-react';
 import { normalizeTitle } from '../../services/challengeService';
 
@@ -21,7 +22,8 @@ export default function ChallengeNominationsSection({
   onToggleGrid,
   onVeto,
   onOpenNominate,
-  onRemoveNomination
+  onRemoveNomination,
+  onTogglePrimary
 }) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -70,7 +72,7 @@ export default function ChallengeNominationsSection({
                   <div className="flex-1 min-w-0 space-y-1.5">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="text-sm font-bold text-white truncate">{nom.title}</div>
+                        <div className="text-sm font-bold text-white truncate flex items-center gap-1.5"><span className="truncate">{nom.title}</span>{nom.isPrimary && !isVetoed && (<span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/25 border border-amber-400/50 text-amber-300 text-[10px] font-bold shrink-0"><Star className="w-2.5 h-2.5 fill-amber-400" />Principal</span>)}</div>
                         <div className="text-[11px] font-mono text-zinc-400">
                           Indicado por <strong className="text-amber-300">{nom.fromName}</strong>
                           {nom.released ? ` • ${nom.released.slice(0, 4)}` : ''}
@@ -167,7 +169,7 @@ export default function ChallengeNominationsSection({
                     </div>
                   )}
                   <div className="flex-1 min-w-0">
-                    <div className="text-sm font-bold text-white truncate">{nom.title}</div>
+                    <div className="text-sm font-bold text-white truncate flex items-center gap-1.5"><span className="truncate">{nom.title}</span>{nom.isPrimary && !isVetoed && (<span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/25 border border-amber-400/50 text-amber-300 text-[10px] font-bold shrink-0"><Star className="w-2.5 h-2.5 fill-amber-400" />Principal</span>)}</div>
                     <div className="text-[11px] font-mono text-zinc-400">
                       Para <strong className="text-cyan-300">{targetName}</strong>
                     </div>
@@ -187,15 +189,35 @@ export default function ChallengeNominationsSection({
                         Repor
                       </button>
                     ) : (
-                      <button
-                        type="button"
-                        disabled={actionBusy}
-                        onClick={() => onRemoveNomination(nom.id)}
-                        className="p-2 rounded-lg text-zinc-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
-                        title="Remover indicação"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          disabled={actionBusy}
+                          onClick={() => onTogglePrimary?.(nom.id)}
+                          className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-[11px] font-gamer font-bold transition-all cursor-pointer ${
+                            nom.isPrimary
+                              ? 'bg-amber-500/25 border-amber-400 text-amber-300'
+                              : 'bg-surface hover:bg-amber-500/15 border-border hover:border-amber-500/40 text-zinc-300 hover:text-amber-300'
+                          }`}
+                          title={
+                            nom.isPrimary
+                              ? 'Esta é sua Indicação Principal (entra direto no grid do amigo). Clique para desmarcar.'
+                              : 'Tornar Indicação Principal (vai direto pro grid do amigo; só sai com Veto ou Carta Troca)'
+                          }
+                        >
+                          <Star className={`w-3.5 h-3.5 ${nom.isPrimary ? 'fill-amber-400 text-amber-400' : ''}`} />
+                          {nom.isPrimary ? 'Principal' : 'Tornar Principal'}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={actionBusy}
+                          onClick={() => onRemoveNomination(nom.id)}
+                          className="p-2 rounded-lg text-zinc-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                          title="Remover indicação"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
                     ))}
                 </div>
               );

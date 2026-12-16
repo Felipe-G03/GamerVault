@@ -10,7 +10,8 @@ import {
   Sparkles,
   AlertTriangle,
   Gamepad2,
-  MessageSquareQuote
+  MessageSquareQuote,
+  Star
 } from 'lucide-react';
 import { searchRawgGames } from '../../config/rawg';
 import {
@@ -49,6 +50,7 @@ export default function NominateGameModal({
   const [manualTitle, setManualTitle] = useState('');
   const [manualMode, setManualMode] = useState(false);
   const [pitch, setPitch] = useState('');
+  const [isPrimary, setIsPrimary] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
@@ -159,12 +161,14 @@ export default function NominateGameModal({
         fromName,
         targetUid,
         gameToSend,
-        pitch
+        pitch,
+        isPrimary
       );
       setSuccessMsg(`"${gameToSend.title}" indicado com sucesso!`);
       setSelectedGame(null);
       setManualTitle('');
       setPitch('');
+      setIsPrimary(false);
       setSearchQuery('');
       setSearchResults([]);
     } catch (err) {
@@ -441,6 +445,22 @@ export default function NominateGameModal({
                       {pitch.length}/180
                     </div>
                   </div>
+
+                  <label className="flex items-center gap-2.5 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={isPrimary}
+                      onChange={(e) => setIsPrimary(e.target.checked)}
+                      className="w-4 h-4 accent-amber-500 rounded cursor-pointer"
+                    />
+                    <Star className={`w-4 h-4 shrink-0 ${isPrimary ? 'fill-amber-400 text-amber-400' : 'text-amber-400'}`} />
+                    <div className="text-xs">
+                      <strong className="text-amber-200">Marcar como Indicação Principal</strong>
+                      <span className="block text-[11px] text-zinc-400">
+                        Entra direto no grid de {targetFriend?.nickname}. Só sai com Veto ou Carta Troca!
+                      </span>
+                    </div>
+                  </label>
 
                   {error && (
                     <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs">

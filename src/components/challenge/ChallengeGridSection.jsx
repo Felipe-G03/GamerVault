@@ -6,7 +6,9 @@ import {
   ArrowLeftRight,
   Gamepad2,
   Trash2,
-  ShieldCheck
+  ShieldCheck,
+  Star,
+  Ban
 } from 'lucide-react';
 import { isFinished } from '../../utils/gameUtils';
 import { normalizeTitle } from '../../services/challengeService';
@@ -22,7 +24,9 @@ export default function ChallengeGridSection({
   onOpenNominations,
   onCardCheckClick,
   onSyncVaultCompleted,
-  onRemoveFromGrid
+  onRemoveFromGrid,
+  vetoesLeft = 0,
+  onVetoSlot
 }) {
   return (
     <div className="space-y-5">
@@ -173,6 +177,12 @@ export default function ChallengeGridSection({
                       Troca Obrigatória
                     </span>
                   )}
+                  {!slot.isMandatorySwap && slot.isPrimaryNomination && (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/95 text-black text-[10px] font-extrabold">
+                      <Star className="w-2.5 h-2.5 fill-black" />
+                      Principal
+                    </span>
+                  )}
                 </div>
 
                 {/* Check rápido (igual no HUB) */}
@@ -229,16 +239,36 @@ export default function ChallengeGridSection({
                 </div>
 
                 {!locked && !slot.isMandatorySwap && (
-                  <div className="flex items-center justify-end gap-1.5 pt-1 border-t border-border/50">
-                    <button
-                      type="button"
-                      disabled={actionBusy}
-                      onClick={() => onRemoveFromGrid(slot)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface hover:bg-rose-500/20 text-zinc-400 hover:text-rose-300 text-[11px] font-mono transition-colors cursor-pointer"
-                    >
-                      <Trash2 className="w-3 h-3" />
-                      Tirar do Grid
-                    </button>
+                  <div className="flex items-center justify-between gap-1.5 pt-1 border-t border-border/50">
+                    {slot.isPrimaryNomination ? (
+                      <>
+                        <span className="text-[10px] font-mono text-amber-300/80">
+                          Sai só com Veto ou Troca
+                        </span>
+                        <button
+                          type="button"
+                          disabled={actionBusy || vetoesLeft <= 0 || !slot.nominationId}
+                          onClick={() => onVetoSlot?.(slot.nominationId)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-[11px] font-bold disabled:opacity-35 transition-colors cursor-pointer"
+                          title="Gastar 1 Veto para tirar esta Indicação Principal do grid"
+                        >
+                          <Ban className="w-3 h-3" />
+                          Vetar ({vetoesLeft})
+                        </button>
+                      </>
+                    ) : (
+                      <div className="w-full flex justify-end">
+                        <button
+                          type="button"
+                          disabled={actionBusy}
+                          onClick={() => onRemoveFromGrid(slot)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface hover:bg-rose-500/20 text-zinc-400 hover:text-rose-300 text-[11px] font-mono transition-colors cursor-pointer"
+                        >
+                          <Trash2 className="w-3 h-3" />
+                          Tirar do Grid
+                        </button>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>

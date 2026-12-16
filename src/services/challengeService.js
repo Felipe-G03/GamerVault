@@ -394,7 +394,7 @@ export async function getBlockedTitlesForUser(targetUid) {
   return { finishedSet, droppedSet, games };
 }
 
-export async function nominateGameForFriend(challengeId, fromUid, fromName, targetUid, gameData, pitch) {
+export async function nominateGameForFriend(challengeId, fromUid, fromName, targetUid, gameData, pitch, isPrimary = false) {
   if (!db || !challengeId || !fromUid || !targetUid) throw new Error('Parâmetros inválidos.');
   if (fromUid === targetUid) throw new Error('Você não pode indicar um jogo para si mesmo.');
   if (!gameData?.title?.trim()) throw new Error('Selecione um jogo válido.');
@@ -529,6 +529,9 @@ export async function toggleGridSelection(challengeId, uid, nomination) {
     if (grid[existingIdx].isMandatorySwap) {
       throw new Error('Jogos recebidos via Carta Troca são obrigatórios e não podem ser removidos!');
     }
+    if (grid[existingIdx].isPrimaryNomination) {
+      throw new Error('Indicação Principal é obrigatória! Use um Veto ou a Carta Troca para tirá-la do grid.');
+    }
     grid.splice(existingIdx, 1);
   } else {
     if (grid.length >= gridSize) {
@@ -596,6 +599,7 @@ export async function vetoNomination(challengeId, uid, nominationId) {
   nominations[nomIdx] = {
     ...nominations[nomIdx],
     status: 'vetoed',
+    isPrimary: false,
     vetoedAt: new Date().toISOString()
   };
 
@@ -676,6 +680,7 @@ export async function executeSwapCard(challengeId, myUid, mySlotIndex, targetUid
   myGrid[mySlotIndex] = {
     ...targetGame,
     isMandatorySwap: true,
+    isPrimaryNomination: false,
     swappedFromUid: targetUid,
     swappedFromName: target.nickname || 'Amigo',
     completed: false,
@@ -685,6 +690,7 @@ export async function executeSwapCard(challengeId, myUid, mySlotIndex, targetUid
   targetGrid[targetSlotIndex] = {
     ...myGame,
     isMandatorySwap: true,
+    isPrimaryNomination: false,
     swappedFromUid: myUid,
     swappedFromName: me.nickname || 'Amigo',
     completed: false,
@@ -768,4 +774,97 @@ export async function deleteChallengePool(challengeId, requesterUid) {
   }
   await deleteDoc(ref);
   return true;
+}
+
+export async function setPrimaryNomination(challengeId, fromUid, nominationId) {
+  if (!db || !challengeId || !fromUid || !nominationId) throw new Error('Parâmetros inválidos.');
+  const ref = doc(db, 'challenges', challengeId);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) throw new Error('Pool não encontrada.');
+
+  const challenge = snap.data();
+  if (isChallengeLocked(challenge)) {
+    throw new Error('A pool está travada.');
+  }
+
+  const nominations = Array.isArray(challenge.nominations) ? [...challenge.nominations] : [];
+  const nomIdx = nominations.findIndex((n) => n.id === nominationId);
+  if (nomIdx < 0) throw new Error('Indicação não encontrada.');
+
+  const nom = nominations[nomIdx];
+  if (nom.fromUid !== fromUid) {
+    throw new Error('Apenas quem fez a indicação pode defini-la como Principal.');
+  }
+  if (nom.status === 'vetoed') {
+    throw new Error('Não é possível tornar Principal uma indicação já vetada.');
+  }
+
+  const targetUid = nom.targetUid;
+  const gridSize = Number(challenge.gridSize ?? 8);
+  const turningOn = !nom.isPrimary;
+
+  // Atualiza flags isPrimary nas indicações do mesmo remetente para o mesmo alvo
+  nominations.forEach((n, idx) => {
+    if (n.fromUid === fromUid && n.targetUid === targetUid) {
+      nominations[idx] = { ...n, isPrimary: idx === nomIdx ? turningOn : false };
+    }
+  });
+
+  const targetParticipant = challenge.participants?.[targetUid];
+  const updates = {
+    nominations,
+    updatedAt: serverTimestamp()
+  };
+
+  if (targetParticipant) {
+    let targetGrid = Array.isArray(targetParticipant.grid) ? [...targetParticipant.grid] : [];
+
+    // Remove a marcação isPrimaryNomination de qualquer jogo anterior desse mesmo amigo
+    targetGrid = targetGrid.map((g) =>
+      g.nominatedBy === fromUid && g.isPrimaryNomination
+        ? { ...g, isPrimaryNomination: false }
+        : g
+    );
+
+    if (turningOn) {
+      const existingIdx = targetGrid.findIndex(
+        (g) => g.nominationId === nom.id || normalizeTitle(g.title) === normalizeTitle(nom.title)
+      );
+      if (existingIdx >= 0) {
+        targetGrid[existingIdx] = { ...targetGrid[existingIdx], isPrimaryNomination: true };
+      } else {
+        const slotObj = {
+          nominationId: nom.id,
+          rawgId: nom.rawgId || null,
+          title: nom.title,
+          imageUrl: nom.imageUrl || '',
+          released: nom.released || '',
+          genres: nom.genres || '',
+          metacritic: nom.metacritic || null,
+          pitch: nom.pitch || '',
+          nominatedBy: nom.fromUid,
+          nominatedByName: nom.fromName || 'Amigo',
+          isMandatorySwap: false,
+          isPrimaryNomination: true,
+          completed: false,
+          completedAt: null,
+          vaultGameId: null
+        };
+        if (targetGrid.length < gridSize) {
+          targetGrid.push(slotObj);
+        } else {
+          const revIdx = [...targetGrid].reverse().findIndex((g) => !g.isMandatorySwap && !g.isPrimaryNomination);
+          if (revIdx < 0) {
+            throw new Error('O grid desse amigo já está cheio apenas com jogos obrigatórios.');
+          }
+          targetGrid[targetGrid.length - 1 - revIdx] = slotObj;
+        }
+      }
+    }
+
+    updates[`participants.${targetUid}.grid`] = targetGrid;
+  }
+
+  await updateDoc(ref, updates);
+  return turningOn;
 }

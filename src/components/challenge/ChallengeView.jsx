@@ -17,6 +17,7 @@ import {
   getDaysUntilDeadline,
   toggleGridSelection,
   vetoNomination,
+  setPrimaryNomination,
   removeNomination,
   setChallengeGridGameCompleted,
   toggleChallengeLock,
@@ -390,6 +391,8 @@ export default function ChallengeView({
           onSyncVaultCompleted={(idx, vaultId) =>
             runAction(() => setChallengeGridGameCompleted(activeChallenge.id, user.uid, idx, true, vaultId))
           }
+          vetoesLeft={vetoesLeft}
+          onVetoSlot={(nomId) => runAction(() => vetoNomination(activeChallenge.id, user.uid, nomId))}
           onRemoveFromGrid={(slot) =>
             runAction(() =>
               toggleGridSelection(activeChallenge.id, user.uid, {
@@ -415,6 +418,7 @@ export default function ChallengeView({
           onVeto={(nomId) => runAction(() => vetoNomination(activeChallenge.id, user.uid, nomId))}
           onOpenNominate={(uid) => setNominateModalTarget({ targetUid: uid })}
           onRemoveNomination={(nomId) => runAction(() => removeNomination(activeChallenge.id, nomId, user.uid))}
+          onTogglePrimary={(nomId) => runAction(() => setPrimaryNomination(activeChallenge.id, user.uid, nomId))}
         />
       )}
 
