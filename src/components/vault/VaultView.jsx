@@ -16,6 +16,7 @@ import {
   Ban
 } from 'lucide-react';
 import GameCard from './GameCard';
+import FullBleedArtBanner from '../common/FullBleedArtBanner';
 import GameExpandedModal from './GameExpandedModal';
 import { isWishlist, isFinished, isDropped } from '../../utils/gameUtils';
 
@@ -233,8 +234,22 @@ export default function VaultView({ games = [], onAddGameClick, onEditGame, onDe
 
   return (
     <div className="space-y-6">
+      <FullBleedArtBanner variant="aurora" images={[...games].filter(g => g.imageUrl).sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0)).slice(0, 18).map(g => g.imageUrl)}>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <h2 className="text-3xl sm:text-4xl font-gamer font-extrabold text-white tracking-tight">
+              Meu Vault
+            </h2>
+            <p className="text-xs sm:text-sm text-zinc-300 mt-1">
+              {games.length} {games.length === 1 ? 'jogo registrado' : 'jogos registrados'} no seu acervo pessoal
+            </p>
+          </div>
+
+        </div>
+      </FullBleedArtBanner>
+
       {/* Barra de Filtros de Status, Busca e Ordenação */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3.5">
+      <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-3.5">
         {/* Filtro de Status em Abas Segmentadas */}
         <div className="flex items-center gap-1 p-1 bg-surface-container/80 rounded-2xl  backdrop-blur-md shadow-inner overflow-x-auto scrollbar-none">
           {filterOptions.map(opt => (

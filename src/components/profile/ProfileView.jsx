@@ -1,89 +1,81 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
-  User,
   Copy,
   Check,
   UserPlus,
   Trash2,
   Loader2,
-  Shield,
   Gamepad2,
   AlertCircle,
-  Sparkles,
-  Flame,
-  Star,
-  Clock,
-  Calendar,
   Layers,
   Edit3,
-  Camera,
-  Palette,
-  ExternalLink,
-  Plus
+  Plus,
+  Trophy,
+  Heart,
+  Image as ImageIcon,
+  Users
 } from 'lucide-react';
 import {
   updateFullProfile,
   addFriend,
   removeFriend,
   getFriendsDetails,
-  BANNER_THEMES
+  BANNER_THEMES,
+  calculateVaultLevel
 } from '../../services/profileService';
-import { isFinished } from '../../utils/gameUtils';
+import { isFinished, isWishlist } from '../../utils/gameUtils';
 import ShowcaseEditModal from './ShowcaseEditModal';
 import FriendProfileModal from './FriendProfileModal';
-
-const ACCENT_PRESETS = [
-  { name: 'Emerald', hex: '#10b981' },
-  { name: 'Cyan', hex: '#06b6d4' },
-  { name: 'Blue', hex: '#3b82f6' },
-  { name: 'Violet', hex: '#8b5cf6' },
-  { name: 'Pink', hex: '#ec4899' },
-  { name: 'Amber', hex: '#f59e0b' },
-  { name: 'Orange', hex: '#f97316' },
-  { name: 'Crimson', hex: '#ef4444' }
-];
+import ProfileAvatar from './ProfileAvatar';
+import ProfileCustomizationPanel from './ProfileCustomizationPanel';
+import ProfileSidebar from './ProfileSidebar';
+import VaultLevelBadge from './VaultLevelBadge';
 
 export default function ProfileView({ user, profile, games = [], onProfileUpdated }) {
-  // Dados Básicos
   const [nickname, setNickname] = useState(profile?.nickname || '');
+  const [customTitle, setCustomTitle] = useState(profile?.customTitle || '');
   const [bio, setBio] = useState(profile?.bio || '');
   const [avatar, setAvatar] = useState(profile?.avatar || 'cyber-samurai');
   const [customAvatarUrl, setCustomAvatarUrl] = useState(profile?.customAvatarUrl || '');
+  const [avatarFrame, setAvatarFrame] = useState(profile?.avatarFrame || 'none');
   const [bannerTheme, setBannerTheme] = useState(profile?.bannerTheme || 'cyber-grid');
   const [customBannerUrl, setCustomBannerUrl] = useState(profile?.customBannerUrl || '');
   const [accentColor, setAccentColor] = useState(profile?.accentColor || '#10b981');
-  
-  // Vitrines Personalizadas
+  const [featuredArtworkUrl, setFeaturedArtworkUrl] = useState(profile?.featuredArtworkUrl || '');
+  const [featuredArtworkCaption, setFeaturedArtworkCaption] = useState(profile?.featuredArtworkCaption || '');
+  const [favoriteGameTitle, setFavoriteGameTitle] = useState(profile?.favoriteGameTitle || '');
+
   const [showcases, setShowcases] = useState(profile?.showcases || []);
   const [editingShowcase, setEditingShowcase] = useState(null);
   const [isCreatingShowcase, setIsCreatingShowcase] = useState(false);
 
-  // Estados de UI
-  const [activeTab, setActiveTab] = useState('vitrines'); // 'vitrines' | 'zerados' | 'amigos' | 'customizacao'
+  const [activeTab, setActiveTab] = useState('vitrines');
   const [isSaving, setIsSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [copiedPilotId, setCopiedPilotId] = useState(false);
 
-  // Amigos
   const [friendPilotId, setFriendPilotId] = useState('');
   const [isAddingFriend, setIsAddingFriend] = useState(false);
   const [friendError, setFriendError] = useState(null);
   const [friendSuccess, setFriendSuccess] = useState(null);
   const [friendsList, setFriendsList] = useState([]);
   const [isLoadingFriends, setIsLoadingFriends] = useState(false);
-
-  // Visualização de Perfil de Amigo selecionado
   const [selectedFriendId, setSelectedFriendId] = useState(null);
 
   useEffect(() => {
     if (profile) {
       setNickname(profile.nickname || '');
+      setCustomTitle(profile.customTitle || '');
       setBio(profile.bio || '');
       setAvatar(profile.avatar || 'cyber-samurai');
       setCustomAvatarUrl(profile.customAvatarUrl || '');
+      setAvatarFrame(profile.avatarFrame || 'none');
       setBannerTheme(profile.bannerTheme || 'cyber-grid');
       setCustomBannerUrl(profile.customBannerUrl || '');
       setAccentColor(profile.accentColor || '#10b981');
+      setFeaturedArtworkUrl(profile.featuredArtworkUrl || '');
+      setFeaturedArtworkCaption(profile.featuredArtworkCaption || '');
+      setFavoriteGameTitle(profile.favoriteGameTitle || '');
       setShowcases(profile.showcases || []);
     }
     loadFriends();
@@ -97,45 +89,83 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
     setIsLoadingFriends(true);
     try {
       const details = await getFriendsDetails(profile.friends);
-      setFriendsList(details);
-    } catch (e) {
-      console.error('Erro ao buscar lista de amigos:', e);
+      setFriendsList(details || []);
+    } catch (err) {
+      console.error('Erro ao carregar amigos:', err);
     } finally {
       setIsLoadingFriends(false);
     }
   };
 
+  const completedGames = useMemo(
+    () =>
+      games
+        .filter((g) => isFinished(g.status, g.dateFinished))
+        .sort((a, b) => String(b.dateFinished || '').localeCompare(String(a.dateFinished || ''))),
+    [games]
+  );
+
+  const wishlistCount = useMemo(() => games.filter((g) => isWishlist(g.status)).length, [games]);
+  const levelInfo = useMemo(() => calculateVaultLevel(completedGames), [completedGames]);
+  const effectiveAvatarFrame = levelInfo.unlockedFrames.includes(avatarFrame) ? avatarFrame : 'none';
+
+  const avgRating = useMemo(() => {
+    const rated = completedGames.filter((g) => Number(g.rating) > 0);
+    if (!rated.length) return '-';
+    return (rated.reduce((acc, g) => acc + Number(g.rating), 0) / rated.length).toFixed(1);
+  }, [completedGames]);
+
+  const favoriteGame = useMemo(() => {
+    if (!completedGames.length) return null;
+    if (favoriteGameTitle) {
+      const match = completedGames.find(
+        (g) => g.title?.toLowerCase() === favoriteGameTitle.toLowerCase()
+      );
+      if (match) return match;
+    }
+    return [...completedGames].sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0))[0];
+  }, [completedGames, favoriteGameTitle]);
+
   const handleSaveProfile = async (e) => {
     e?.preventDefault();
-    if (!nickname.trim() || !user?.uid) return;
+    if (!user?.uid) return;
     setIsSaving(true);
     setSaveSuccess(false);
     try {
       await updateFullProfile(user.uid, {
-        nickname: nickname.trim(),
-        bio: bio.trim(),
+        nickname,
+        customTitle,
+        bio,
         avatar,
-        customAvatarUrl: customAvatarUrl.trim(),
+        customAvatarUrl,
+        avatarFrame: effectiveAvatarFrame,
         bannerTheme,
-        customBannerUrl: customBannerUrl.trim(),
-        showcases,
-        accentColor
+        customBannerUrl,
+        accentColor,
+        featuredArtworkUrl,
+        featuredArtworkCaption,
+        favoriteGameTitle,
+        showcases
       });
       setSaveSuccess(true);
-      setTimeout(() => setSaveSuccess(false), 2500);
       onProfileUpdated?.();
-    } catch (e) {
-      console.error('Erro ao salvar personalização do perfil:', e);
+      setTimeout(() => setSaveSuccess(false), 2500);
+    } catch (err) {
+      console.error('Erro ao salvar perfil:', err);
     } finally {
       setIsSaving(false);
     }
   };
 
-  const handleCopyPilotId = () => {
+  const handleSaveShowcases = async (updatedShowcases) => {
+    setShowcases(updatedShowcases);
     if (!user?.uid) return;
-    navigator.clipboard.writeText(user.uid);
-    setCopiedPilotId(true);
-    setTimeout(() => setCopiedPilotId(false), 2500);
+    try {
+      await updateFullProfile(user.uid, { showcases: updatedShowcases });
+      onProfileUpdated?.();
+    } catch (err) {
+      console.error('Erro ao salvar vitrines:', err);
+    }
   };
 
   const handleAddFriend = async (e) => {
@@ -146,10 +176,10 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
     setFriendSuccess(null);
     try {
       await addFriend(user.uid, friendPilotId.trim());
-      setFriendSuccess('Amigo adicionado com sucesso à Guilda!');
       setFriendPilotId('');
+      setFriendSuccess('Amigo adicionado à sua Guilda!');
       onProfileUpdated?.();
-      loadFriends();
+      setTimeout(() => setFriendSuccess(null), 3000);
     } catch (err) {
       setFriendError(err.message || 'Erro ao adicionar amigo.');
     } finally {
@@ -158,860 +188,456 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
   };
 
   const handleRemoveFriend = async (friendId) => {
-    if (!window.confirm('Deseja realmente remover este amigo da sua Guilda?')) return;
+    if (!user?.uid) return;
     try {
       await removeFriend(user.uid, friendId);
+      setFriendsList((prev) => prev.filter((f) => f.id !== friendId));
       onProfileUpdated?.();
-      loadFriends();
     } catch (err) {
       console.error('Erro ao remover amigo:', err);
     }
   };
 
-  // Salvar vitrine criada ou editada
-  const handleSaveShowcase = async (showcaseData) => {
-    let updatedShowcases;
-    if (editingShowcase) {
-      updatedShowcases = showcases.map(s => s.id === showcaseData.id ? showcaseData : s);
-    } else {
-      updatedShowcases = [...showcases, showcaseData];
-    }
-    setShowcases(updatedShowcases);
-    setEditingShowcase(null);
-    setIsCreatingShowcase(false);
-
-    if (user?.uid) {
-      try {
-        await updateFullProfile(user.uid, { showcases: updatedShowcases });
-        onProfileUpdated?.();
-      } catch (e) {
-        console.error('Erro ao salvar vitrines no Firestore:', e);
-      }
-    }
+  const handleCopyPilotId = () => {
+    if (!user?.uid) return;
+    navigator.clipboard?.writeText(user.uid);
+    setCopiedPilotId(true);
+    setTimeout(() => setCopiedPilotId(false), 1800);
   };
 
-  const handleDeleteShowcase = async (showcaseId) => {
-    if (!window.confirm('Deseja realmente excluir esta vitrine do seu perfil?')) return;
-    const updated = showcases.filter(s => s.id !== showcaseId);
-    setShowcases(updated);
-    if (user?.uid) {
-      try {
-        await updateFullProfile(user.uid, { showcases: updated });
-        onProfileUpdated?.();
-      } catch (e) {
-        console.error('Erro ao excluir vitrine:', e);
-      }
-    }
-  };
-
-  // Jogos finalizados do próprio usuário
-  const myCompletedGames = games.filter(g => isFinished(g.status));
-  myCompletedGames.sort((a, b) => {
-    const dateA = a.dateFinished || a.yearFinished || '';
-    const dateB = b.dateFinished || b.yearFinished || '';
-    return String(dateB).localeCompare(String(dateA));
-  });
-
-  const currentTheme = BANNER_THEMES.find(b => b.id === bannerTheme) || BANNER_THEMES[0];
+  const aura = accentColor || '#10b981';
+  const activeBannerObj = BANNER_THEMES.find((b) => b.id === bannerTheme) || BANNER_THEMES[0];
+  const fullBleedWallpaper = customBannerUrl || favoriteGame?.imageUrl || completedGames[0]?.imageUrl || '';
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6 select-none animate-fade-in pb-12">
-      
-      {/* ========================================================
-          CABEÇALHO / BANNER ANIMADO DO PERFIL DO USUÁRIO
-          ======================================================== */}
-      <div className="relative rounded-3xl overflow-hidden border border-border shadow-2xl bg-[#0b0d14]">
-        
-        {/* Banner com Gradiente Animado ou Imagem Customizada */}
-        <div className="relative h-48 sm:h-56 w-full overflow-hidden flex items-end p-6">
-          {customBannerUrl ? (
-            <img
-              src={customBannerUrl}
-              alt="Banner de perfil"
-              className="absolute inset-0 w-full h-full object-cover"
+    <div className="relative w-screen left-1/2 -translate-x-1/2 -mt-6 min-h-[calc(100vh-110px)] pb-14">
+      {/* WALLPAPER FULL-BLEED ESTILO STEAM */}
+      <div aria-hidden="true" className="fixed inset-0 top-[92px] pointer-events-none overflow-hidden z-0">
+        {fullBleedWallpaper ? (
+          <img src={fullBleedWallpaper} alt="" className="w-full h-full object-cover opacity-35 scale-105" />
+        ) : (
+          <div className={`w-full h-full bg-gradient-to-br ${activeBannerObj.gradient} opacity-65`} />
+        )}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: `radial-gradient(ellipse 80% 55% at 50% 0%, ${aura}30 0%, rgba(5,8,12,0.82) 55%, var(--bg-primary, #040a07) 100%)`
+          }}
+        />
+      </div>
+
+      {/* CONTAINER CENTRAL TRANSLÚCIDO ESTILO STEAM */}
+      <div className="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-8 pt-8 space-y-6">
+        {/* HEADER DO PERFIL */}
+        <div className="p-6 sm:p-8 rounded-3xl bg-black/55 backdrop-blur-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-6 min-w-0">
+            <ProfileAvatar
+              src={customAvatarUrl}
+              nickname={nickname || 'Piloto'}
+              auraColor={aura}
+              frame={effectiveAvatarFrame}
+              size="xl"
             />
-          ) : (
-            <div className={`absolute inset-0 bg-gradient-to-r ${currentTheme.gradient} ${currentTheme.animationClass}`} />
-          )}
-
-          {/* Sombra de leitura suave e aura de cor */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d14] via-[#0b0d14]/60 to-transparent" />
-          <div
-            className="absolute inset-0 pointer-events-none transition-colors duration-500"
-            style={{ background: `radial-gradient(ellipse at top, ${accentColor}25 0%, transparent 70%)` }}
-          />
-
-          {/* Botão de Atalho para Customizar Banner */}
-          <button
-            onClick={() => setActiveTab('customizacao')}
-            className="absolute top-4 right-4 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/60 hover:bg-black/90 text-gray-300 hover:text-white  text-xs font-mono backdrop-blur-md transition-colors cursor-pointer shadow-lg"
-            title="Personalizar avatar, cor, banner e bio"
-          >
-            <Palette className="w-3.5 h-3.5" style={{ color: accentColor }} />
-            <span>Editar Perfil</span>
-          </button>
-
-          {/* Identidade do Jogador */}
-          <div className="relative z-10 flex flex-col sm:flex-row sm:items-end gap-5 w-full">
-            
-            {/* Avatar com Borda e Brilho na cor customizada */}
-            <div 
-              className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 shadow-2xl bg-black/80 flex items-center justify-center text-4xl shrink-0 group transition-colors duration-300"
-              style={{ borderColor: accentColor, boxShadow: `0 0 25px ${accentColor}40` }}
-            >
-              {customAvatarUrl ? (
-                <img
-                  src={customAvatarUrl}
-                  alt="Avatar"
-                  className="w-full h-full object-cover"
-                  onError={(e) => { e.target.style.display = 'none'; }}
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center bg-surface-high font-gamer font-bold text-white text-3xl">
-                  {nickname?.[0]?.toUpperCase() || 'P'}
-                </div>
-              )}
-            </div>
-
-            {/* Informações de Perfil */}
-            <div className="space-y-1 flex-1">
-              <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-gamer font-bold text-white tracking-wide">
+            <div className="min-w-0 space-y-2">
+              <div className="flex flex-wrap items-center gap-3">
+                <h1 className="text-3xl sm:text-4xl font-gamer font-extrabold text-white tracking-tight truncate">
                   {nickname || 'Piloto'}
                 </h1>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-accent-bright/15 text-accent-bright border border-accent-bright/30">
-                  SEU PERFIL
-                </span>
+                {customTitle && (
+                  <span
+                    className="px-3 py-1 rounded-lg text-xs font-gamer font-bold"
+                    style={{ backgroundColor: `${aura}28`, color: aura }}
+                  >
+                    {customTitle}
+                  </span>
+                )}
               </div>
 
               {bio ? (
-                <p className="text-xs text-gray-300 font-sans italic max-w-2xl line-clamp-2">
-                  "{bio}"
-                </p>
+                <p className="text-sm text-zinc-300 max-w-2xl leading-relaxed">{bio}</p>
               ) : (
-                <p className="text-xs text-gray-500 font-sans italic">
-                  Nenhuma biografia definida. Clique em "Editar Perfil" para personalizar.
+                <p className="text-xs text-zinc-500 italic">
+                  Adicione uma bio, moldura animada ou arte em destaque clicando em Editar Perfil.
                 </p>
               )}
 
-              {/* Pilot ID & Estatísticas Rápidas */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={handleCopyPilotId}
-                  className="flex items-center gap-1.5 text-[10px] font-mono text-gray-300 hover:text-white bg-black/40 hover:bg-black/70 px-3 py-1 rounded-lg  transition-colors"
-                  title="Copiar ID de Piloto para compartilhar com amigos"
-                >
-                  {copiedPilotId ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>ID: {user?.uid ? `${user.uid.slice(0, 10)}...` : 'Offline'}</span>
-                </button>
-
-                <div className="flex items-center gap-1 text-[11px] font-mono text-emerald-400">
-                  <Gamepad2 className="w-3.5 h-3.5" />
-                  <span>{myCompletedGames.length} zerados</span>
-                </div>
-
-                <div className="flex items-center gap-1 text-[11px] font-mono text-cyan-400">
-                  <Shield className="w-3.5 h-3.5" />
-                  <span>{friendsList.length} amigos na Guilda</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* NAVEGAÇÃO DE ABAS */}
-        <div className="px-6 border-t border-[#1a1d2b] bg-[#0d0f17] flex items-center justify-between overflow-x-auto">
-          <div className="flex items-center gap-6">
-            <button
-              onClick={() => setActiveTab('vitrines')}
-              className={`py-3.5 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 border-b-2 transition-colors cursor-pointer ${
-                activeTab === 'vitrines'
-                  ? 'border-accent-bright text-accent-bright'
-                  : 'border-transparent text-gray-400 hover:text-gray-200'
-              }`}
-            >
-              <Sparkles className="w-4 h-4" />
-              Vitrines Personalizadas ({showcases.length})
-            </button>
-
-            <button
-              onClick={() => setActiveTab('zerados')}
-              className={`py-3.5 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 border-b-2 transition-colors cursor-pointer ${
-                activeTab === 'zerados'
-                  ? 'border-accent-bright text-accent-bright'
-                  : 'border-transparent text-gray-400 hover:text-gray-200'
-              }`}
-            >
-              <Gamepad2 className="w-4 h-4" />
-              Jogos Zerados ({myCompletedGames.length})
-            </button>
-
-            <button
-              onClick={() => setActiveTab('amigos')}
-              className={`py-3.5 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 border-b-2 transition-colors cursor-pointer ${
-                activeTab === 'amigos'
-                  ? 'border-accent-bright text-accent-bright'
-                  : 'border-transparent text-gray-400 hover:text-gray-200'
-              }`}
-            >
-              <Shield className="w-4 h-4" />
-              Guilda & Amigos ({friendsList.length})
-            </button>
-
-            <button
-              onClick={() => setActiveTab('customizacao')}
-              className={`py-3.5 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 border-b-2 transition-colors cursor-pointer ${
-                activeTab === 'customizacao'
-                  ? 'border-accent-bright text-accent-bright'
-                  : 'border-transparent text-gray-400 hover:text-gray-200'
-              }`}
-            >
-              <Palette className="w-4 h-4" />
-              Personalizar
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* ========================================================
-          CONTEÚDO DA ABA SELECIONADA
-          ======================================================== */}
-
-      {/* ABA 1: VITRINES / COLEÇÕES PERSONALIZADAS */}
-      {activeTab === 'vitrines' && (
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-base font-gamer font-bold text-white flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-accent-bright" />
-                Vitrines em Destaque no seu Perfil
-              </h2>
-              <p className="text-xs font-mono text-gray-400 mt-0.5">
-                Crie coleções personalizadas (ex: "Top 5 Obras de Arte", "Nunca jogue esses jogos") para exibir aos amigos da Guilda.
-              </p>
-            </div>
-
-            <button
-              onClick={() => {
-                setEditingShowcase(null);
-                setIsCreatingShowcase(true);
-              }}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-accent-bright hover:bg-emerald-400 text-black font-gamer font-bold text-xs transition-colors shadow-neon-green cursor-pointer"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Criar Coleção</span>
-            </button>
-          </div>
-
-          {showcases.length === 0 ? (
-            <div className="p-12 text-center space-y-3 bg-[#0e1017] rounded-2xl border border-dashed border-border/80">
-              <Layers className="w-10 h-10 text-gray-600 mx-auto" />
-              <h3 className="text-base font-gamer font-bold text-white">
-                Você ainda não criou nenhuma vitrine
-              </h3>
-              <p className="text-xs font-mono text-gray-400 max-w-md mx-auto">
-                Destaque seus jogos favoritos, listas de avisos ("nunca jogue isso"), melhores histórias ou platinas difíceis para quem visitar seu perfil.
-              </p>
               <button
-                onClick={() => {
-                  setEditingShowcase(null);
-                  setIsCreatingShowcase(true);
-                }}
-                className="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent-bright hover:bg-emerald-400 text-black font-gamer font-bold text-xs transition-colors shadow-neon-green cursor-pointer"
+                type="button"
+                onClick={handleCopyPilotId}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-xs font-mono text-zinc-300 transition-colors cursor-pointer"
               >
-                <Plus className="w-4 h-4" />
-                Criar Primeira Coleção
+                <span>ID: {user?.uid?.slice(0, 14)}...</span>
+                {copiedPilotId ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
               </button>
             </div>
-          ) : (
-            showcases.map((showcase) => (
-              <div
-                key={showcase.id}
-                className="p-6 rounded-2xl bg-[#0e1017] border border-border shadow-xl space-y-4"
+          </div>
+
+          <div className="flex flex-row md:flex-col items-center md:items-end justify-between gap-4 shrink-0">
+            <VaultLevelBadge levelInfo={levelInfo} />
+
+            <button
+              type="button"
+              onClick={() => setActiveTab(activeTab === 'customizacao' ? 'vitrines' : 'customizacao')}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.09] hover:bg-white/[0.16] text-xs font-gamer font-bold text-white transition-colors cursor-pointer"
+            >
+              <Edit3 className="w-3.5 h-3.5" style={{ color: aura }} />
+              {activeTab === 'customizacao' ? 'Voltar ao Perfil' : 'Editar Perfil'}
+            </button>
+          </div>
+        </div>
+
+        {/* BARRA DE ABAS */}
+        <div className="inline-flex items-center gap-1 p-1 rounded-2xl bg-black/50 backdrop-blur-md overflow-x-auto scrollbar-none">
+          {[
+            { id: 'vitrines', label: 'Perfil & Vitrines', icon: Layers },
+            { id: 'zerados', label: `Zerados (${completedGames.length})`, icon: Trophy },
+            { id: 'amigos', label: `Amigos (${friendsList.length})`, icon: Users },
+            { id: 'customizacao', label: 'Personalizar', icon: Edit3 }
+          ].map((t) => {
+            const Icon = t.icon;
+            const active = activeTab === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setActiveTab(t.id)}
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-gamer font-bold transition-colors whitespace-nowrap cursor-pointer ${
+                  active ? 'bg-white/15 text-white' : 'text-zinc-400 hover:text-white'
+                }`}
               >
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="text-base font-gamer font-bold text-white flex items-center gap-2">
-                      <Flame className="w-4 h-4 text-amber-400" />
-                      {showcase.title}
-                    </h3>
-                    {showcase.description && (
-                      <p className="text-xs font-mono text-gray-400 mt-0.5">
-                        {showcase.description}
-                      </p>
-                    )}
+                <Icon className="w-3.5 h-3.5" style={active ? { color: aura } : undefined} />
+                <span>{t.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* CORPO 2 COLUNAS ESTILO STEAM */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="lg:col-span-8 space-y-6">
+            {activeTab === 'vitrines' && (
+              <>
+                {featuredArtworkUrl && (
+                  <div className="rounded-2xl overflow-hidden bg-black/50 backdrop-blur-md">
+                    <div className="px-5 py-3 bg-black/35 flex items-center gap-2 text-xs font-gamer font-bold text-zinc-200">
+                      <ImageIcon className="w-4 h-4" style={{ color: aura }} />
+                      Destaque de Arte
+                    </div>
+                    <div className="p-4">
+                      <img
+                        src={featuredArtworkUrl}
+                        alt={featuredArtworkCaption || 'Arte em destaque'}
+                        className="w-full max-h-96 object-cover rounded-xl"
+                      />
+                      {featuredArtworkCaption && (
+                        <p className="text-xs text-zinc-300 mt-2.5 px-1">{featuredArtworkCaption}</p>
+                      )}
+                    </div>
                   </div>
+                )}
 
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => {
-                        setEditingShowcase(showcase);
-                        setIsCreatingShowcase(true);
-                      }}
-                      className="p-2 rounded-lg bg-surface-high hover:bg-surface-mid text-gray-300 hover:text-white transition-colors"
-                      title="Editar Vitrine"
-                    >
-                      <Edit3 className="w-4 h-4" />
-                    </button>
-                    <button
-                      onClick={() => handleDeleteShowcase(showcase.id)}
-                      className="p-2 rounded-lg bg-red-950/30 hover:bg-red-900/50 text-red-400 transition-colors"
-                      title="Excluir Vitrine"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Cards de Jogos na Vitrine */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3.5">
-                  {showcase.games?.map((g, idx) => (
-                    <div
-                      key={idx}
-                      className="group rounded-xl overflow-hidden bg-[#141724] border border-[#23273a] hover:border-accent-bright/50 transition-colors shadow-md hover:-translate-y-1"
-                    >
-                      <div className="aspect-[3/4] w-full overflow-hidden bg-black/60 relative">
-                        {g.coverUrl || g.imageUrl ? (
-                          <img
-                            src={g.coverUrl || g.imageUrl}
-                            alt={g.title}
-                            className="w-full h-full object-cover group- transition-transform duration-300"
-                          />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center p-2 text-center text-xs font-mono text-gray-500">
-                            {g.title}
-                          </div>
-                        )}
-
-                        {g.rating && (
-                          <div className="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-black/80 backdrop-blur-sm border border-amber-500/40 text-amber-300 text-[10px] font-mono font-bold flex items-center gap-0.5">
-                            <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
-                            <span>{g.rating}</span>
-                          </div>
-                        )}
-                      </div>
-
-                      <div className="p-2 text-center">
-                        <h4 className="text-xs font-gamer font-bold text-white truncate" title={g.title}>
-                          {g.title}
-                        </h4>
-                        {g.note && (
-                          <p className="text-[10px] font-mono text-gray-400 truncate mt-0.5">
-                            "{g.note}"
+                {favoriteGame && (
+                  <div className="rounded-2xl overflow-hidden bg-black/50 backdrop-blur-md">
+                    <div className="px-5 py-3 bg-black/35 flex items-center gap-2 text-xs font-gamer font-bold text-zinc-200">
+                      <Heart className="w-4 h-4" style={{ color: aura }} />
+                      Jogo Favorito
+                    </div>
+                    <div className="p-5 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                      {favoriteGame.imageUrl && (
+                        <img
+                          src={favoriteGame.imageUrl}
+                          alt={favoriteGame.title}
+                          className="w-full sm:w-52 aspect-[16/10] rounded-xl object-cover shrink-0"
+                        />
+                      )}
+                      <div className="min-w-0 flex-1 space-y-1.5">
+                        <h3 className="text-xl font-gamer font-bold text-white truncate">
+                          {favoriteGame.title}
+                        </h3>
+                        <div className="flex items-center gap-3 text-xs font-mono text-zinc-400">
+                          {favoriteGame.rating > 0 && (
+                            <span style={{ color: aura }} className="font-bold text-sm">
+                              ★ {Number(favoriteGame.rating).toFixed(1)}
+                            </span>
+                          )}
+                          {parseFloat(favoriteGame.playtime) > 0 && (
+                            <span>{favoriteGame.playtime}h registradas</span>
+                          )}
+                        </div>
+                        {favoriteGame.review && (
+                          <p className="text-xs text-zinc-300 italic line-clamp-3 pt-1">
+                            "{favoriteGame.review}"
                           </p>
                         )}
                       </div>
                     </div>
-                  ))}
-                </div>
-              </div>
-            ))
-          )}
-        </div>
-      )}
+                  </div>
+                )}
 
-      {/* ABA 2: JOGOS ZERADOS DO JOGADOR */}
-      {activeTab === 'zerados' && (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-base font-gamer font-bold text-white flex items-center gap-2">
-              <Gamepad2 className="w-5 h-5 text-accent-bright" />
-              Seus Jogos Zerados ({myCompletedGames.length})
-            </h2>
-            <span className="text-xs font-mono text-gray-400">
-              Total de horas registradas: {myCompletedGames.reduce((acc, g) => acc + (parseFloat(g.playtime) || 0), 0)}h
-            </span>
-          </div>
-
-          {myCompletedGames.length === 0 ? (
-            <div className="py-16 text-center space-y-2 bg-[#0e1017] rounded-2xl border border-dashed border-border/80">
-              <Gamepad2 className="w-10 h-10 text-gray-600 mx-auto" />
-              <h3 className="text-base font-gamer font-bold text-white">
-                Nenhum jogo finalizado ainda
-              </h3>
-              <p className="text-xs font-mono text-gray-400">
-                Adicione jogos concluídos na aba "Sala de Recordações" para compor seu histórico de conquistas.
-              </p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-              {myCompletedGames.map((game) => (
-                <div
-                  key={game.id}
-                  className="group rounded-xl overflow-hidden bg-[#111420] border border-[#212638] hover:border-emerald-500/50 transition-colors shadow-md hover:-translate-y-1"
-                >
-                  <div className="aspect-[3/4] w-full overflow-hidden bg-black/60 relative">
-                    {game.coverUrl || game.imageUrl ? (
-                      <img
-                        src={game.coverUrl || game.imageUrl}
-                        alt={game.title}
-                        className="w-full h-full object-cover group- transition-transform duration-300"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center p-2 text-center text-xs font-mono text-gray-500">
-                        {game.title}
-                      </div>
-                    )}
-
-                    {game.rating > 0 && (
-                      <div className="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-black/80 backdrop-blur-sm border border-amber-500/40 text-amber-300 text-[10px] font-mono font-bold flex items-center gap-0.5">
-                        <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
-                        <span>{game.rating}</span>
-                      </div>
-                    )}
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-sm font-gamer font-bold uppercase tracking-wider text-zinc-300">
+                      Suas Vitrines de Jogos
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() => setIsCreatingShowcase(true)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-gamer font-bold text-white transition-colors cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" style={{ color: aura }} />
+                      Nova Vitrine
+                    </button>
                   </div>
 
-                  <div className="p-2.5 space-y-1">
-                    <h4 className="text-xs font-gamer font-bold text-white truncate" title={game.title}>
-                      {game.title}
-                    </h4>
-                    <div className="flex items-center justify-between text-[10px] font-mono text-gray-400">
-                      <span className="flex items-center gap-1 text-emerald-400">
-                        <Clock className="w-2.5 h-2.5" />
-                        {game.playtime || 0}h
-                      </span>
-                      {game.dateFinished && (
-                        <span className="flex items-center gap-1 text-gray-500">
-                          <Calendar className="w-2.5 h-2.5" />
-                          {game.dateFinished.slice(0, 4)}
-                        </span>
+                  {showcases.length === 0 ? (
+                    <div className="p-8 rounded-2xl bg-black/45 backdrop-blur-md text-center text-xs text-zinc-400">
+                      Crie vitrines personalizadas (ex: Top 4 RPGs, Favoritos de 2026) para exibir no seu perfil!
+                    </div>
+                  ) : (
+                    showcases.map((sc, idx) => {
+                      const scGames = (sc.gameIds || [])
+                        .map((gid) => completedGames.find((g) => g.id === gid))
+                        .filter(Boolean);
+                      return (
+                        <div key={sc.id || idx} className="rounded-2xl overflow-hidden bg-black/50 backdrop-blur-md">
+                          <div className="px-5 py-3 bg-black/35 flex items-center justify-between">
+                            <span className="text-xs font-gamer font-bold text-white">
+                              {sc.title || 'Vitrine'}
+                            </span>
+                            <div className="flex items-center gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => setEditingShowcase({ index: idx, data: sc })}
+                                className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 cursor-pointer"
+                              >
+                                <Edit3 className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleSaveShowcases(showcases.filter((_, i) => i !== idx))}
+                                className="p-1.5 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10 cursor-pointer"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </div>
+                          <div className="p-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            {scGames.map((g) => (
+                              <div key={g.id} className="rounded-xl overflow-hidden bg-surface-low/80">
+                                <div className="aspect-[16/10] bg-black overflow-hidden">
+                                  {g.imageUrl && (
+                                    <img src={g.imageUrl} alt={g.title} className="w-full h-full object-cover" />
+                                  )}
+                                </div>
+                                <div className="p-2.5">
+                                  <div className="text-xs font-bold text-white truncate">{g.title}</div>
+                                  {g.rating > 0 && (
+                                    <div className="text-[10px] font-mono" style={{ color: aura }}>
+                                      ★ {Number(g.rating).toFixed(1)}
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+              </>
+            )}
+
+            {activeTab === 'zerados' && (
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                {completedGames.map((g) => (
+                  <div key={g.id} className="rounded-2xl overflow-hidden bg-black/50 backdrop-blur-md">
+                    <div className="aspect-[16/10] bg-black overflow-hidden">
+                      {g.imageUrl ? (
+                        <img src={g.imageUrl} alt={g.title} className="w-full h-full object-cover" />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-zinc-600">
+                          <Gamepad2 className="w-7 h-7" />
+                        </div>
                       )}
                     </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* ABA 3: GERIR AMIGOS & GUILDA */}
-      {activeTab === 'amigos' && (
-        <div className="space-y-6">
-          <div className="p-6 rounded-2xl bg-[#0e1017] border border-border shadow-xl space-y-5">
-            <h2 className="text-lg font-gamer font-bold text-white tracking-wide flex items-center gap-2">
-              <Shield className="w-5 h-5 text-cyan-400" />
-              Adicionar Amigo à Guilda
-            </h2>
-
-            <form onSubmit={handleAddFriend} className="space-y-1.5">
-              <label className="text-xs font-mono uppercase text-gray-300 font-semibold">
-                ID de Piloto do Amigo:
-              </label>
-              <div className="flex gap-2">
-                <input
-                  type="text"
-                  placeholder="Cole a ID de Piloto do seu amigo aqui..."
-                  value={friendPilotId}
-                  onChange={(e) => setFriendPilotId(e.target.value)}
-                  className="flex-1 px-3.5 py-2.5 bg-[#151722] border border-[#272a3b] rounded-xl text-sm text-white placeholder-gray-500 focus:outline-none focus:border-accent-bright transition-colors"
-                />
-                <button
-                  type="submit"
-                  disabled={isAddingFriend}
-                  className="px-6 py-2.5 rounded-xl bg-accent-bright hover:bg-emerald-400 text-black font-gamer font-bold text-xs transition-colors shadow-neon-green disabled:opacity-50 cursor-pointer"
-                >
-                  {isAddingFriend ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Adicionar'}
-                </button>
-              </div>
-
-              {friendError && (
-                <div className="flex items-center gap-2 p-2.5 rounded-lg bg-red-950/30 border border-red-800/40 text-red-300 text-xs mt-2">
-                  <AlertCircle className="w-4 h-4 shrink-0" />
-                  <span>{friendError}</span>
-                </div>
-              )}
-
-              {friendSuccess && (
-                <div className="flex items-center gap-2 p-2.5 rounded-lg bg-emerald-950/30 border border-emerald-800/40 text-emerald-300 text-xs mt-2">
-                  <Check className="w-4 h-4 shrink-0" />
-                  <span>{friendSuccess}</span>
-                </div>
-              )}
-            </form>
-          </div>
-
-          {/* Lista de Amigos com Botão de "Ver Perfil" */}
-          <div className="p-6 rounded-2xl bg-[#0e1017] border border-border shadow-xl space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-base font-gamer font-bold text-white flex items-center gap-2">
-                <User className="w-5 h-5 text-accent-bright" />
-                Sua Lista de Amigos ({friendsList.length})
-              </h3>
-              <span className="text-xs font-mono text-gray-500">
-                Clique no amigo para explorar as vitrines e jogos zerados dele
-              </span>
-            </div>
-
-            {isLoadingFriends ? (
-              <div className="py-8 flex items-center justify-center text-gray-400 gap-2">
-                <Loader2 className="w-5 h-5 animate-spin text-accent-bright" />
-                <span className="text-xs font-mono">Carregando amigos da Guilda...</span>
-              </div>
-            ) : friendsList.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {friendsList.map((f) => (
-                  <div
-                    key={f.id}
-                    className="flex items-center justify-between p-3.5 rounded-xl bg-[#141622] border border-[#23273a] hover:border-accent-bright/40 transition-colors"
-                  >
-                    <div
-                      onClick={() => setSelectedFriendId(f.id)}
-                      className="flex items-center gap-3 cursor-pointer flex-1 min-w-0"
-                    >
-                      <div className="w-10 h-10 rounded-xl bg-surface-high border border-border flex items-center justify-center font-bold text-sm text-white shrink-0">
-                        {f.nickname?.[0]?.toUpperCase() || 'P'}
+                    <div className="p-3">
+                      <div className="text-xs font-gamer font-bold text-white truncate">{g.title}</div>
+                      <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400 mt-1">
+                        <span>{parseFloat(g.playtime) || 0}h</span>
+                        {g.rating > 0 && (
+                          <span style={{ color: aura }} className="font-bold">
+                            ★ {Number(g.rating).toFixed(1)}
+                          </span>
+                        )}
                       </div>
-                      <div className="min-w-0 flex-1">
-                        <h4 className="text-sm font-bold text-white truncate hover:text-accent-bright transition-colors">
-                          {f.nickname || 'Piloto'}
-                        </h4>
-                        <span className="text-[10px] font-mono text-gray-400 block truncate">
-                          ID: {f.id.slice(0, 12)}...
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedFriendId(f.id)}
-                        className="px-3 py-1.5 rounded-lg bg-surface-high hover:bg-surface-mid border border-border text-white text-xs font-mono flex items-center gap-1 cursor-pointer"
-                        title="Ver Perfil Completo"
-                      >
-                        <ExternalLink className="w-3 h-3" />
-                        <span>Ver Perfil</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => handleRemoveFriend(f.id)}
-                        className="p-1.5 rounded-lg text-red-400 hover:bg-red-950/40 transition-colors cursor-pointer"
-                        title="Remover Amigo"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
                     </div>
                   </div>
                 ))}
               </div>
-            ) : (
-              <div className="py-8 text-center text-xs font-mono text-gray-500 bg-[#12141c] rounded-xl border border-dashed border-border">
-                Você ainda não adicionou nenhum amigo à Guilda. Compartilhe sua ID de Piloto!
+            )}
+
+            {activeTab === 'amigos' && (
+              <div className="space-y-4">
+                <form onSubmit={handleAddFriend} className="p-5 rounded-2xl bg-black/50 backdrop-blur-md space-y-3">
+                  <div className="text-xs font-gamer font-bold uppercase tracking-wider text-zinc-300">
+                    Adicionar Amigo por ID de Piloto
+                  </div>
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={friendPilotId}
+                      onChange={(e) => setFriendPilotId(e.target.value)}
+                      placeholder="Cole o ID de Piloto do seu amigo..."
+                      className="flex-1 px-3.5 py-2 rounded-xl bg-surface-low text-xs font-mono text-white placeholder-zinc-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright/50"
+                    />
+                    <button
+                      type="submit"
+                      disabled={isAddingFriend || !friendPilotId.trim()}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-accent hover:bg-accent-bright text-black font-gamer font-bold text-xs disabled:opacity-40 cursor-pointer"
+                    >
+                      {isAddingFriend ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <UserPlus className="w-3.5 h-3.5" />}
+                      Adicionar
+                    </button>
+                  </div>
+                  {friendError && (
+                    <div className="text-xs text-rose-300 flex items-center gap-1.5">
+                      <AlertCircle className="w-3.5 h-3.5" />
+                      {friendError}
+                    </div>
+                  )}
+                  {friendSuccess && (
+                    <div className="text-xs text-emerald-300 flex items-center gap-1.5">
+                      <Check className="w-3.5 h-3.5" />
+                      {friendSuccess}
+                    </div>
+                  )}
+                </form>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {isLoadingFriends ? (
+                    <div className="col-span-full py-10 text-center text-xs text-zinc-400">
+                      Carregando amigos...
+                    </div>
+                  ) : friendsList.length === 0 ? (
+                    <div className="col-span-full p-8 rounded-2xl bg-black/45 text-center text-xs text-zinc-400">
+                      Nenhum amigo adicionado ainda.
+                    </div>
+                  ) : (
+                    friendsList.map((f) => (
+                      <div
+                        key={f.id}
+                        className="p-3.5 rounded-2xl bg-black/50 hover:bg-black/65 backdrop-blur-md flex items-center justify-between gap-3 transition-colors"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setSelectedFriendId(f.id)}
+                          className="flex items-center gap-3 min-w-0 flex-1 text-left cursor-pointer"
+                        >
+                          <ProfileAvatar
+                            src={f.customAvatarUrl}
+                            nickname={f.nickname}
+                            auraColor={f.accentColor || '#10b981'}
+                            frame={f.avatarFrame || 'none'}
+                            size="sm"
+                          />
+                          <div className="min-w-0">
+                            <div className="text-sm font-gamer font-bold text-white truncate">
+                              {f.nickname || 'Piloto'}
+                            </div>
+                            <div className="text-[11px] text-zinc-400 truncate">
+                              {f.customTitle || 'Clique para ver perfil'}
+                            </div>
+                          </div>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveFriend(f.id)}
+                          className="p-2 rounded-lg text-zinc-500 hover:text-rose-400 hover:bg-rose-500/10 cursor-pointer"
+                          title="Remover amigo"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ))
+                  )}
+                </div>
               </div>
             )}
+
+            {activeTab === 'customizacao' && (
+              <ProfileCustomizationPanel
+                nickname={nickname}
+                setNickname={setNickname}
+                customTitle={customTitle}
+                setCustomTitle={setCustomTitle}
+                bio={bio}
+                setBio={setBio}
+                customAvatarUrl={customAvatarUrl}
+                setCustomAvatarUrl={setCustomAvatarUrl}
+                avatarFrame={avatarFrame}
+                setAvatarFrame={setAvatarFrame}
+                accentColor={accentColor}
+                setAccentColor={setAccentColor}
+                bannerTheme={bannerTheme}
+                setBannerTheme={setBannerTheme}
+                customBannerUrl={customBannerUrl}
+                setCustomBannerUrl={setCustomBannerUrl}
+                featuredArtworkUrl={featuredArtworkUrl}
+                setFeaturedArtworkUrl={setFeaturedArtworkUrl}
+                featuredArtworkCaption={featuredArtworkCaption}
+                setFeaturedArtworkCaption={setFeaturedArtworkCaption}
+                favoriteGameTitle={favoriteGameTitle}
+                setFavoriteGameTitle={setFavoriteGameTitle}
+                completedGames={completedGames}
+                levelInfo={levelInfo}
+                isSaving={isSaving}
+                saveSuccess={saveSuccess}
+                onSave={handleSaveProfile}
+              />
+            )}
           </div>
+
+          <ProfileSidebar
+            aura={aura}
+            completedCount={completedGames.length}
+            totalHours={levelInfo.totalHours}
+            avgRating={avgRating}
+            wishlistCount={wishlistCount}
+            friendsList={friendsList}
+            onManageFriends={() => setActiveTab('amigos')}
+            onSelectFriend={(id) => setSelectedFriendId(id)}
+          />
         </div>
-      )}
+      </div>
 
-      {/* ABA 4: CUSTOMIZAÇÃO DO PERFIL (AVATAR, BANNER, BIO) */}
-      {activeTab === 'customizacao' && (
-        <form onSubmit={handleSaveProfile} className="p-6 rounded-2xl bg-[#0e1017] border border-border shadow-xl space-y-6">
-          <div className="flex items-center justify-between border-b border-border/80 pb-4">
-            <div>
-              <h2 className="text-lg font-gamer font-bold text-white flex items-center gap-2">
-                <Palette className="w-5 h-5 text-accent-bright" />
-                Personalizar seu Perfil Gamer
-              </h2>
-              <p className="text-xs font-mono text-gray-400 mt-0.5">
-                Escolha seu avatar temático, banner dinâmico e escreva sua bio de piloto.
-              </p>
-            </div>
-
-            <button
-              type="submit"
-              disabled={isSaving}
-              className="px-6 py-2.5 rounded-xl bg-accent-bright hover:bg-emerald-400 text-black font-gamer font-bold text-xs transition-colors shadow-neon-green disabled:opacity-50 cursor-pointer flex items-center gap-2"
-            >
-              {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
-              <span>Salvar Alterações</span>
-            </button>
-          </div>
-
-          {saveSuccess && (
-            <div className="flex items-center gap-2 p-3 rounded-xl bg-emerald-950/40 border border-emerald-800/50 text-emerald-300 text-xs font-mono">
-              <Check className="w-4 h-4" />
-              <span>Perfil salvo e atualizado com sucesso na Guilda!</span>
-            </div>
-          )}
-
-          {/* Nickname & Bio */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <label className="text-xs font-mono uppercase text-gray-300 font-semibold block">
-                Seu Nickname:
-              </label>
-              <input
-                type="text"
-                value={nickname}
-                onChange={(e) => setNickname(e.target.value)}
-                placeholder="Ex: Felipão"
-                className="w-full px-3.5 py-2.5 bg-[#151722] border border-[#272a3b] rounded-xl text-sm text-white focus:outline-none focus:border-accent-bright"
-                required
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="text-xs font-mono uppercase text-gray-300 font-semibold block">
-                Bio / Frase de Piloto:
-              </label>
-              <input
-                type="text"
-                value={bio}
-                onChange={(e) => setBio(e.target.value)}
-                placeholder="Ex: Zombando de backlogs desde 2012"
-                className="w-full px-3.5 py-2.5 bg-[#151722] border border-[#272a3b] rounded-xl text-xs text-white focus:outline-none focus:border-accent-bright"
-              />
-            </div>
-          </div>
-
-          {/* Foto de Perfil (Avatar por URL) */}
-          <div className="space-y-3 pt-2">
-            <label className="text-xs font-mono uppercase text-gray-300 font-semibold block">
-              Foto de Perfil (Avatar por Link):
-            </label>
-            <div className="flex items-center gap-4 p-4 rounded-2xl bg-[#141624] border border-[#23273a]">
-              <div className="w-16 h-16 rounded-2xl overflow-hidden border border-white/20 bg-black/60 flex items-center justify-center shrink-0 text-2xl font-bold font-gamer text-white shadow-md">
-                {customAvatarUrl ? (
-                  <img
-                    src={customAvatarUrl}
-                    alt="Preview"
-                    className="w-full h-full object-cover"
-                    onError={(e) => { e.target.style.display = 'none'; }}
-                  />
-                ) : (
-                  <span>{nickname?.[0]?.toUpperCase() || 'P'}</span>
-                )}
-              </div>
-              <div className="flex-1 space-y-1.5">
-                <input
-                  type="url"
-                  value={customAvatarUrl}
-                  onChange={(e) => {
-                    setCustomAvatarUrl(e.target.value);
-                    setAvatar(e.target.value);
-                  }}
-                  placeholder="https://exemplo.com/minha-foto.png (ou GIF, JPG, WebP)"
-                  className="w-full px-3.5 py-2.5 bg-[#0e1017] border border-[#272a3b] rounded-xl text-xs text-white placeholder-gray-500 focus:outline-none focus:border-accent-bright"
-                />
-                <p className="text-[11px] font-mono text-gray-500">
-                  Cole o link direto da imagem que deseja usar no seu avatar (deixe em branco para usar sua inicial).
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Seleção de Banner Animado ou URL Customizada */}
-          <div className="space-y-3 pt-2">
-            <label className="text-xs font-mono uppercase text-gray-300 font-semibold block">
-              Tema do Banner Animado:
-            </label>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {BANNER_THEMES.map((theme) => (
-                <button
-                  key={theme.id}
-                  type="button"
-                  onClick={() => {
-                    setBannerTheme(theme.id);
-                    setCustomBannerUrl('');
-                  }}
-                  className={`h-20 rounded-2xl border p-3 flex flex-col justify-end relative overflow-hidden transition-colors text-left cursor-pointer ${
-                    bannerTheme === theme.id && !customBannerUrl
-                      ? 'border-accent-bright ring-2 ring-accent-bright/50'
-                      : 'border-[#23273a] hover:border-white/20'
-                  }`}
-                >
-                  <div className={`absolute inset-0 bg-gradient-to-r ${theme.gradient} ${theme.animationClass}`} />
-                  <div className="absolute inset-0 bg-black/40" />
-                  <div className="relative z-10">
-                    <span className="text-xs font-gamer font-bold text-white block">
-                      {theme.name}
-                    </span>
-                  </div>
-                </button>
-              ))}
-            </div>
-
-            {/* URL Customizada de Banner / GIF */}
-            <div className="pt-2 space-y-1">
-              <label className="text-[11px] font-mono text-gray-400 block">
-                Ou insira a URL de um banner ou GIF animado próprio:
-              </label>
-              <input
-                type="url"
-                value={customBannerUrl}
-                onChange={(e) => setCustomBannerUrl(e.target.value)}
-                placeholder="https://exemplo.com/banner-animado.gif"
-                className="w-full px-3.5 py-2 bg-[#151722] border border-[#272a3b] rounded-xl text-xs text-white placeholder-gray-500 focus:outline-none focus:border-accent-bright"
-              />
-            </div>
-          </div>
-
-          {/* ========================================================
-              AURA & COR DE DESTAQUE DO PERFIL (CUSTOM COLOR PICKER)
-              ======================================================== */}
-          <div className="space-y-3 pt-2">
-            <div className="flex items-center justify-between">
-              <label className="text-xs font-mono uppercase text-gray-300 font-semibold flex items-center gap-2">
-                <Sparkles className="w-4 h-4" style={{ color: accentColor }} />
-                <span>Aura e Cor do Perfil:</span>
-              </label>
-              <span
-                className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-white/5 "
-                style={{ color: accentColor }}
-              >
-                {accentColor.toUpperCase()}
-              </span>
-            </div>
-            <p className="text-[11px] font-mono text-gray-400">
-              Personalize a cor da sua aura gamer. Ela iluminará o fundo e os destaques quando seus amigos visualizarem você na Guilda.
-            </p>
-
-            <div className="p-4 rounded-2xl bg-[#141624] border border-[#23273a] space-y-4">
-              {/* Seletor Livre + Input Hex */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <label className="relative cursor-pointer group flex items-center gap-2.5">
-                    <input
-                      type="color"
-                      value={accentColor}
-                      onChange={(e) => setAccentColor(e.target.value)}
-                      className="sr-only"
-                    />
-                    <div
-                      className="w-10 h-10 rounded-xl border-2 shadow-lg transition-transform group- flex items-center justify-center cursor-pointer"
-                      style={{
-                        backgroundColor: accentColor,
-                        borderColor: 'rgba(255, 255, 255, 0.4)',
-                        boxShadow: `0 0 15px ${accentColor}60`
-                      }}
-                    >
-                      <Palette className="w-4 h-4 text-black mix-blend-difference" />
-                    </div>
-                    <span className="text-xs font-mono text-gray-300 group-hover:text-white transition-colors">
-                      Abrir Seletor de Cor Livre
-                    </span>
-                  </label>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono text-gray-400">HEX:</span>
-                  <input
-                    type="text"
-                    value={accentColor}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      if (val.startsWith('#') || val.length <= 7) {
-                        setAccentColor(val);
-                      }
-                    }}
-                    placeholder="#10b981"
-                    maxLength={7}
-                    className="w-28 px-2.5 py-1.5 bg-[#0e1017] border border-[#272a3b] rounded-lg text-xs font-mono text-white text-center focus:outline-none focus:border-white/40"
-                  />
-                </div>
-              </div>
-
-              {/* Paletas Gamer Rápidas */}
-              <div className="space-y-1.5 pt-1 border-t border-white/5">
-                <span className="text-[10px] font-mono text-gray-400 uppercase tracking-wider block">
-                  Cores Rápidas da Guilda:
-                </span>
-                <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
-                  {ACCENT_PRESETS.map((preset) => {
-                    const isSelected = accentColor.toLowerCase() === preset.hex.toLowerCase();
-                    return (
-                      <button
-                        key={preset.hex}
-                        type="button"
-                        onClick={() => setAccentColor(preset.hex)}
-                        className={`flex flex-col items-center gap-1.5 p-2 rounded-xl border transition-colors cursor-pointer ${
-                          isSelected
-                            ? 'border-white/60 bg-white/10 scale-105 shadow-md'
-                            : 'border-white/5 hover:border-white/20 hover:bg-white/5'
-                        }`}
-                      >
-                        <div
-                          className="w-6 h-6 rounded-lg transition-transform shadow"
-                          style={{
-                            backgroundColor: preset.hex,
-                            boxShadow: isSelected ? `0 0 10px ${preset.hex}` : 'none'
-                          }}
-                        />
-                        <span className="text-[9px] font-mono text-gray-300 text-center leading-tight truncate w-full">
-                          {preset.name}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Mini Prévia da Aura na Guilda */}
-              <div
-                className="p-3.5 rounded-xl  flex items-center justify-between overflow-hidden relative"
-                style={{
-                  background: `radial-gradient(ellipse at left, ${accentColor}25 0%, rgba(14, 16, 23, 0.95) 70%)`
-                }}
-              >
-                <div className="flex items-center gap-3 relative z-10">
-                  <div
-                    className="w-10 h-10 rounded-xl overflow-hidden border-2 flex items-center justify-center font-gamer font-bold text-white text-base bg-black/60 shadow-md"
-                    style={{ borderColor: accentColor, boxShadow: `0 0 12px ${accentColor}50` }}
-                  >
-                    {customAvatarUrl ? (
-                      <img src={customAvatarUrl} alt="Preview" className="w-full h-full object-cover" />
-                    ) : (
-                      nickname?.[0]?.toUpperCase() || 'P'
-                    )}
-                  </div>
-                  <div>
-                    <span className="text-xs font-gamer font-bold text-white block">
-                      {nickname || 'Seu Nickname'}
-                    </span>
-                    <span className="text-[10px] font-mono" style={{ color: accentColor }}>
-                      Prévia do seu brilho na Guilda
-                    </span>
-                  </div>
-                </div>
-                <span
-                  className="text-[10px] font-mono px-2 py-0.5 rounded border relative z-10"
-                  style={{
-                    backgroundColor: `${accentColor}20`,
-                    borderColor: `${accentColor}50`,
-                    color: accentColor
-                  }}
-                >
-                  AURA ATIVA
-                </span>
-              </div>
-            </div>
-          </div>
-        </form>
-      )}
-
-      {/* Modal de Criação / Edição de Vitrine */}
-      {isCreatingShowcase && (
+      {(isCreatingShowcase || editingShowcase) && (
         <ShowcaseEditModal
-          showcase={editingShowcase}
-          userGames={games}
-          onSave={handleSaveShowcase}
+          completedGames={completedGames}
+          initialData={editingShowcase?.data || null}
           onClose={() => {
+            setIsCreatingShowcase(false);
+            setEditingShowcase(null);
+          }}
+          onSave={(newSc) => {
+            if (editingShowcase) {
+              const updated = showcases.map((s, i) => (i === editingShowcase.index ? newSc : s));
+              handleSaveShowcases(updated);
+            } else {
+              handleSaveShowcases([...showcases, newSc]);
+            }
             setIsCreatingShowcase(false);
             setEditingShowcase(null);
           }}
         />
       )}
 
-      {/* Modal de Visualização de Perfil de Amigo da Guilda */}
       {selectedFriendId && (
         <FriendProfileModal
           friendId={selectedFriendId}
           onClose={() => setSelectedFriendId(null)}
         />
       )}
-
     </div>
   );
 }

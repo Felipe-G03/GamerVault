@@ -11,6 +11,147 @@ import {
 import { db } from '../config/firebase';
 import { isFinished } from '../utils/gameUtils';
 
+export const VAULT_TIERS = [
+  {
+    minLevel: 1,
+    name: 'Recruta do Vault',
+    color: '#a1a1aa',
+    frameId: 'none',
+    frameName: 'Sem Moldura'
+  },
+  {
+    minLevel: 5,
+    name: 'Explorador',
+    color: '#10b981',
+    frameId: 'aura-ring',
+    frameName: 'Anel da Aura'
+  },
+  {
+    minLevel: 10,
+    name: 'Veterano',
+    color: '#38bdf8',
+    frameId: 'cyber-pulse',
+    frameName: 'Cyber Neon'
+  },
+  {
+    minLevel: 25,
+    name: 'Mestre da Campanha',
+    color: '#a855f7',
+    frameId: 'holo-corners',
+    frameName: 'Holo Tech'
+  },
+  {
+    minLevel: 50,
+    name: 'Lenda do Vault',
+    color: '#f59e0b',
+    frameId: 'gold-crown',
+    frameName: 'Dourado Lenda'
+  },
+  {
+    minLevel: 100,
+    name: 'Imortal do Vault',
+    color: '#ec4899',
+    isPrism: true,
+    frameId: 'prism-spin',
+    frameName: 'Prisma'
+  }
+];
+
+export const AVATAR_FRAMES = [
+  { id: 'none', name: 'Sem Moldura', desc: 'Visual limpo', minLevel: 1 },
+  { id: 'aura-ring', name: 'Halo de Aura', desc: 'Anel pulsante na sua cor', minLevel: 5 },
+  { id: 'cyber-pulse', name: 'Visor Cyber', desc: 'HUD tático + scanline neon', minLevel: 10 },
+  { id: 'holo-corners', name: 'Órbita Arcana', desc: 'Anel segmentado giratório', minLevel: 25 },
+  { id: 'gold-crown', name: 'Coroa Real', desc: 'Ouro animado + coroa no topo', minLevel: 50 },
+  { id: 'prism-spin', name: 'Prisma Imortal', desc: 'Duplo anel arco-íris + gema', minLevel: 100 }
+];
+
+export const REVIEW_BONUS_MIN_WORDS = 15;
+export const REVIEW_BONUS_XP = 25;
+export const GAME_FINISHED_XP = 120;
+export const HOUR_PLAYED_XP = 4;
+
+export function countReviewWords(text = '') {
+  if (!text || typeof text !== 'string') return 0;
+  const trimmed = text.trim();
+  if (!trimmed) return 0;
+  return trimmed.split(/\s+/).filter(Boolean).length;
+}
+
+export function calculateGameXp(game = {}) {
+  const hours = Math.max(0, parseFloat(game?.playtime) || 0);
+  const wordCount = countReviewWords(game?.review || '');
+  const hasReviewBonus = wordCount >= REVIEW_BONUS_MIN_WORDS;
+  const baseXp = GAME_FINISHED_XP;
+  const hoursXp = Math.round(hours * HOUR_PLAYED_XP);
+  const reviewBonusXp = hasReviewBonus ? REVIEW_BONUS_XP : 0;
+  return {
+    total: baseXp + hoursXp + reviewBonusXp,
+    baseXp,
+    hoursXp,
+    reviewBonusXp,
+    wordCount,
+    hasReviewBonus
+  };
+}
+
+export function getXpForLevelStep(level) {
+  return 100 + Math.max(0, level - 1) * 25;
+}
+
+export function calculateVaultLevel(completedGames = []) {
+  const count = completedGames.length;
+  let totalHours = 0;
+  let reviewedCount = 0;
+  let xp = 0;
+
+  for (const g of completedGames) {
+    const hours = Math.max(0, parseFloat(g?.playtime) || 0);
+    totalHours += hours;
+    const gameXp = calculateGameXp(g);
+    if (gameXp.hasReviewBonus) reviewedCount += 1;
+    xp += gameXp.total;
+  }
+
+  let level = 1;
+  let remainingXp = xp;
+  let xpForNextLevel = getXpForLevelStep(level);
+
+  while (remainingXp >= xpForNextLevel) {
+    remainingXp -= xpForNextLevel;
+    level += 1;
+    xpForNextLevel = getXpForLevelStep(level);
+  }
+
+  const progressPct = Math.min(100, Math.round((remainingXp / xpForNextLevel) * 100));
+
+  let tier = VAULT_TIERS[0];
+  let nextTier = null;
+  for (let i = 0; i < VAULT_TIERS.length; i++) {
+    if (level >= VAULT_TIERS[i].minLevel) {
+      tier = VAULT_TIERS[i];
+      nextTier = VAULT_TIERS[i + 1] || null;
+    }
+  }
+
+  const unlockedFrames = AVATAR_FRAMES.filter((f) => level >= f.minLevel).map((f) => f.id);
+  const unlockedTitles = VAULT_TIERS.filter((t) => level >= t.minLevel).map((t) => t.name);
+
+  return {
+    level,
+    xp,
+    currentLevelXp: remainingXp,
+    xpForNextLevel,
+    progressPct,
+    tier,
+    nextTier,
+    count,
+    totalHours: Math.round(totalHours),
+    reviewedCount,
+    unlockedFrames,
+    unlockedTitles
+  };
+}
 export const BANNER_THEMES = [
   {
     id: 'cyber-grid',
@@ -163,7 +304,7 @@ export async function getFriendsDetails(friendIds = []) {
 /**
  * Atualiza todos os dados de personalização do perfil
  */
-export async function updateFullProfile(userId, { nickname, avatar, customAvatarUrl, bannerTheme, customBannerUrl, bio, showcases, accentColor }) {
+export async function updateFullProfile(userId, { nickname, avatar, customAvatarUrl, bannerTheme, customBannerUrl, bio, showcases, accentColor, avatarFrame, customTitle, featuredArtworkUrl, featuredArtworkCaption, favoriteGameTitle }) {
   if (!db || !userId) throw new Error('Usuário inválido');
   const profileRef = doc(db, 'profiles', userId);
 
@@ -179,6 +320,11 @@ export async function updateFullProfile(userId, { nickname, avatar, customAvatar
   if (bio !== undefined) payload.bio = bio.trim();
   if (showcases !== undefined) payload.showcases = showcases;
   if (accentColor !== undefined) payload.accentColor = accentColor.trim();
+  if (avatarFrame !== undefined) payload.avatarFrame = avatarFrame;
+  if (customTitle !== undefined) payload.customTitle = customTitle.trim();
+  if (featuredArtworkUrl !== undefined) payload.featuredArtworkUrl = featuredArtworkUrl.trim();
+  if (featuredArtworkCaption !== undefined) payload.featuredArtworkCaption = featuredArtworkCaption.trim();
+  if (favoriteGameTitle !== undefined) payload.favoriteGameTitle = favoriteGameTitle.trim();
 
   await updateDoc(profileRef, payload);
   return true;

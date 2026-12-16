@@ -54,15 +54,15 @@ export default function ThemeSelector() {
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface hover:bg-surface-high border border-border/80 hover:border-accent-bright/50 text-gray-300 hover:text-white font-mono text-[11px] transition-all shadow-sm active:scale-95 cursor-pointer"
+          className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 hover:text-white text-xs font-medium transition-colors cursor-pointer"
           title="Personalizar Esquema de Cores da Interface"
         >
-          <Palette className="w-3.5 h-3.5 text-accent-bright" />
+          
           <span 
             className="w-2 h-2 rounded-full" 
             style={{ 
               backgroundColor: activeThemeObj.color,
-              boxShadow: `0 0 8px ${activeThemeObj.color}` 
+              boxShadow: 'none' 
             }}
           />
           <span className="hidden sm:inline font-semibold">{activeThemeObj.name}</span>

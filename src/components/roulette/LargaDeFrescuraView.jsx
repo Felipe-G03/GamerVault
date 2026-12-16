@@ -28,6 +28,7 @@ import { getAllHubGames, launchGame } from '../../services/hubService';
 import { isWishlist } from '../../utils/gameUtils';
 import { searchRawgGames } from '../../config/rawg';
 import DiscoverGameModal from '../common/DiscoverGameModal';
+import FullBleedArtBanner from '../common/FullBleedArtBanner';
 
 // Sons sintéticos via Web Audio API (Zero arquivos externos)
 function playTickSound() {
@@ -446,7 +447,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
     <div className="space-y-6 select-none font-sans">
       
       {/* Top Header & Seletor de Modo */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-surface-low border border-border p-4 sm:p-5 rounded-2xl shadow-sm">
+      <FullBleedArtBanner variant="orbit" images={(items.length ? items : games).map(g => g.imageUrl).filter(Boolean)}><div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-orange-500/10 border border-orange-500/20 text-orange-400">
@@ -495,6 +496,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
           </button>
         </div>
       </div>
+      </FullBleedArtBanner>
 
       {/* Main Grid: Área Visual (Roleta / Mata-Mata) + Painel Lateral de Jogos */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Play,
@@ -609,14 +610,15 @@ export default function BgmPlayer() {
         onToggleShuffle={handleToggleShuffle}
         onPlayTrack={handlePlaySpecificTrack}
         onTogglePlay={togglePlay}
+        onNextTrack={nextTrack}
         onSyncGithub={handleManualSync}
         isSyncing={isSyncing}
       />
 
-      {/* Notificação Flutuante "Now Playing" (Estilo EA Trax) */}
-      {showToast && toastTrack && (
-        <div className="fixed bottom-6 right-6 z-50 animate-ea-trax-in bg-surface-container/95 backdrop-blur-xl border border-accent-bright/40 shadow-[0_0_25px_rgba(0,0,0,0.8)] rounded-xl p-3 flex items-center gap-3.5 max-w-sm pointer-events-auto select-none">
-          <div className="w-10 h-10 rounded-lg bg-accent-bright/15 border border-accent-bright/30 flex items-center justify-center flex-shrink-0">
+      {/* Notificação Flutuante "Now Playing" via Portal (acima do botão Novidades) */}
+      {showToast && toastTrack && typeof document !== 'undefined' && createPortal(
+        <div className="fixed bottom-16 right-5 z-[9990] animate-ea-trax-in bg-surface-container/95 backdrop-blur-xl shadow-2xl rounded-2xl p-3.5 flex items-center gap-3.5 max-w-sm pointer-events-auto select-none">
+          <div className="w-10 h-10 rounded-xl bg-accent-subtle flex items-center justify-center flex-shrink-0">
             <Disc3
               className="w-5 h-5 text-accent-bright animate-spin"
               style={{ animationDuration: '4s' }}
@@ -625,25 +627,26 @@ export default function BgmPlayer() {
 
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2 mb-0.5">
-              <span className="text-[9px] font-mono uppercase tracking-widest text-accent-bright font-bold">
-                EA Trax • {toastTrack.collection || 'Trilha Sonora'}
+              <span className="text-[10px] font-mono uppercase tracking-wider text-accent-bright font-bold truncate">
+                {toastTrack.collection || 'Trilha Sonora'}
               </span>
-              <div className="flex items-end gap-0.5 h-2.5">
-                <span className="w-0.5 bg-accent-bright animate-eq-1" />
-                <span className="w-0.5 bg-accent-bright animate-eq-2" />
-                <span className="w-0.5 bg-accent-bright animate-eq-3" />
-                <span className="w-0.5 bg-accent-bright animate-eq-4" />
+              <div className="flex items-end gap-0.5 h-3 shrink-0">
+                <span className="w-0.5 bg-accent-bright rounded-full animate-eq-1" />
+                <span className="w-0.5 bg-accent-bright rounded-full animate-eq-2" />
+                <span className="w-0.5 bg-accent-bright rounded-full animate-eq-3" />
+                <span className="w-0.5 bg-accent-bright rounded-full animate-eq-4" />
               </div>
             </div>
 
-            <p className="text-xs font-bold text-white truncate">
+            <p className="text-xs font-gamer font-bold text-white truncate">
               {toastTrack.title}
             </p>
-            <p className="text-[11px] text-gray-400 truncate">
+            <p className="text-[11px] text-zinc-400 truncate">
               {toastTrack.artist}
             </p>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Aviso se nenhuma música for encontrada */}

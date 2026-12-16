@@ -37,6 +37,7 @@ import {
 import HubCard from './HubCard';
 import HubFolderModal from './HubFolderModal';
 import HubFinishModal from './HubFinishModal';
+import FullBleedArtBanner from '../common/FullBleedArtBanner';
 import HubHiddenModal from './HubHiddenModal';
 import GameExpandedModal from '../vault/GameExpandedModal';
 import GameMediaModal from '../common/GameMediaModal';
@@ -379,10 +380,10 @@ export default function HubView({ games = [], onAddGame, onUpdateGame, userId })
 
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6 animate-in fade-in duration-300">
+    <div className="w-full space-y-6 animate-in fade-in duration-300">
       {/* Top Banner / Header do Hub */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-r from-surface-container via-surface to-surface-low  shadow-xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-32 bg-accent-bright/5 rounded-full blur-3xl pointer-events-none"></div>
+      <FullBleedArtBanner images={(games || []).filter(g => g.imageUrl).slice(0, 18).map(g => g.imageUrl)}><div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
+        
 
         <div className="space-y-1 z-10">
           <div className="flex items-center gap-2.5">
@@ -424,6 +425,7 @@ export default function HubView({ games = [], onAddGame, onUpdateGame, userId })
           </button>
         </div>
       </div>
+      </FullBleedArtBanner>
 
       {/* Barra de Filtros de Plataforma (Pills no Topo) */}
       <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none select-none">

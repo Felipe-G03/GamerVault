@@ -41,7 +41,7 @@ export default {
       fontFamily: {
         sans: ['var(--font-body, Inter)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono, "Geist Mono")', 'monospace'],
-        gamer: ['var(--font-display, "Chakra Petch")', 'sans-serif']
+        gamer: ['"Oxanium"', 'sans-serif']
       },
       boxShadow: {
         'neon-green': '0 0 15px -3px var(--accent-glow, rgba(61, 214, 155, 0.45))',

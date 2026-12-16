@@ -22,6 +22,8 @@ import {
 } from 'lucide-react';
 import { getGuildData } from '../../services/guildService';
 import FriendProfileModal from '../profile/FriendProfileModal';
+import FullBleedArtBanner from '../common/FullBleedArtBanner';
+import GuildCardAura from './GuildCardAura';
 import GameExpandedModal from '../vault/GameExpandedModal';
 
 function getMemberMetric(member, rankingFilter) {
@@ -177,28 +179,10 @@ export default function GuildView({ user, profile, onGoToProfile, onAddNewGame }
   ];
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto">
-      {/* 1. TOP SYSTEM BAR (Fiel ao Stitch) */}
-      <div className="w-full bg-[#0a0c10]  rounded-xl px-4 py-2.5 flex flex-col sm:flex-row justify-between items-center text-[11px] font-mono tracking-tight text-gray-400 gap-2">
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-accent-bright shadow-[0_0_8px_#3dd69b]"></span>
-          <span className="text-gray-300 font-semibold tracking-wider uppercase">
-            FEED EM TEMPO REAL // REDE DA GUILDA
-          </span>
-        </div>
-        <div className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-1.5 text-accent-bright font-bold">
-            <Trophy className="w-3.5 h-3.5" />
-            {data.stats?.totalJointGames || 0} Jogos Zerados em Conjunto
-          </span>
-          <span className="px-2 py-0.5 rounded bg-accent/20 border border-accent/40 text-accent-bright text-[10px] font-semibold">
-            SINCRONIZADO
-          </span>
-        </div>
-      </div>
-
-      {/* 2. HEADER DA GUILDA */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-border/60 pb-5">
+    <div className="space-y-6 w-full">
+      {/* 2. HEADER DA GUILDA (Full-Bleed Steam Style) */}
+      <FullBleedArtBanner variant="aurora" images={(data.activities || []).map(a => a.imageUrl).filter(Boolean)}>
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-2xl sm:text-3xl font-gamer font-extrabold text-white tracking-wide">
             Atividade da Guilda
@@ -220,11 +204,12 @@ export default function GuildView({ user, profile, onGoToProfile, onAddNewGame }
             onClick={onGoToProfile}
             className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-surface hover:bg-surface-high text-xs font-semibold text-gray-300 hover:text-white transition-colors"
           >
-            <UserPlus className="w-4 h-4 text-cyan-400" />
+            <UserPlus className="w-4 h-4 text-accent-bright" />
             <span>Amigos</span>
           </button>
         </div>
       </div>
+      </FullBleedArtBanner>
 
       {/* 3. BARRA DE FILTROS & BUSCA RÁPIDA */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
@@ -278,7 +263,7 @@ export default function GuildView({ user, profile, onGoToProfile, onAddNewGame }
             placeholder="Buscar jogo, membro ou tag..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-8 pr-3 py-1.5 bg-[#12141c]  rounded-lg text-xs text-white placeholder-gray-500 focus:outline-none focus:border-accent-bright transition-colors"
+            className="w-full pl-8 pr-3 py-1.5 bg-surface-container  rounded-lg text-xs text-white placeholder-gray-500 focus:outline-none focus:border-accent-bright transition-colors"
           />
         </div>
       </div>
@@ -296,16 +281,36 @@ export default function GuildView({ user, profile, onGoToProfile, onAddNewGame }
             filteredActivities.map((item) => (
               <div
                 key={item.id}
-                className="p-5 rounded-2xl bg-[#0e1017] border border-[#232738] hover:border-white/20 transition-colors shadow-lg group space-y-3 relative overflow-hidden"
+                className="p-5 rounded-2xl bg-surface-container hover:bg-surface-high/60 border transition-colors group space-y-3.5 relative overflow-hidden"
+                style={{
+                  borderColor:
+                    (item.friendLevel || 1) >= 100
+                      ? 'rgba(236, 72, 153, 0.45)'
+                      : (item.friendLevel || 1) >= 50
+                      ? 'rgba(245, 158, 11, 0.45)'
+                      : (item.friendLevel || 1) >= 5
+                      ? `${item.friendColor || '#10b981'}40`
+                      : 'rgba(255, 255, 255, 0.08)'
+                }}
               >
-                {/* Borda atmosférica na cor do membro */}
-                <div
-                  className="absolute top-0 left-0 bottom-0 w-1 pointer-events-none transition-opacity opacity-75 group-hover:opacity-100"
-                  style={{ backgroundColor: item.friendColor || '#10b981' }}
-                />
+                {/* Aura dinâmica por Nível do amigo (Lv 5+ cor, Lv 10+ faíscas, Lv 25+ plasma, Lv 50+ ouro, Lv 100+ prisma) */}
+                <GuildCardAura level={item.friendLevel || 1} color={item.friendColor || '#10b981'} />
+
+                {/* Backdrop sutil com a arte do próprio jogo */}
+                {item.imageUrl && (
+                  <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
+                    <img
+                      src={item.imageUrl}
+                      alt=""
+                      loading="lazy"
+                      className="w-full h-full object-cover opacity-[0.12] blur-md scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-r from-surface-container via-surface-container/90 to-surface-container/70" />
+                  </div>
+                )}
 
                 {/* Header do Card: Membro + Badge de Nota/Drop */}
-                <div className="flex items-center justify-between gap-3">
+                <div className="relative z-10 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
                     <button
                       type="button"
@@ -334,12 +339,24 @@ export default function GuildView({ user, profile, onGoToProfile, onAddNewGame }
                       <div className="flex items-center gap-1.5">
                         <button
                           onClick={() => setSelectedFriend({ id: item.friendId, nickname: item.friendName })}
-                          className="font-bold text-white hover:text-cyan-300 transition-colors cursor-pointer"
+                          className="font-bold text-white hover:text-accent-bright transition-colors cursor-pointer"
                         >
                           {item.friendName}
                         </button>
+                        {item.friendLevel && (
+                          <span
+                            className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded"
+                            style={{
+                              backgroundColor: `${item.friendTier?.color || '#a1a1aa'}20`,
+                              color: item.friendTier?.color || '#a1a1aa'
+                            }}
+                            title={item.friendTier?.name || 'Recruta do Vault'}
+                          >
+                            Lv {item.friendLevel}
+                          </span>
+                        )}
                         {item.isMe && (
-                          <span className="text-[9px] font-mono px-1 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                          <span className="text-[9px] font-mono px-1 rounded bg-accent-subtle text-accent-bright">
                             Você
                           </span>
                         )}
@@ -353,12 +370,12 @@ export default function GuildView({ user, profile, onGoToProfile, onAddNewGame }
                   </div>
 
                   {item.isDropped ? (
-                    <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 font-bold text-xs font-mono">
+                    <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 font-bold text-xs font-mono">
                       <Ban className="w-3.5 h-3.5" />
                       <span>DROPADO</span>
                     </div>
                   ) : item.rating > 0 ? (
-                    <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-bold text-xs font-mono">
+                    <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-accent-subtle text-accent-bright font-bold text-xs font-mono">
                       <Star className="w-3.5 h-3.5 fill-current" />
                       <span>{Number(item.rating).toFixed(1)}</span>
                     </div>
@@ -366,8 +383,8 @@ export default function GuildView({ user, profile, onGoToProfile, onAddNewGame }
                 </div>
 
                 {/* Corpo do Card: Capa + Detalhes + Análise/Motivo */}
-                <div className="flex gap-4 items-start">
-                  <div className="w-24 sm:w-28 aspect-[16/10] rounded-xl overflow-hidden bg-black shrink-0 ">
+                <div className="relative z-10 flex gap-4 sm:gap-5 items-start">
+                  <div className="w-32 sm:w-40 aspect-[16/10] rounded-xl overflow-hidden bg-black shrink-0 shadow-md ">
                     {item.imageUrl ? (
                       <img
                         src={item.imageUrl}
@@ -462,7 +479,7 @@ export default function GuildView({ user, profile, onGoToProfile, onAddNewGame }
         {/* COLUNA DIREITA: ESTATÍSTICAS DA GUILDA & COMPARAÇÃO */}
         <div className="space-y-6">
           {/* CARD 1: PÓDIO E TOP JOGADORES DA GUILDA */}
-          <div className="p-5 rounded-3xl bg-[#0e1017] border border-[#232738] shadow-2xl space-y-4 relative overflow-hidden">
+          <div className="p-5 rounded-3xl bg-surface-container space-y-4 relative overflow-hidden">
             {/* Header do Ranking */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -525,7 +542,7 @@ export default function GuildView({ user, profile, onGoToProfile, onAddNewGame }
                   {sortedLeaderboard[1] ? (
                     <div
                       onClick={() => setSelectedFriend({ id: sortedLeaderboard[1].id, nickname: sortedLeaderboard[1].name })}
-                      className="flex flex-col items-center p-3 rounded-2xl bg-gradient-to-b from-slate-400/10 via-[#12141f] to-[#0c0e15] border border-slate-400/30 hover:border-slate-300 transition-colors cursor-pointer shadow-lg hover:-translate-y-1 group relative overflow-hidden"
+                      className="flex flex-col items-center p-3 rounded-2xl bg-gradient-to-b from-slate-400/10 via-surface-low to-surface-low border border-slate-400/30 hover:border-slate-300 transition-colors cursor-pointer shadow-lg hover:-translate-y-1 group relative overflow-hidden"
                     >
                       <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-slate-400/20 text-slate-300 text-[10px] font-mono font-bold">
                         <Medal className="w-3 h-3 text-slate-300" />
@@ -547,11 +564,11 @@ export default function GuildView({ user, profile, onGoToProfile, onAddNewGame }
                         )}
                       </div>
 
-                      <span className="text-xs font-gamer font-bold text-white mt-2 truncate max-w-full text-center group-hover:text-cyan-300 transition-colors" title={sortedLeaderboard[1].name}>
+                      <span className="text-xs font-gamer font-bold text-white mt-2 truncate max-w-full text-center group-hover:text-accent-bright transition-colors" title={sortedLeaderboard[1].name}>
                         {sortedLeaderboard[1].name}
                       </span>
                       {sortedLeaderboard[1].isMe && (
-                        <span className="text-[9px] font-mono px-1 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                        <span className="text-[9px] font-mono px-1 rounded bg-accent-subtle text-accent-bright">
                           VOCÊ
                         </span>
                       )}
@@ -575,7 +592,7 @@ export default function GuildView({ user, profile, onGoToProfile, onAddNewGame }
                   {sortedLeaderboard[0] && (
                     <div
                       onClick={() => setSelectedFriend({ id: sortedLeaderboard[0].id, nickname: sortedLeaderboard[0].name })}
-                      className="flex flex-col items-center p-3.5 rounded-2xl bg-gradient-to-b from-amber-500/20 via-[#151724] to-[#0c0e15] border-2 border-amber-400/60 hover:border-amber-300 transition-colors cursor-pointer shadow-xl hover:-translate-y-1.5 group relative overflow-hidden -mt-3 ring-2 ring-amber-400/20"
+                      className="flex flex-col items-center p-3.5 rounded-2xl bg-gradient-to-b from-amber-500/20 via-surface-low to-surface-low border-2 border-amber-400/60 hover:border-amber-300 transition-colors cursor-pointer shadow-xl hover:-translate-y-1.5 group relative overflow-hidden -mt-3 ring-2 ring-amber-400/20"
                     >
                       {/* Brilho dourado no topo */}
                       <div className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-amber-400/20 to-transparent pointer-events-none" />
@@ -604,7 +621,7 @@ export default function GuildView({ user, profile, onGoToProfile, onAddNewGame }
                         {sortedLeaderboard[0].name}
                       </span>
                       {sortedLeaderboard[0].isMe && (
-                        <span className="text-[9px] font-mono px-1 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                        <span className="text-[9px] font-mono px-1 rounded bg-accent-subtle text-accent-bright">
                           VOCÊ
                         </span>
                       )}
@@ -624,7 +641,7 @@ export default function GuildView({ user, profile, onGoToProfile, onAddNewGame }
                   {sortedLeaderboard[2] ? (
                     <div
                       onClick={() => setSelectedFriend({ id: sortedLeaderboard[2].id, nickname: sortedLeaderboard[2].name })}
-                      className="flex flex-col items-center p-3 rounded-2xl bg-gradient-to-b from-amber-800/15 via-[#12141f] to-[#0c0e15] border border-amber-800/40 hover:border-amber-700 transition-colors cursor-pointer shadow-lg hover:-translate-y-1 group relative overflow-hidden"
+                      className="flex flex-col items-center p-3 rounded-2xl bg-gradient-to-b from-amber-800/15 via-surface-low to-surface-low border border-amber-800/40 hover:border-amber-700 transition-colors cursor-pointer shadow-lg hover:-translate-y-1 group relative overflow-hidden"
                     >
                       <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-amber-800/30 text-amber-400 text-[10px] font-mono font-bold">
                         <Medal className="w-3 h-3 text-amber-500" />
@@ -646,11 +663,11 @@ export default function GuildView({ user, profile, onGoToProfile, onAddNewGame }
                         )}
                       </div>
 
-                      <span className="text-xs font-gamer font-bold text-white mt-2 truncate max-w-full text-center group-hover:text-cyan-300 transition-colors" title={sortedLeaderboard[2].name}>
+                      <span className="text-xs font-gamer font-bold text-white mt-2 truncate max-w-full text-center group-hover:text-accent-bright transition-colors" title={sortedLeaderboard[2].name}>
                         {sortedLeaderboard[2].name}
                       </span>
                       {sortedLeaderboard[2].isMe && (
-                        <span className="text-[9px] font-mono px-1 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                        <span className="text-[9px] font-mono px-1 rounded bg-accent-subtle text-accent-bright">
                           VOCÊ
                         </span>
                       )}
@@ -684,7 +701,7 @@ export default function GuildView({ user, profile, onGoToProfile, onAddNewGame }
                         <div
                           key={member.id}
                           onClick={() => setSelectedFriend({ id: member.id, nickname: member.name })}
-                          className="flex items-center justify-between p-2.5 rounded-xl bg-[#141620]  hover:border-white/20 cursor-pointer transition-colors group"
+                          className="flex items-center justify-between p-2.5 rounded-xl bg-surface-low/70 hover:bg-white/[0.06] cursor-pointer transition-colors group"
                         >
                           <div className="flex items-center gap-3">
                             <span className="w-6 h-6 rounded-lg bg-surface text-gray-400 flex items-center justify-center font-mono font-bold text-xs">
@@ -704,11 +721,11 @@ export default function GuildView({ user, profile, onGoToProfile, onAddNewGame }
 
                             <div>
                               <div className="flex items-center gap-1.5">
-                                <span className="text-xs font-bold text-white group-hover:text-cyan-300 transition-colors">
+                                <span className="text-xs font-bold text-white group-hover:text-accent-bright transition-colors">
                                   {member.name}
                                 </span>
                                 {member.isMe && (
-                                  <span className="text-[9px] font-mono px-1 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                                  <span className="text-[9px] font-mono px-1 rounded bg-accent-subtle text-accent-bright">
                                     Você
                                   </span>
                                 )}
@@ -738,10 +755,10 @@ export default function GuildView({ user, profile, onGoToProfile, onAddNewGame }
           </div>
 
           {/* CARD 2: ESTATÍSTICAS CONSOLIDADAS DA GUILDA */}
-          <div className="p-5 rounded-2xl bg-[#0e1017]  shadow-xl space-y-4">
+          <div className="p-5 rounded-2xl bg-surface-container  space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-gamer font-bold text-white flex items-center gap-2">
-                <Swords className="w-4 h-4 text-cyan-400" />
+                <Swords className="w-4 h-4 text-accent-bright" />
                 Estatísticas da Guilda
               </h3>
               <span className="text-[10px] font-mono text-gray-400 uppercase">CONSOLIDADO</span>
@@ -750,7 +767,7 @@ export default function GuildView({ user, profile, onGoToProfile, onAddNewGame }
             {data.stats ? (
               <div className="space-y-3.5">
                 {/* Média Geral de Notas */}
-                <div className="p-3 rounded-xl bg-[#141620]  flex items-center justify-between">
+                <div className="p-3 rounded-xl bg-surface-low/70  flex items-center justify-between">
                   <div>
                     <span className="text-[10px] font-mono uppercase text-gray-400 block">
                       Média Geral de Notas
@@ -765,7 +782,7 @@ export default function GuildView({ user, profile, onGoToProfile, onAddNewGame }
                 </div>
 
                 {/* Gênero Mais Jogado */}
-                <div className="p-3 rounded-xl bg-[#141620]  flex items-center justify-between">
+                <div className="p-3 rounded-xl bg-surface-low/70  flex items-center justify-between">
                   <div>
                     <span className="text-[10px] font-mono uppercase text-gray-400 block">
                       Gênero Mais Jogado
@@ -774,13 +791,13 @@ export default function GuildView({ user, profile, onGoToProfile, onAddNewGame }
                       {data.stats.topGenre}
                     </span>
                   </div>
-                  <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-400">
+                  <div className="p-2 rounded-lg bg-cyan-500/10 text-accent-bright">
                     <Swords className="w-4 h-4" />
                   </div>
                 </div>
 
                 {/* Horas Somadas da Guilda */}
-                <div className="p-3 rounded-xl bg-[#141620]  flex items-center justify-between">
+                <div className="p-3 rounded-xl bg-surface-low/70  flex items-center justify-between">
                   <div>
                     <span className="text-[10px] font-mono uppercase text-gray-400 block">
                       Horas Somadas da Guilda
@@ -800,7 +817,7 @@ export default function GuildView({ user, profile, onGoToProfile, onAddNewGame }
                     <span className="text-gray-400">Distribuição de Notas</span>
                     <span className="text-emerald-400 font-bold">{data.stats.percentOver7}% &gt; 7.0</span>
                   </div>
-                  <div className="w-full h-2 bg-[#1b1e2a] rounded-full overflow-hidden flex">
+                  <div className="w-full h-2 bg-surface-low rounded-full overflow-hidden flex">
                     <div
                       style={{ width: `${(data.stats.scoreDist.over9 / (data.stats.totalGuildRatingCount || 1)) * 100}%` }}
                       className="bg-emerald-400 h-full"

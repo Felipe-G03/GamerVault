@@ -31,6 +31,12 @@
 
   body {
     background-color: var(--bg-primary, #040a07);
+    background-image:
+      radial-gradient(ellipse 65% 45% at 12% 38%, rgba(var(--accent-rgb, 16, 185, 129), 0.085) 0%, transparent 70%),
+      radial-gradient(ellipse 55% 45% at 88% 78%, rgba(var(--accent-bright-rgb, 61, 214, 155), 0.065) 0%, transparent 72%),
+      radial-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 28px 28px;
+    background-attachment: fixed;
     color: #f1f5f9;
     font-family: var(--font-body, 'Inter', sans-serif);
     user-select: none;
@@ -63,7 +69,7 @@
 
 /* Typography Helpers */
 .font-gamer {
-  font-family: var(--font-display, 'Chakra Petch', 'Orbitron', sans-serif);
+  font-family: 'Oxanium', sans-serif; letter-spacing: 0em;
 }
 
 /* Glassmorphism & Gamer Card Borders */
@@ -218,4 +224,325 @@
     transparent 100%
   );
   animation: hero-tron-ray 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Variant: RADAR (VaultLive / Ofertas - anéis concêntricos + pulso de sinal) */
+@keyframes hero-radar-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.hero-pattern-radar {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.6;
+  background-image: repeating-radial-gradient(
+    circle at 78% 50%,
+    transparent 0,
+    transparent 38px,
+    rgba(var(--accent-bright-rgb, 61, 214, 155), 0.16) 39px,
+    transparent 40px
+  );
+  mask-image: radial-gradient(ellipse 80% 90% at 78% 50%, black 20%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 90% at 78% 50%, black 20%, transparent 95%);
+}
+
+.hero-pattern-radar::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 78%;
+  width: 520px;
+  height: 520px;
+  margin-top: -260px;
+  margin-left: -260px;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(var(--accent-bright-rgb, 61, 214, 155), 0.28) 0deg,
+    rgba(var(--accent-bright-rgb, 61, 214, 155), 0.04) 45deg,
+    transparent 75deg,
+    transparent 360deg
+  );
+  animation: hero-radar-spin 10s linear infinite;
+}
+
+/* Variant: AURORA (Vault / Guilda - ondas suaves cinematográficas sem grade) */
+@keyframes hero-aurora-float {
+  0%, 100% { transform: translate3d(-4%, -3%, 0) scale(1); }
+  50% { transform: translate3d(5%, 4%, 0) scale(1.08); }
+}
+
+.hero-pattern-aurora {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  opacity: 0.65;
+  background:
+    radial-gradient(ellipse 45% 55% at 25% 40%, rgba(var(--accent-bright-rgb, 61, 214, 155), 0.22) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 45% at 78% 60%, rgba(var(--accent-rgb, 16, 185, 129), 0.2) 0%, transparent 72%);
+  animation: hero-aurora-float 14s ease-in-out infinite;
+}
+
+/* Variant: TELEMETRY (Estatísticas / Adicionar - linhas horizontais e matriz de pontos) */
+@keyframes hero-telemetry-scroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-40px, 0, 0); }
+}
+
+.hero-pattern-telemetry {
+  position: absolute;
+  inset: 0 -40px 0 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(rgba(var(--accent-bright-rgb, 61, 214, 155), 0.35) 1.25px, transparent 1.25px),
+    linear-gradient(to bottom, rgba(var(--accent-bright-rgb, 61, 214, 155), 0.1) 1px, transparent 1px);
+  background-size: 20px 20px, 100% 40px;
+  animation: hero-telemetry-scroll 8s linear infinite;
+  mask-image: linear-gradient(to right, transparent 0%, black 30%, black 85%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 30%, black 85%, transparent 100%);
+}
+
+/* Variant: ORBIT (Roleta - arcos giratórios suaves) */
+.hero-pattern-orbit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.6;
+}
+
+.hero-pattern-orbit::before,
+.hero-pattern-orbit::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 8%;
+  border-radius: 9999px;
+  border: 1px dashed rgba(var(--accent-bright-rgb, 61, 214, 155), 0.28);
+}
+
+.hero-pattern-orbit::before {
+  width: 340px;
+  height: 340px;
+  margin-top: -170px;
+  animation: hero-radar-spin 22s linear infinite;
+}
+
+.hero-pattern-orbit::after {
+  width: 220px;
+  height: 220px;
+  margin-top: -110px;
+  right: calc(8% + 60px);
+  border-style: solid;
+  border-color: rgba(var(--accent-bright-rgb, 61, 214, 155), 0.2) transparent rgba(var(--accent-bright-rgb, 61, 214, 155), 0.2) transparent;
+  animation: hero-radar-spin 14s linear infinite reverse;
+}
+
+/* Garante que o conteúdo abaixo do FullBleedArtBanner fique sempre acima do degradê de fundo */
+.fullbleed-banner-host { position: relative; z-index: 0; }
+.fullbleed-banner-host ~ *:not(.fixed) { position: relative; z-index: 1; }
+
+/* Molduras Animadas de Avatar (Estilo Steam) */
+@keyframes avatar-prism-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.avatar-frame-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 18px;
+}
+
+/* Lv 5: Halo de Aura (pulso suave na cor da aura) */
+.avatar-frame-aura-ring {
+  padding: 3.5px;
+  background: linear-gradient(135deg, var(--profile-aura, #10b981), color-mix(in srgb, var(--profile-aura, #10b981) 35%, transparent));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--profile-aura, #10b981) 60%, white),
+    0 0 22px color-mix(in srgb, var(--profile-aura, #10b981) 50%, transparent);
+  animation: avatar-aura-breathe 3.2s ease-in-out infinite;
+}
+@keyframes avatar-aura-breathe {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--profile-aura, #10b981) 55%, white),
+      0 0 16px color-mix(in srgb, var(--profile-aura, #10b981) 38%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1.5px color-mix(in srgb, var(--profile-aura, #10b981) 85%, white),
+      0 0 28px color-mix(in srgb, var(--profile-aura, #10b981) 68%, transparent);
+  }
+}
+
+/* Lv 10: Visor Cyber (scanline neon + cantos táticos HUD) */
+.avatar-frame-cyber-pulse {
+  padding: 4px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--profile-aura, #38bdf8) 28%, #090d14), #090d14);
+  box-shadow:
+    0 0 0 1.5px var(--profile-aura, #38bdf8),
+    0 0 24px color-mix(in srgb, var(--profile-aura, #38bdf8) 45%, transparent);
+}
+.avatar-cyber-scanline {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--profile-aura, #38bdf8), #ffffff, var(--profile-aura, #38bdf8), transparent);
+  box-shadow: 0 0 10px var(--profile-aura, #38bdf8);
+  z-index: 20;
+  pointer-events: none;
+  animation: avatar-cyber-scan 2.8s ease-in-out infinite;
+}
+@keyframes avatar-cyber-scan {
+  0% { top: 8%; opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.9; }
+  100% { top: 90%; opacity: 0; }
+}
+
+/* Lv 25: Órbita Arcana (anel segmentado giratório + 4 nodos brilhantes) */
+.avatar-frame-holo-corners {
+  padding: 5px;
+  overflow: visible;
+  box-shadow: 0 0 26px color-mix(in srgb, var(--profile-aura, #a855f7) 50%, transparent);
+}
+.avatar-frame-holo-corners::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 20px;
+  background: conic-gradient(
+    from 0deg,
+    var(--profile-aura, #a855f7) 0deg 55deg,
+    transparent 55deg 90deg,
+    #ffffff 90deg 105deg,
+    var(--profile-aura, #a855f7) 105deg 145deg,
+    transparent 145deg 180deg,
+    var(--profile-aura, #a855f7) 180deg 235deg,
+    transparent 235deg 270deg,
+    #ffffff 270deg 285deg,
+    var(--profile-aura, #a855f7) 285deg 325deg,
+    transparent 325deg 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  padding: 3px;
+  animation: avatar-prism-rotate 5s linear infinite;
+  pointer-events: none;
+}
+
+/* Lv 50: Coroa Real (ouro metálico com reflexo animado + coroa no topo) */
+.avatar-frame-gold-crown {
+  padding: 4.5px;
+  background: linear-gradient(135deg, #fef08a 0%, #f59e0b 32%, #92400e 52%, #fde047 75%, #d97706 100%);
+  background-size: 220% 220%;
+  box-shadow:
+    0 0 0 1px rgba(254, 240, 138, 0.7),
+    0 0 28px rgba(245, 158, 11, 0.55),
+    inset 0 0 12px rgba(254, 240, 138, 0.4);
+  animation: avatar-gold-sheen 3.8s ease-in-out infinite;
+}
+@keyframes avatar-gold-sheen {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Lv 100: Prisma Imortal (arco-íris giratório + contra-brilho holográfico) */
+.avatar-frame-prism-spin {
+  padding: 5px;
+  box-shadow:
+    0 0 26px rgba(236, 72, 153, 0.55),
+    0 0 42px rgba(6, 182, 212, 0.35);
+}
+.avatar-frame-prism-spin::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 20px;
+  background: conic-gradient(from 0deg, #f43f5e, #f59e0b, #10b981, #06b6d4, #8b5cf6, #ec4899, #f43f5e);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  padding: 4px;
+  animation: avatar-prism-rotate 2.8s linear infinite;
+  pointer-events: none;
+}
+.avatar-frame-prism-spin::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 23px;
+  background: conic-gradient(from 180deg, transparent 0deg 60deg, rgba(255,255,255,0.75) 80deg, transparent 100deg 240deg, rgba(6,182,212,0.8) 260deg, transparent 280deg 360deg);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  padding: 2px;
+  animation: avatar-prism-rotate 4.5s linear infinite reverse;
+  pointer-events: none;
+}
+
+@keyframes avatar-prism-rotate {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== GUILD CARD TIERED AURA EFFECTS ===== */
+@keyframes guild-aura-flow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% 200%; }
+}
+
+@keyframes guild-spark-rise {
+  0% {
+    transform: translateY(100%) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-220%) translateX(8px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes guild-plasma-sweep {
+  0% { transform: translateX(-100%); opacity: 0; }
+  20% { opacity: 0.9; }
+  80% { opacity: 0.9; }
+  100% { transform: translateX(220%); opacity: 0; }
+}
+
+.guild-aura-bar-flow {
+  background-size: 100% 200%;
+  animation: guild-aura-flow 2.4s linear infinite;
+}
+
+.guild-aura-spark {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: guild-spark-rise 2.4s ease-out infinite;
+}
+
+.guild-plasma-beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 2px;
+  pointer-events: none;
+  animation: guild-plasma-sweep 3.2s ease-in-out infinite;
 }

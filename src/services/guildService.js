@@ -1,6 +1,7 @@
 import { collection, getDocs, doc, getDoc, updateDoc } from 'firebase/firestore';
 import { db } from '../config/firebase';
 import { isWishlist, isFinished, isDropped } from '../utils/gameUtils';
+import { calculateVaultLevel } from './profileService';
 
 /**
  * Busca a atividade recente e calcula métricas consolidadas e comparativas da Guilda
@@ -55,6 +56,7 @@ export async function getGuildData(currentUserId, currentUserNickname, friendIds
         avatar: memberAvatar,
         accentColor: memberColor,
         completedCount: 0,
+        completedGamesList: [],
         droppedCount: 0,
         totalHours: 0,
         totalScore: 0,
@@ -184,6 +186,8 @@ export async function getGuildData(currentUserId, currentUserNickname, friendIds
             });
           }
 
+          memberStatsMap[member.id].completedGamesList.push({ playtime: data.playtime, review: data.review });
+
           // Feed de Atividade
           activities.push({
             id: `${member.id}_${docSnap.id}`,
@@ -210,6 +214,20 @@ export async function getGuildData(currentUserId, currentUserNickname, friendIds
       console.warn(`Erro ao processar dados da guilda para o membro ${member.id}:`, err);
     }
   }
+
+  // Calcula Nível e Tier do Vault para cada membro e aplica nas atividades
+  Object.values(memberStatsMap).forEach((m) => {
+    const lvl = calculateVaultLevel(m.completedGamesList || []);
+    m.vaultLevel = lvl.level;
+    m.vaultTier = lvl.tier;
+    delete m.completedGamesList;
+  });
+
+  activities.forEach((act) => {
+    const m = memberStatsMap[act.friendId];
+    act.friendLevel = m?.vaultLevel || 1;
+    act.friendTier = m?.vaultTier || null;
+  });
 
   // Ordena atividades pelas datas mais recentes
   activities.sort((a, b) => {

@@ -17,7 +17,9 @@ import { searchRawgGames, getRawgApiKey } from '../../config/rawg';
 import { parseScreenshotUrls } from '../../services/driveUtils';
 import { searchGameTheme } from '../../services/youtubeService';
 import RatingCalculator from './RatingCalculator';
+import FullBleedArtBanner from '../common/FullBleedArtBanner';
 import { isWishlist, isDropped } from '../../utils/gameUtils';
+import { calculateGameXp, REVIEW_BONUS_MIN_WORDS, REVIEW_BONUS_XP } from '../../services/profileService';
 
 export default function AddGameView({ onGameAdded, editingGame, onCancelEdit }) {
   const [step, setStep] = useState(editingGame ? 2 : 1);
@@ -169,7 +171,7 @@ export default function AddGameView({ onGameAdded, editingGame, onCancelEdit }) 
   };
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6">
+    <div className="w-full space-y-6"><FullBleedArtBanner variant="telemetry" images={[]}><div className="max-w-4xl mx-auto"><h2 className="text-3xl sm:text-4xl font-gamer font-extrabold text-white tracking-tight">{editingGame ? "Editar Jogo" : "Adicionar ao Vault"}</h2><p className="text-xs sm:text-sm text-zinc-300 mt-1">Busque na RAWG ou cadastre manualmente no seu acervo pessoal</p></div></FullBleedArtBanner><div className="max-w-4xl mx-auto space-y-6">
       {/* Indicador de Passos */}
       <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-surface-container border border-border">
         <div className="flex items-center gap-3">
@@ -428,19 +430,68 @@ export default function AddGameView({ onGameAdded, editingGame, onCancelEdit }) 
                 )}
               </div>
 
-              {/* SUA ANÁLISE */}
-              <div className="space-y-1.5">
-                <label className="text-xs font-mono uppercase text-gray-300 font-semibold">
-                  SUA ANÁLISE
-                </label>
-                <textarea
-                  rows={4}
-                  placeholder="Escreva sua opinião crítica sobre o jogo..."
-                  value={selectedGame.review}
-                  onChange={(e) => setSelectedGame({ ...selectedGame, review: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-[#151722] border border-[#272a3b] rounded-xl text-sm text-white placeholder-gray-500 focus:outline-none focus:border-orange-500 resize-y"
-                ></textarea>
-              </div>
+              {/* SUA ANÁLISE + PREVISÃO DE XP */}
+              {(() => {
+                const xpPreview = calculateGameXp(selectedGame);
+                const missingWords = Math.max(0, REVIEW_BONUS_MIN_WORDS - xpPreview.wordCount);
+                return (
+                  <div className="space-y-3">
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <label className="text-xs font-mono uppercase text-gray-300 font-semibold">
+                          SUA ANÁLISE
+                        </label>
+                        <span
+                          className={`text-[11px] font-mono px-2 py-0.5 rounded-md ${
+                            xpPreview.hasReviewBonus
+                              ? 'bg-emerald-500/15 text-emerald-400 font-semibold'
+                              : 'bg-white/[0.05] text-zinc-400'
+                          }`}
+                        >
+                          {xpPreview.hasReviewBonus
+                            ? `✓ Bônus de review ativo (+${REVIEW_BONUS_XP} XP)`
+                            : `${xpPreview.wordCount}/${REVIEW_BONUS_MIN_WORDS} palavras para +${REVIEW_BONUS_XP} XP`}
+                        </span>
+                      </div>
+                      <textarea
+                        rows={4}
+                        placeholder="Escreva sua opinião crítica sobre o jogo... (15+ palavras garantem +25 XP de bônus!)"
+                        value={selectedGame.review}
+                        onChange={(e) => setSelectedGame({ ...selectedGame, review: e.target.value })}
+                        className="w-full px-3.5 py-2.5 bg-[#151722] border border-[#272a3b] rounded-xl text-sm text-white placeholder-gray-500 focus:outline-none focus:border-orange-500 resize-y"
+                      ></textarea>
+                    </div>
+
+                    {/* Preview de XP do Vault */}
+                    <div className="p-3.5 rounded-xl bg-accent-dim/30 flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-9 h-9 rounded-lg bg-accent-bright/15 flex items-center justify-center shrink-0">
+                          <Sparkles className="w-4 h-4 text-accent-bright" />
+                        </div>
+                        <div>
+                          <div className="text-xs font-gamer font-bold text-white">
+                            {editingGame ? 'XP deste registro no seu perfil' : 'Você vai ganhar XP no seu perfil'}
+                          </div>
+                          <div className="text-[11px] font-mono text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                            <span>+{xpPreview.baseXp} zerado</span>
+                            <span>•</span>
+                            <span>+{xpPreview.hoursXp} horas</span>
+                            <span>•</span>
+                            <span className={xpPreview.hasReviewBonus ? 'text-emerald-400 font-semibold' : 'text-zinc-500'}>
+                              {xpPreview.hasReviewBonus
+                                ? `+${xpPreview.reviewBonusXp} review`
+                                : `faltam ${missingWords} palavras p/ +${REVIEW_BONUS_XP} XP`}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="px-3 py-1.5 rounded-lg bg-black/40 font-gamer font-extrabold text-sm text-accent-bright">
+                        +{xpPreview.total} XP
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
             </>
           ) : isDropped(selectedGame.status) ? (
             /* MODO DROPADO / ABANDONADO */
@@ -606,6 +657,7 @@ export default function AddGameView({ onGameAdded, editingGame, onCancelEdit }) 
           </div>
         </form>
       )}
+      </div>
     </div>
   );
 }

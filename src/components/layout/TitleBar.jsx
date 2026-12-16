@@ -31,99 +31,91 @@ export default function TitleBar({ updateInfo, activeCast, onStopActiveCast, onO
 
   return (
     <div
-      className="w-full h-9 bg-background border-b border-border/70 flex items-center justify-between px-3 select-none z-50 text-xs font-mono"
+      className="w-full h-10 bg-surface-low/95 border-b border-white/[0.04] flex items-center justify-between px-4 select-none z-50 text-xs"
       style={{ WebkitAppRegion: isElectron ? 'drag' : 'default' }}
     >
-      {/* Branding & Status */}
+      {/* Esquerda: Marca única & Versão */}
       <div className="flex items-center gap-3">
-        <div className="flex items-center gap-1.5 text-accent-bright font-bold tracking-wider">
+        <div className="flex items-center gap-2">
           <Gamepad2 className="w-4 h-4 text-accent-bright" />
-          <span className="text-[11px] font-gamer text-white tracking-widest uppercase">Gamer's Vault</span>
-        </div>
-        <div className="hidden sm:flex items-center gap-1.5 border-l border-border/80 pl-2.5">
-          <span className="text-[10px] text-gray-500">
-            v{typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '2.6.2'} DESKTOP
+          <span className="text-sm font-gamer font-bold text-white tracking-tight">
+            Gamer's Vault
           </span>
+        </div>
+        <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-mono text-zinc-500">
+          <span>v{typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '3.0.0'}</span>
           <button
             onClick={handleManualCheck}
             disabled={isChecking}
-            className="p-1 rounded text-gray-500 hover:text-cyan-400 hover:bg-surface-high transition-colors"
+            className="p-1 rounded-md text-zinc-500 hover:text-accent-bright hover:bg-white/[0.05] transition-colors cursor-pointer"
             style={{ WebkitAppRegion: 'no-drag' }}
-            title="Verificar atualizações do Gamer's Vault"
+            title="Verificar atualizações"
           >
-            <RotateCw className={`w-2.5 h-2.5 ${isChecking ? 'animate-spin text-cyan-400' : ''}`} />
+            <RotateCw className={`w-3 h-3 ${isChecking ? 'animate-spin text-accent-bright' : ''}`} />
           </button>
-        </div>
-        <div className="hidden md:flex items-center gap-1.5 text-[10px] text-gray-400">
-          <span 
-            className="w-1.5 h-1.5 rounded-full bg-accent-bright"
-            style={{ boxShadow: '0 0 8px var(--accent-bright)' }}
-          />
-          <span className="text-gray-300">CORE ONLINE</span>
         </div>
       </div>
 
-      {/* Centro: Indicador de Live Ativa com Botão de Encerrar OU Botão de Atualização */}
+      {/* Centro: Live Ativa ou Aviso de Atualização */}
       <div className="flex items-center gap-2" style={{ WebkitAppRegion: 'no-drag' }}>
         {activeCast && (
           <button
             onClick={onStopActiveCast}
-            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/20 hover:bg-red-600/35 border border-red-500/50 text-red-300 hover:text-white font-mono text-[10px] font-bold tracking-wider transition-all animate-pulse cursor-pointer shadow-[0_0_12px_rgba(239,68,68,0.3)]"
-            title="Sua transmissão está ativa. Clique para forçar o encerramento imediato no LiveKit Cloud e Firestore."
+            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 hover:text-white font-mono text-[10px] font-bold tracking-wider transition-colors cursor-pointer"
+            title="Sua transmissão está ativa. Clique para encerrar imediatamente."
           >
-            <Radio className="w-3 h-3 text-red-400" />
+            <Radio className="w-3 h-3 text-rose-400" />
             <span>AO VIVO: {activeCast.gameTitle || 'Gameplay'}</span>
-            <span className="underline ml-1 text-red-100">ENCERRAR LIVE</span>
+            <span className="underline ml-1">ENCERRAR</span>
           </button>
         )}
 
         {updateInfo?.hasUpdate && !activeCast && (
           <button
             onClick={onOpenUpdateModal}
-            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/40 text-cyan-400 hover:text-cyan-300 font-mono text-[10px] font-bold tracking-wider transition-all shadow-[0_0_12px_rgba(6,182,212,0.25)] hover:shadow-[0_0_18px_rgba(6,182,212,0.45)] active:scale-95 group cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-subtle hover:bg-accent/30 text-accent-bright font-mono text-[10px] font-bold tracking-wider transition-colors cursor-pointer"
             title="Nova versão disponível! Clique para atualizar."
           >
-            <Rocket className="w-3 h-3 text-cyan-400 group-hover:-translate-y-0.5 group-hover:scale-110 transition-transform duration-200" />
-            <span className="tracking-wide">ATUALIZAÇÃO v{updateInfo.latestVersion} DISPONÍVEL</span>
+            <Rocket className="w-3 h-3" />
+            <span>ATUALIZAÇÃO v{updateInfo.latestVersion} DISPONÍVEL</span>
           </button>
         )}
       </div>
 
-      {/* Lado Direito: Seletor de Tema & Configurações & Controles da Janela */}
-      <div className="flex items-center gap-1.5" style={{ WebkitAppRegion: 'no-drag' }}>
-        <button
-          onClick={onOpenSettings}
-          className="p-1.5 rounded-lg text-gray-400 hover:text-accent-bright hover:bg-surface-high transition-colors"
-          title="Configurações do Sistema (Inicialização, Bandeja e Atalhos)"
-        >
-          <Settings className="w-3.5 h-3.5" />
-        </button>
-
+      {/* Direita: Tema, Configurações e Controles da Janela */}
+      <div className="flex items-center gap-2" style={{ WebkitAppRegion: 'no-drag' }}>
         <ThemeSelector />
 
-        {/* Controles da Janela do Electron */}
+        <button
+          onClick={onOpenSettings}
+          className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
+          title="Configurações"
+        >
+          <Settings className="w-4 h-4" />
+        </button>
+
         {isElectron && (
-          <div className="flex items-center gap-1 -mr-1">
+          <div className="flex items-center gap-0.5 pl-2 ml-1 border-l border-white/[0.06] -mr-1">
             <button
               onClick={handleMinimize}
-              className="w-8 h-7 flex items-center justify-center text-gray-400 hover:text-white hover:bg-surface-high rounded transition-colors"
+              className="w-8 h-7 flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.06] rounded-md transition-colors cursor-pointer"
               title="Minimizar"
             >
               <Minus className="w-3.5 h-3.5" />
             </button>
             <button
               onClick={handleMaximize}
-              className="w-8 h-7 flex items-center justify-center text-gray-400 hover:text-white hover:bg-surface-high rounded transition-colors"
+              className="w-8 h-7 flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.06] rounded-md transition-colors cursor-pointer"
               title="Maximizar"
             >
               <Square className="w-3 h-3" />
             </button>
             <button
               onClick={handleClose}
-              className="w-8 h-7 flex items-center justify-center text-white/70 hover:text-white hover:bg-rose-600 rounded transition-colors group"
+              className="w-8 h-7 flex items-center justify-center text-zinc-400 hover:text-white hover:bg-rose-600 rounded-md transition-colors cursor-pointer"
               title="Fechar"
             >
-              <X className="w-3.5 h-3.5 group-hover:text-white" />
+              <X className="w-3.5 h-3.5" />
             </button>
           </div>
         )}

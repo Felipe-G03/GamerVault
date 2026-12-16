@@ -48,5 +48,10 @@ service cloud.firestore {
         allow read, write: if request.auth != null;
       }
     }
+
+    // Regra para Central de Feedback, Bugs e Sugestões (estilo Issues)
+    match /feedback_issues/{issueId} {
+      allow read, write: if request.auth != null;
+    }
   }
 }

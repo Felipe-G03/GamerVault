@@ -198,7 +198,7 @@ export default function ChallengeGridSection({
       </div>
 
       {/* GRID DE 8 SLOTS (Dedicados por Amigo + Slots Livres com Dropdown) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {visualSlots.map((entry, idx) => {
           const { type, friend, slot, realIndex } = entry;
           const slotHeaderLabel =
@@ -218,7 +218,7 @@ export default function ChallengeGridSection({
             return (
               <div
                 key={`empty_${type}_${friend?.uid || idx}`}
-                className="min-h-[260px] rounded-2xl border border-dashed border-white/[0.09] bg-surface-low/45 p-4 flex flex-col justify-between gap-3"
+                className="min-h-[300px] rounded-2xl border border-dashed border-white/[0.09] bg-surface-low/45 p-4 flex flex-col justify-between gap-3"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
@@ -323,7 +323,7 @@ export default function ChallengeGridSection({
               }`}
             >
               {/* Capa */}
-              <div className="relative h-36 bg-zinc-900 overflow-hidden">
+              <div className="relative h-44 sm:h-48 bg-zinc-900 overflow-hidden">
                 {slot.imageUrl ? (
                   <img
                     src={slot.imageUrl}
@@ -373,7 +373,7 @@ export default function ChallengeGridSection({
                 </button>
 
                 <div className="absolute bottom-2.5 left-3 right-3">
-                  <h3 className="text-sm font-gamer font-bold text-white leading-snug line-clamp-2 drop-shadow">
+                  <h3 className="text-base sm:text-lg font-gamer font-bold text-white leading-snug line-clamp-2 drop-shadow">
                     {slot.title}
                   </h3>
                 </div>

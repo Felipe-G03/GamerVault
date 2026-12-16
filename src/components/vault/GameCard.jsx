@@ -40,15 +40,15 @@ export default function GameCard({ game, onClick }) {
   return (
     <div
       onClick={() => onClick(game)}
-      className="group relative flex flex-col rounded-2xl overflow-hidden bg-surface  hover:border-accent-bright/60 transition-colors duration-300 cursor-pointer shadow-md hover:shadow-[0_12px_30px_-5px_rgba(0,0,0,0.8),0_0_20px_-5px_var(--accent-glow)] hover:-translate-y-1 select-none active-press"
+      className="group relative flex flex-col rounded-2xl overflow-hidden isolate [transform:translateZ(0)] bg-surface hover:border-accent-bright/60 transition-all duration-300 cursor-pointer shadow-md hover:shadow-[0_12px_30px_-5px_rgba(0,0,0,0.8),0_0_20px_-5px_var(--accent-glow)] hover:-translate-y-1 select-none active-press"
     >
       {/* Imagem de Capa do Jogo com Aspect Ratio 16:9 / 3:2 */}
-      <div className="relative aspect-video sm:aspect-[16/10] w-full overflow-hidden bg-surface-container">
+      <div className="relative aspect-video sm:aspect-[16/10] w-full rounded-t-2xl overflow-hidden isolate [transform:translateZ(0)] bg-surface-container">
         {game.imageUrl ? (
           <img
             src={game.imageUrl}
             alt={game.title}
-            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 will-change-transform"
             loading="lazy"
           />
         ) : (

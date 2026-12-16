@@ -21,12 +21,13 @@ import UpdateModal from './components/common/UpdateModal';
 import SettingsModal from './components/layout/SettingsModal';
 import VaultCastModal from './components/vaultcast/VaultCastModal';
 import PatchNotesModal from './components/common/PatchNotesModal';
+import FeedbackModal from './components/common/FeedbackModal';
 import StartupSplash from './components/common/StartupSplash';
 import LargaDeFrescuraView from './components/roulette/LargaDeFrescuraView';
 import DealsAppealCard from './components/deals/DealsAppealCard';
 import { listenToActiveCasts, endCastSession } from './services/vaultCastService';
 import { listenToUserChallenges, calculateChallengePot } from './services/challengeService';
-import { Loader2, FileText } from 'lucide-react';
+import { Loader2, FileText, MessageSquare } from 'lucide-react';
 
 export default function App() {
   const [splashFinished, setSplashFinished] = useState(false);
@@ -44,6 +45,7 @@ export default function App() {
   const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
   const [isPatchNotesOpen, setIsPatchNotesOpen] = useState(false);
+  const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
 
   // VaultCast: Transmissão ao vivo na Guilda e Deep Linking
   const [isVaultCastModalOpen, setIsVaultCastModalOpen] = useState(false);
@@ -430,6 +432,15 @@ export default function App() {
         />
       )}
 
+      {isFeedbackOpen && user && (
+        <FeedbackModal
+          user={user}
+          profile={profile}
+          appVersion="3.0.0"
+          onClose={() => setIsFeedbackOpen(false)}
+        />
+      )}
+
       {/* Conteúdo Principal ou Modal de Login */}
       {loadingAuth ? (
         <div className="flex-1 flex flex-col items-center justify-center text-accent-bright font-mono gap-3 min-h-[60vh]">
@@ -455,7 +466,7 @@ export default function App() {
           />
 
           {/* Área de Visualização das Abas */}
-          <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+          <main className="flex-1 max-w-[1560px] w-full mx-auto px-5 sm:px-8 lg:px-10 py-6">
             {loadingGames && games.length === 0 ? (
               <div className="py-24 flex flex-col items-center justify-center gap-3 text-gray-400">
                 <Loader2 className="w-8 h-8 animate-spin text-accent-bright" />
@@ -566,21 +577,35 @@ export default function App() {
             )}
           </main>
 
-          {/* Botão Flutuante: O que há de novo? (Patch Notes) */}
-          <button
-            type="button"
-            onClick={() => setIsPatchNotesOpen(true)}
-            className="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-low/95 hover:bg-surface-high border border-border hover:border-accent/50 text-zinc-200 hover:text-white shadow-lg backdrop-blur-md transition-colors duration-150 cursor-pointer"
-            title="Ver novidades e o que há de novo no GamerVault"
-          >
-            <FileText className="w-3.5 h-3.5 text-accent-bright" />
-            <span className="text-xs font-gamer font-bold tracking-wide">
-              Novidades
-            </span>
-            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface-high text-accent-bright border border-border">
-              v2.6.2
-            </span>
-          </button>
+          {/* Dock Flutuante Inferior Direito: Feedback & Novidades */}
+          <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setIsFeedbackOpen(true)}
+              className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-low/95 hover:bg-surface-high text-zinc-200 hover:text-white shadow-lg backdrop-blur-md transition-colors duration-150 cursor-pointer"
+              title="Reportar bugs ou enviar sugestões"
+            >
+              <MessageSquare className="w-3.5 h-3.5 text-accent-bright" />
+              <span className="text-xs font-gamer font-bold tracking-wide">
+                Feedback
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsPatchNotesOpen(true)}
+              className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-low/95 hover:bg-surface-high text-zinc-200 hover:text-white shadow-lg backdrop-blur-md transition-colors duration-150 cursor-pointer"
+              title="Ver novidades e o que há de novo no GamerVault"
+            >
+              <FileText className="w-3.5 h-3.5 text-accent-bright" />
+              <span className="text-xs font-gamer font-bold tracking-wide">
+                Novidades
+              </span>
+              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface-high text-accent-bright">
+                v3.0.0
+              </span>
+            </button>
+          </div>
 
           {/* Card Flutuante de Apelo da Loja de Ofertas (Vault, HUB e Guilda) */}
           <DealsAppealCard

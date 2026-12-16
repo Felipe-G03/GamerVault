@@ -164,7 +164,7 @@ export default function DealsRadarView({ user }) {
       {/* 1. HERO SPOTLIGHT BANNER: ESTILO LOJA DIGITAL (STEAM / EPIC) */}
       {/* ============================================================ */}
       {heroDeal && (
-        <div className="relative rounded-3xl overflow-hidden  shadow-[0_0_50px_rgba(6,182,212,0.2)] bg-[#0d1017]">
+        <div className="relative w-screen left-1/2 -translate-x-1/2 -mt-6 mb-2 overflow-hidden bg-surface-low">
           {/* Imagem de Fundo Panorâmica */}
           <div className="absolute inset-0">
             <img 
@@ -176,7 +176,7 @@ export default function DealsRadarView({ user }) {
             <div className="absolute inset-0 bg-gradient-to-t from-[#0d1017] via-transparent to-transparent" />
           </div>
 
-          <div className="relative z-10 p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="relative z-10 max-w-[1560px] mx-auto px-5 sm:px-8 lg:px-10 py-8 sm:py-10 flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="space-y-3 max-w-xl">
               <div className="flex items-center gap-2">
                 <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-extrabold uppercase tracking-widest bg-accent-subtle text-accent-bright  flex items-center gap-1.5 shadow-[0_0_15px_rgba(6,182,212,0.3)]">

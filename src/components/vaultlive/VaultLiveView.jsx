@@ -17,6 +17,7 @@ import {
   MonitorPlay
 } from 'lucide-react';
 
+import FullBleedArtBanner from '../common/FullBleedArtBanner';
 import VaultPlayHostPanel from '../vaultplay/VaultPlayHostPanel';
 import VaultPlayGuestPanel from '../vaultplay/VaultPlayGuestPanel';
 import GamepadVisualizerHUD from '../vaultplay/GamepadVisualizerHUD';
@@ -70,10 +71,9 @@ export default function VaultLiveView({
   return (
     <div className="w-full flex flex-col gap-6 animate-page-enter">
       {/* Hero Header Estilo Gamer HUD */}
-      <div className="relative p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-surface-low via-surface-default to-surface-low  shadow-[0_16px_50px_rgba(0,0,0,0.6)] overflow-hidden">
+      <FullBleedArtBanner variant="radar" images={(games || []).filter(g => g.imageUrl).slice(0, 18).map(g => g.imageUrl)}>
         {/* Glows Decorativos de Fundo */}
-        <div className="hero-motion-pattern" />
-        <div className="hero-motion-pattern" />
+
 
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
@@ -149,7 +149,7 @@ export default function VaultLiveView({
             );
           })}
         </div>
-      </div>
+      </FullBleedArtBanner>
 
       {/* Conteúdo da Sub-Aba Ativa */}
       <div className="w-full">

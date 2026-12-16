@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   X,
   Disc3,
   Play,
   Pause,
+  SkipForward,
   Shuffle,
   Search,
   Music2,
-  Folder,
-  Volume2,
-  Sparkles,
-  RefreshCw
+  RefreshCw,
+  Folder
 } from 'lucide-react';
 
 export default function BgmFloatingCard({
@@ -26,12 +26,13 @@ export default function BgmFloatingCard({
   onToggleShuffle,
   onPlayTrack,
   onTogglePlay,
+  onNextTrack,
   onSyncGithub,
   isSyncing
 }) {
   const [searchFilter, setSearchFilter] = useState('');
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === 'undefined') return null;
 
   const filteredTracks = tracks.filter((t) => {
     if (!searchFilter.trim()) return true;
@@ -43,228 +44,228 @@ export default function BgmFloatingCard({
     );
   });
 
-  return (
+  return createPortal(
     <div
-      className="fixed top-12 right-4 sm:right-6 z-[9999] w-[340px] sm:w-[380px] max-h-[80vh] flex flex-col rounded-2xl bg-surface-container/95 border border-border/80 shadow-[0_20px_50px_rgba(0,0,0,0.85),_0_0_20px_rgba(61,214,155,0.15)] backdrop-blur-xl text-white select-none animate-in fade-in slide-in-from-top-3 duration-250 overflow-hidden"
-      onClick={(e) => e.stopPropagation()}
+      className="fixed inset-0 z-[9990]"
+      onClick={onClose}
     >
-      {/* Top Header do Card */}
-      <div className="p-3.5 border-b border-border/60 bg-surface/90 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="p-1.5 rounded-lg bg-accent-bright/15 text-accent-bright border border-accent-bright/30">
-            <Music2 className="w-4 h-4" />
+      <div
+        className="fixed top-[98px] right-5 sm:right-8 z-[9995] w-[360px] sm:w-[400px] max-h-[calc(100vh-140px)] flex flex-col rounded-2xl bg-surface-container/98 shadow-[0_24px_60px_rgba(0,0,0,0.85)] backdrop-blur-xl text-white select-none animate-in fade-in slide-in-from-top-2 duration-150 overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header Limpo */}
+        <div className="px-4 py-3.5 bg-surface-low flex items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="p-2 rounded-xl bg-accent-subtle text-accent-bright shrink-0">
+              <Music2 className="w-4 h-4" />
+            </div>
+            <div className="min-w-0">
+              <h3 className="font-gamer font-bold text-sm text-white leading-tight truncate">
+                Trilhas Sonoras
+              </h3>
+              <p className="text-[11px] text-zinc-400 font-mono">
+                {tracks.length} {tracks.length === 1 ? 'faixa' : 'faixas'} • {selectedCollection === 'All' ? 'Todos os álbuns' : selectedCollection}
+              </p>
+            </div>
           </div>
-          <div>
-            <h3 className="font-gamer font-bold text-xs tracking-wider text-white flex items-center gap-1.5">
-              <span>Trilhas Sonoras</span>
-              <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-surface-high border border-border text-accent-bright font-normal">
-                EA Trax
-              </span>
-            </h3>
-            <p className="text-[10px] text-gray-400 font-mono">
-              {tracks.length} {tracks.length === 1 ? 'música' : 'músicas'} disponíveis
-            </p>
-          </div>
-        </div>
 
-        <div className="flex items-center gap-1">
-          {/* Botão de Shuffle / Aleatório */}
-          <button
-            onClick={onToggleShuffle}
-            className={`p-1.5 rounded-lg transition-all active:scale-90 ${
-              isShuffle
-                ? 'bg-accent-bright/20 border border-accent-bright/50 text-accent-bright shadow-neon-green'
-                : 'text-gray-400 hover:text-white hover:bg-surface'
-            }`}
-            title={isShuffle ? 'Modo Aleatório: ATIVADO' : 'Modo Aleatório: DESATIVADO'}
-          >
-            <Shuffle className="w-3.5 h-3.5" />
-          </button>
-
-          {/* Sincronizar com GitHub */}
-          {onSyncGithub && (
+          <div className="flex items-center gap-1 shrink-0">
             <button
-              onClick={onSyncGithub}
-              disabled={isSyncing}
-              className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-surface transition-all active:scale-90 disabled:opacity-50"
-              title="Sincronizar músicas do GitHub agora"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin text-accent-bright' : ''}`} />
-            </button>
-          )}
-
-          {/* Fechar */}
-          <button
-            onClick={onClose}
-            className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-surface transition-colors"
-            title="Fechar Lista"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-      </div>
-
-      {/* Faixa Atual em Destaque */}
-      {currentTrack && (
-        <div className="p-3 bg-gradient-to-r from-accent-bright/10 via-surface to-surface border-b border-border/50 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0 flex-1">
-            <div
-              onClick={onTogglePlay}
-              className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 cursor-pointer transition-transform hover:scale-105 active:scale-95 ${
-                isPlaying
-                  ? 'bg-accent-bright text-surface-low shadow-neon-green'
-                  : 'bg-surface-high border border-border text-gray-400'
+              type="button"
+              onClick={onToggleShuffle}
+              className={`p-2 rounded-lg transition-colors cursor-pointer ${
+                isShuffle
+                  ? 'bg-accent-subtle text-accent-bright'
+                  : 'text-zinc-400 hover:text-white hover:bg-white/[0.06]'
               }`}
-              title={isPlaying ? 'Pausar' : 'Tocar'}
+              title={isShuffle ? 'Aleatório ativado' : 'Ativar aleatório'}
             >
-              {isPlaying ? (
-                <Disc3 className="w-4 h-4 animate-spin" style={{ animationDuration: '3s' }} />
-              ) : (
-                <Play className="w-4 h-4 fill-current ml-0.5" />
+              <Shuffle className="w-3.5 h-3.5" />
+            </button>
+
+            {onSyncGithub && (
+              <button
+                type="button"
+                onClick={onSyncGithub}
+                disabled={isSyncing}
+                className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors disabled:opacity-40 cursor-pointer"
+                title="Sincronizar biblioteca de músicas"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin text-accent-bright' : ''}`} />
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
+              title="Fechar"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Faixa Atual (Now Playing) */}
+        {currentTrack && (
+          <div className="px-4 py-3 bg-white/[0.03] flex items-center justify-between gap-3 shrink-0">
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={onTogglePlay}
+                className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors cursor-pointer ${
+                  isPlaying
+                    ? 'bg-accent text-black hover:bg-accent-bright'
+                    : 'bg-white/[0.08] text-white hover:bg-white/[0.14]'
+                }`}
+                title={isPlaying ? 'Pausar' : 'Tocar'}
+              >
+                {isPlaying ? (
+                  <Pause className="w-4 h-4 fill-current" />
+                ) : (
+                  <Play className="w-4 h-4 fill-current ml-0.5" />
+                )}
+              </button>
+              {onNextTrack && (
+                <button
+                  type="button"
+                  onClick={onNextTrack}
+                  className="w-8 h-8 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] text-zinc-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                  title="Passar para a próxima música"
+                >
+                  <SkipForward className="w-4 h-4" />
+                </button>
               )}
             </div>
 
             <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5">
-                <span className="text-[9px] font-mono text-accent-bright font-bold uppercase tracking-wider">
-                  Tocando Agora
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-accent-bright font-bold">
+                  {isPlaying ? 'Tocando agora' : 'Pausado'}
                 </span>
-                {isPlaying && (
-                  <div className="flex items-end gap-0.5 h-2">
-                    <span className="w-0.5 bg-accent-bright animate-eq-1" />
-                    <span className="w-0.5 bg-accent-bright animate-eq-2" />
-                    <span className="w-0.5 bg-accent-bright animate-eq-3" />
-                  </div>
+                {currentTrack.collection && (
+                  <span className="text-[10px] font-mono text-zinc-500 truncate">
+                    • {currentTrack.collection}
+                  </span>
                 )}
               </div>
-              <h4 className="text-xs font-gamer font-bold text-white truncate" title={currentTrack.title}>
+              <div className="text-sm font-gamer font-bold text-white truncate">
                 {currentTrack.title}
-              </h4>
-              <p className="text-[10px] text-gray-400 truncate">
-                {currentTrack.artist || currentTrack.collection}
-              </p>
+              </div>
+              <div className="text-xs text-zinc-400 truncate">
+                {currentTrack.artist}
+              </div>
             </div>
+
+            {isPlaying && (
+              <div className="flex items-end gap-0.5 h-4 shrink-0 pr-1">
+                <span className="w-1 bg-accent-bright rounded-full animate-eq-1" />
+                <span className="w-1 bg-accent-bright rounded-full animate-eq-2" />
+                <span className="w-1 bg-accent-bright rounded-full animate-eq-3" />
+                <span className="w-1 bg-accent-bright rounded-full animate-eq-4" />
+              </div>
+            )}
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Abas de Coleções / Álbuns (Horizontal Scroll) */}
-      <div className="px-3 pt-2.5 pb-2 border-b border-border/40 bg-surface/50">
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-          {collections.map((col) => {
-            const isSelected = selectedCollection === col;
-            return (
-              <button
-                key={col}
-                onClick={() => onSelectCollection(col)}
-                className={`px-3 py-1 rounded-full text-xs font-mono font-semibold whitespace-nowrap transition-all active:scale-95 flex items-center gap-1.5 ${
-                  isSelected
-                    ? 'bg-accent-bright text-surface-low shadow-neon-green font-bold'
-                    : 'bg-surface hover:bg-surface-high border border-border text-gray-300 hover:text-white'
-                }`}
-              >
-                {col === 'All' ? (
-                  <Sparkles className="w-3 h-3" />
-                ) : (
-                  <Folder className="w-3 h-3 opacity-70" />
-                )}
-                <span>{col === 'All' ? 'All (Todas)' : col}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Campo de Busca de Músicas */}
-      <div className="p-2.5 border-b border-border/30 bg-surface/30">
-        <div className="relative">
-          <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" />
-          <input
-            type="text"
-            value={searchFilter}
-            onChange={(e) => setSearchFilter(e.target.value)}
-            placeholder={`Buscar em ${selectedCollection}...`}
-            className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-surface border border-border text-xs text-white placeholder-gray-500 focus:outline-none focus:border-accent-bright font-mono transition-colors"
-          />
-          {searchFilter && (
-            <button
-              onClick={() => setSearchFilter('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white text-xs font-mono"
-            >
-              ×
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Lista Interativa de Faixas */}
-      <div className="flex-1 overflow-y-auto max-h-[320px] p-2 space-y-1 divide-y divide-border/20">
-        {filteredTracks.length > 0 ? (
-          filteredTracks.map((track, idx) => {
-            const isThisTrackCurrent = currentTrack?.id === track.id || currentTrack?.title === track.title;
-
-            return (
-              <button
-                key={track.id || idx}
-                onClick={() => onPlayTrack(track)}
-                className={`w-full text-left p-2 rounded-xl flex items-center justify-between gap-2.5 transition-all group active:scale-[0.98] ${
-                  isThisTrackCurrent
-                    ? 'bg-accent-bright/15 border border-accent-bright/40 shadow-sm'
-                    : 'hover:bg-surface-high/60 border border-transparent'
-                }`}
-              >
-                <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                  <div
-                    className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 text-xs font-mono font-bold ${
-                      isThisTrackCurrent
-                        ? 'bg-accent-bright text-surface-low'
-                        : 'bg-surface text-gray-400 group-hover:text-white group-hover:bg-accent-bright/20'
+        {/* Seletor de Álbuns / Coleções */}
+        {collections.length > 1 && (
+          <div className="px-4 pt-3 pb-2 shrink-0 space-y-2">
+            <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-zinc-500">
+              <Folder className="w-3 h-3" />
+              <span>Álbuns</span>
+            </div>
+            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5">
+              {collections.map((col) => {
+                const active = selectedCollection === col;
+                return (
+                  <button
+                    key={col}
+                    type="button"
+                    onClick={() => onSelectCollection?.(col)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-accent text-black font-bold'
+                        : 'bg-white/[0.05] hover:bg-white/[0.1] text-zinc-300 hover:text-white'
                     }`}
                   >
-                    {isThisTrackCurrent && isPlaying ? (
-                      <Volume2 className="w-3.5 h-3.5 animate-pulse" />
+                    {col === 'All' ? 'Todos' : col}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Busca de Faixas */}
+        <div className="px-4 py-2 shrink-0">
+          <div className="relative">
+            <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchFilter}
+              onChange={(e) => setSearchFilter(e.target.value)}
+              placeholder="Buscar música ou artista..."
+              className="w-full pl-9 pr-3 py-2 rounded-xl bg-surface-low text-xs text-white placeholder-zinc-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright/50"
+            />
+          </div>
+        </div>
+
+        {/* Lista de Músicas */}
+        <div className="flex-1 overflow-y-auto px-2 pb-3 space-y-0.5">
+          {filteredTracks.length === 0 ? (
+            <div className="py-10 text-center text-xs text-zinc-500">
+              Nenhuma música encontrada.
+            </div>
+          ) : (
+            filteredTracks.map((track, idx) => {
+              const isCurrent = Boolean(
+                currentTrack &&
+                ((currentTrack.id && track.id && currentTrack.id === track.id) ||
+                  (currentTrack.title && track.title && currentTrack.title === track.title && currentTrack.collection === track.collection))
+              );
+              return (
+                <button
+                  key={`${track.url || track.title}_${idx}`}
+                  type="button"
+                  onClick={() => (isCurrent ? onTogglePlay?.() : onPlayTrack?.(track))}
+                  className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left transition-colors cursor-pointer group ${
+                    isCurrent
+                      ? 'bg-accent-subtle text-accent-bright'
+                      : 'hover:bg-white/[0.05] text-zinc-200'
+                  }`}
+                >
+                  <div className="w-6 flex items-center justify-center shrink-0 text-[11px] font-mono">
+                    {isCurrent && isPlaying ? (
+                      <Disc3 className="w-4 h-4 text-accent-bright animate-spin" style={{ animationDuration: '3s' }} />
                     ) : (
-                      <span>{idx + 1}</span>
+                      <span className={isCurrent ? 'text-accent-bright font-bold' : 'text-zinc-500 group-hover:text-white'}>
+                        {idx + 1}
+                      </span>
                     )}
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <p
-                      className={`text-xs font-gamer font-semibold truncate transition-colors ${
-                        isThisTrackCurrent
-                          ? 'text-accent-bright'
-                          : 'text-white group-hover:text-accent-bright'
-                      }`}
-                      title={track.title}
-                    >
+                    <div className={`text-xs font-semibold truncate ${isCurrent ? 'text-accent-bright' : 'text-white'}`}>
                       {track.title}
-                    </p>
-                    <p className="text-[10px] text-gray-400 font-sans truncate">
-                      {track.artist || track.collection}
-                    </p>
+                    </div>
+                    <div className="text-[11px] text-zinc-400 truncate">
+                      {track.artist || 'Desconhecido'}
+                    </div>
                   </div>
-                </div>
 
-                {isThisTrackCurrent && (
-                  <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-accent-bright/20 text-accent-bright border border-accent-bright/30 shrink-0">
-                    {isPlaying ? 'TOCANDO' : 'PAUSADO'}
-                  </span>
-                )}
-              </button>
-            );
-          })
-        ) : (
-          <div className="py-8 text-center text-xs text-gray-500 font-mono">
-            Nenhuma música encontrada.
-          </div>
-        )}
+                  {selectedCollection === 'All' && track.collection && (
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white/[0.05] text-zinc-400 shrink-0 max-w-[90px] truncate">
+                      {track.collection}
+                    </span>
+                  )}
+                </button>
+              );
+            })
+          )}
+        </div>
       </div>
-
-      {/* Rodapé Informativo */}
-      <div className="p-2.5 border-t border-border/50 bg-surface/80 flex items-center justify-between text-[10px] font-mono text-gray-400">
-        <span>Modo: {isShuffle ? 'Aleatório (Shuffle)' : 'Sequencial'}</span>
-        <span className="text-accent-bright font-bold">Início Padrão: All</span>
-      </div>
-    </div>
+    </div>,
+    document.body
   );
 }

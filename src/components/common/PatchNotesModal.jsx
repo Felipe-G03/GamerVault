@@ -1,174 +1,132 @@
-import React, { useState } from 'react';
-import { 
-  Sparkles, 
-  X, 
-  Gamepad2, 
-  Palette, 
-  Crown, 
-  ShieldCheck, 
-  Sliders, 
-  Trophy, 
-  CheckCircle2,
-  ChevronRight,
-  Layers,
-  Compass,
-  FileText,
-  Radio
-} from 'lucide-react';
+import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
+import { Sparkles, X, Palette, MessageSquare, Check } from 'lucide-react';
+
+const CURRENT_PATCH_VERSION = '3.0.0';
 
 const HIGHLIGHTS = [
   {
-    id: 'desafio_2027',
-    icon: Trophy,
-    color: 'from-amber-500/20 to-orange-500/10 text-amber-400 border-amber-500/30',
-    tag: 'EVENTO 2027',
-    tagColor: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
-    title: 'Desafio 2027: Pool da Rapaziada & Pote Steam',
-    description: 'Crie uma pool fechada com seus amigos, monte seu grid balanceado de 8 jogos com 2 Vetos e 1 Carta Troca, acompanhe o pote de Gift Card Steam ao vivo e faça o sorteio direto na roleta!'
+    id: 'felipe_slop_ui',
+    icon: Palette,
+    tag: 'INTERFACE 3.0',
+    title: 'Interface refeita do zero',
+    description: 'Resolvi fazer a mão a interface inteira, selo felipe slop pra vocês ai'
   },
   {
-    id: 'vaultlive_hub',
-    icon: Radio,
-    color: 'from-emerald-500/20 to-teal-500/10 text-emerald-400 border-emerald-500/30',
-    tag: 'CENTRAL UNIFICADA',
-    tagColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
-    title: 'VaultLive: Hub Unificado de Transmissões & Co-op',
-    description: 'Centralizamos as lives da guilda e o VaultPlay Together em uma única aba limpa: veja quem está ao vivo, entre no co-op via código de sala com 4 vagas fixas ou hospede sua própria jogatina.'
-  },
-  {
-    id: 'vaultcast_memory_opt',
-    icon: ShieldCheck,
-    color: 'from-cyan-500/20 to-blue-500/10 text-cyan-400 border-cyan-500/30',
-    tag: 'DESEMPENHO & STREAMING',
-    tagColor: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
-    title: 'Otimização de Latência e Áudio WASAPI',
-    description: 'Transmissão fluída a 60 FPS com isolamento exclusivo de áudio por processo e canal de dados de controle a 120Hz.'
-  },
-  {
-    id: 'overlay_ign_guide',
-    icon: Compass,
-    color: 'from-red-500/20 to-orange-500/10 text-red-400 border-red-500/30',
-    tag: 'GUIA IGN & DETONADOS',
-    tagColor: 'bg-red-500/20 text-red-300 border-red-500/40',
-    title: 'Guia Rápido IGN In-Game 100% Integrado',
-    description: 'Consulte detonados de fases, senhas de cofres, dicas de bosses e mapas diretamente sobre a tela do jogo, sem abrir navegadores externos e sem sair da partida.'
-  },
-  {
-    id: 'overlay_clickthrough_fps',
-    icon: Gamepad2,
-    color: 'from-purple-500/20 to-indigo-500/10 text-purple-400 border-purple-500/30',
-    tag: 'IN-GAME OVERLAY 2.0',
-    tagColor: 'bg-purple-500/20 text-purple-300 border-purple-500/40',
-    title: 'Mini HUD de FPS Click-Through & Ciclo Dinâmico',
-    description: 'Alternância perfeita via Alt+O: Mini FPS no canto da tela 100% transparente e impossível de ser clicado (pass-through total), HUD expandido e modo oculto.'
+    id: 'feedback_hub',
+    icon: MessageSquare,
+    tag: 'FEEDBACK & BUGS',
+    title: 'Central de Feedback',
+    description: 'Também adicionei um bagulho de feedback, se achar alguma coisa q eu quebrei ai ou sugestão só subir lá'
   }
 ];
 
 export default function PatchNotesModal({ onClose }) {
-  const [selectedHighlight, setSelectedHighlight] = useState(null);
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose?.();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
 
   const handleUnderstand = () => {
     try {
-      localStorage.setItem('gamervault_last_patch_seen', '2.6.2');
+      localStorage.setItem('gamervault_last_patch_seen', CURRENT_PATCH_VERSION);
     } catch (_) {}
-    onClose();
+    onClose?.();
   };
 
-  return (
-    <div className="fixed inset-0 z-[10000] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200 select-none">
-      <div 
-        className="relative w-full max-w-3xl flex flex-col rounded-2xl bg-[#0c0e14] border border-emerald-500/30 shadow-[0_0_60px_rgba(16,185,129,0.18)] text-white overflow-hidden max-h-[90vh]"
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md select-none"
+      onClick={onClose}
+    >
+      <div
+        className="relative w-full max-w-xl flex flex-col rounded-3xl bg-surface-container text-white overflow-hidden shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top Glow Header */}
-        <div className="relative px-5 sm:px-7 py-5 border-b border-border/70 bg-gradient-to-r from-emerald-950/40 via-surface to-surface-container flex items-center justify-between">
-          <div className="flex items-center gap-3.5">
-            <div className="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.3)]">
-              <Sparkles className="w-5 h-5 animate-pulse" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-bold">
-                  O QUE HÁ DE NOVO
+        {/* Header Hero com brilho sutil do tema */}
+        <div
+          className="relative px-6 py-6 shrink-0 overflow-hidden"
+          style={{
+            background:
+              'radial-gradient(ellipse 80% 100% at 15% 0%, color-mix(in srgb, var(--accent-bright) 18%, transparent), transparent 70%)'
+          }}
+        >
+          <div className="flex items-start justify-between gap-4">
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-accent-dim/60 text-accent-bright text-[10px] font-mono font-bold uppercase tracking-wider">
+                  <Sparkles className="w-3 h-3" />
+                  Novidades
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold">
-                  v2.6.2 • Desafio 2027 & Pote Steam
+                <span className="text-[11px] font-mono text-zinc-400">
+                  Versão {CURRENT_PATCH_VERSION}
                 </span>
               </div>
-              <h2 className="text-base sm:text-xl font-gamer font-bold text-white tracking-wide">
-                Gamer's Vault Atualizado!
+              <h2 className="text-2xl sm:text-3xl font-gamer font-extrabold text-white tracking-tight">
+                Gamer's Vault 3.0
               </h2>
             </div>
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-9 h-9 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+              title="Fechar"
+            >
+              <X className="w-4 h-4" />
+            </button>
           </div>
-
-          <button
-            onClick={onClose}
-            className="p-2 rounded-xl bg-surface/80 hover:bg-surface-high text-gray-400 hover:text-white transition-colors border border-border/60"
-            title="Fechar"
-          >
-            <X className="w-5 h-5" />
-          </button>
         </div>
 
-        {/* Intro Banner */}
-        <div className="px-5 sm:px-7 py-3 bg-gradient-to-r from-accent-bright/10 via-cyan-500/5 to-transparent border-b border-border/50 flex items-center gap-3">
-          <ShieldCheck className="w-4 h-4 text-accent-bright shrink-0" />
-          <p className="text-xs text-gray-300 font-sans leading-relaxed">
-            Preparamos esta versão com foco em praticidade pura: menos janelas abertas, atalhos inteligentes e recursos úteis dentro e fora das suas partidas.
-          </p>
-        </div>
-
-        {/* Lista de Novidades Grid */}
-        <div className="p-5 sm:p-7 overflow-y-auto space-y-3.5 max-h-[58vh] scrollbar-thin">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            {HIGHLIGHTS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.id}
-                  className="flex flex-col p-4 rounded-xl bg-surface/60 border border-border/70 hover:border-cyan-500/40 transition-all duration-200 group hover:bg-surface/90"
-                >
-                  <div className="flex items-center justify-between gap-2 mb-2.5">
-                    <div className="flex items-center gap-2.5">
-                      <div className={`p-2 rounded-lg bg-gradient-to-br border ${item.color}`}>
-                        <Icon className="w-4 h-4" />
-                      </div>
-                      <h4 className="text-xs sm:text-sm font-gamer font-bold text-white group-hover:text-cyan-300 transition-colors">
-                        {item.title}
-                      </h4>
-                    </div>
-
-                    <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded border uppercase font-bold tracking-wider shrink-0 ${item.tagColor}`}>
+        {/* Lista de Destaques */}
+        <div className="px-6 pb-6 space-y-3">
+          {HIGHLIGHTS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.id}
+                className="p-4 rounded-2xl bg-surface-low/85 hover:bg-surface-high/60 transition-colors flex items-start gap-3.5"
+              >
+                <div className="w-10 h-10 rounded-xl bg-accent-dim/45 text-accent-bright flex items-center justify-center shrink-0 mt-0.5">
+                  <Icon className="w-5 h-5" />
+                </div>
+                <div className="space-y-1 min-w-0">
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-sm font-gamer font-bold text-white">
+                      {item.title}
+                    </h3>
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500">
                       {item.tag}
                     </span>
                   </div>
-
-                  <p className="text-xs text-gray-300 font-sans leading-relaxed pl-1">
+                  <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
-              );
-            })}
-          </div>
+              </div>
+            );
+          })}
         </div>
 
         {/* Footer */}
-        <div className="px-5 sm:px-7 py-4 border-t border-border/70 bg-surface/80 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-xs text-gray-400 font-mono hidden sm:flex">
-            <CheckCircle2 className="w-4 h-4 text-accent-bright" />
-            <span>Tudo pronto para você aproveitar sua jogatina ao máximo.</span>
-          </div>
-
+        <div className="px-6 py-4 bg-black/25 flex items-center justify-between gap-4 shrink-0">
+          <span className="text-[11px] font-mono text-zinc-500">
+            Gamer's Vault v{CURRENT_PATCH_VERSION}
+          </span>
           <button
             type="button"
             onClick={handleUnderstand}
-            className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-gamer font-bold tracking-wider shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all active-press"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent-bright hover:brightness-110 text-black text-xs font-gamer font-extrabold transition-all cursor-pointer"
           >
-            <span>Bora Jogar!</span>
-            <ChevronRight className="w-4 h-4" />
+            <Check className="w-4 h-4 stroke-[2.5]" />
+            Fechar e continuar
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
+import FullBleedArtBanner from '../common/FullBleedArtBanner';
 import {
   Trophy,
   Coins,
@@ -32,6 +33,16 @@ export default function ChallengeHeroBanner({
   const [copiedCode, setCopiedCode] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
+  const bannerImages = useMemo(() => {
+    if (!activeChallenge) return [];
+    const urls = [];
+    (activeChallenge.nominations || []).forEach((n) => { if (n.imageUrl) urls.push(n.imageUrl); });
+    Object.values(activeChallenge.participants || {}).forEach((p) => {
+      (p.grid || []).forEach((g) => { if (g.imageUrl) urls.push(g.imageUrl); });
+    });
+    return [...new Set(urls)];
+  }, [activeChallenge]);
+
   if (!activeChallenge) return null;
 
   const handleCopyCode = () => {
@@ -42,8 +53,8 @@ export default function ChallengeHeroBanner({
   };
 
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-surface-container/90 p-5 sm:p-6">
-      <div className="hero-motion-pattern" />
+    <FullBleedArtBanner images={bannerImages}>
+
 
       <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         {/* Esquerda: Título, Pool Selector, Status & Código */}
@@ -216,6 +227,6 @@ export default function ChallengeHeroBanner({
           </div>
         </div>
       </div>
-    </div>
+    </FullBleedArtBanner>
   );
 }

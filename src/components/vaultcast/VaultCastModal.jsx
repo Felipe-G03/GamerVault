@@ -1084,7 +1084,7 @@ export default function VaultCastModal({
                   VaultCast
                 </h3>
                 <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-950/70 border border-emerald-500/40 text-emerald-400 uppercase">
-                  BETA // GUILDA
+                  
                 </span>
                 {isBroadcasting && (
                   <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-950/80 border border-rose-500/50 text-rose-400 animate-pulse">
@@ -1106,7 +1106,7 @@ export default function VaultCastModal({
                 onClick={() => setActiveTab('broadcast')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   activeTab === 'broadcast'
-                    ? 'bg-emerald-500 text-black shadow-md'
+                    ? 'bg-accent text-black shadow-md'
                     : 'text-gray-400 hover:text-white'
                 }`}
               >
@@ -1118,7 +1118,7 @@ export default function VaultCastModal({
                 onClick={() => setActiveTab('guild')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all relative ${
                   activeTab === 'guild'
-                    ? 'bg-emerald-500 text-black shadow-md'
+                    ? 'bg-accent text-black shadow-md'
                     : 'text-gray-400 hover:text-white'
                 }`}
               >
@@ -1455,67 +1455,70 @@ export default function VaultCastModal({
                   )}
                 </div>
               ) : (
-                /* SE NÃO ESTIVER TRANSMITINDO: CONFIGURAÇÃO E SELEÇÃO DE JANELAS */
-                <div className="space-y-6">
-                  
+                /* SE NÃO ESTIVER TRANSMITINDO: CONFIGURAÇÃO E SELEÇÃO DE JANELAS (FLAT & COMPACTO) */
+                <div className="space-y-5">
                   {/* SELETOR DE MODO (JANELAS VS TELAS) E ATUALIZAR */}
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-[#1c2030] pb-4">
-                    <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-surface-low">
                       <button
+                        type="button"
                         onClick={() => setSourceType('window')}
-                        className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
+                        className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                           sourceType === 'window'
-                            ? 'bg-[#1b2234] border-emerald-500/60 text-white shadow-sm'
-                            : 'bg-transparent border-transparent text-gray-400 hover:text-white hover:bg-[#121522]'
+                            ? 'bg-accent-subtle text-accent-bright'
+                            : 'text-zinc-400 hover:text-white'
                         }`}
                       >
-                        <AppWindow className="w-4 h-4 text-emerald-400" />
-                        <span>Janelas de Jogos / Apps ({sources.filter(s => !s.isScreen).length})</span>
+                        <AppWindow className="w-3.5 h-3.5" />
+                        <span>Janelas ({sources.filter(s => !s.isScreen).length})</span>
                       </button>
 
                       <button
+                        type="button"
                         onClick={() => setSourceType('screen')}
-                        className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
+                        className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                           sourceType === 'screen'
-                            ? 'bg-[#1b2234] border-emerald-500/60 text-white shadow-sm'
-                            : 'bg-transparent border-transparent text-gray-400 hover:text-white hover:bg-[#121522]'
+                            ? 'bg-accent-subtle text-accent-bright'
+                            : 'text-zinc-400 hover:text-white'
                         }`}
                       >
-                        <Monitor className="w-4 h-4 text-cyan-400" />
-                        <span>Telas Inteiras ({sources.filter(s => s.isScreen).length})</span>
+                        <Monitor className="w-3.5 h-3.5" />
+                        <span>Telas ({sources.filter(s => s.isScreen).length})</span>
                       </button>
                     </div>
 
                     <button
+                      type="button"
                       onClick={loadSources}
                       disabled={loadingSources}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#141824] hover:bg-[#1c2233] border border-[#242b3d] text-xs text-gray-300 hover:text-white transition-all disabled:opacity-50"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-xs font-medium text-zinc-300 hover:text-white transition-colors disabled:opacity-50 cursor-pointer"
                     >
-                      <RefreshCw className={`w-3.5 h-3.5 ${loadingSources ? 'animate-spin' : ''}`} />
-                      <span>Atualizar Janelas</span>
+                      <RefreshCw className={`w-3.5 h-3.5 ${loadingSources ? 'animate-spin text-accent-bright' : ''}`} />
+                      <span>Atualizar</span>
                     </button>
                   </div>
 
-                  {/* GRID DE MINIATURAS DAS JANELAS / TELAS DISPONÍVEIS */}
+                  {/* GRID DE MINIATURAS */}
                   {loadingSources ? (
-                    <div className="py-20 flex flex-col items-center justify-center gap-3 text-gray-400">
-                      <RefreshCw className="w-6 h-6 animate-spin text-emerald-400" />
-                      <span className="text-xs font-mono">Buscando janelas e jogos ativos no Windows...</span>
+                    <div className="py-16 flex flex-col items-center justify-center gap-3 text-zinc-400">
+                      <RefreshCw className="w-6 h-6 animate-spin text-accent-bright" />
+                      <span className="text-xs font-mono">Buscando janelas e jogos ativos...</span>
                     </div>
                   ) : filteredSources.length === 0 ? (
-                    <div className="py-16 text-center text-gray-400 space-y-2 border border-dashed border-[#232738] rounded-xl">
-                      <AlertCircle className="w-8 h-8 mx-auto text-amber-400/80" />
-                      <p className="text-sm font-semibold">Nenhuma janela encontrada</p>
-                      <p className="text-xs text-gray-500">
-                        Abra o jogo ou janela desejada e clique em "Atualizar Janelas".
+                    <div className="py-14 text-center text-zinc-400 space-y-2 rounded-2xl bg-surface-low/60 border border-dashed border-white/10">
+                      <AlertCircle className="w-7 h-7 mx-auto text-accent-bright" />
+                      <p className="text-sm font-semibold text-white">Nenhuma janela encontrada</p>
+                      <p className="text-xs text-zinc-400">
+                        Abra o jogo desejado e clique em Atualizar.
                       </p>
                     </div>
                   ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-h-[360px] overflow-y-auto pr-1">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 max-h-[340px] overflow-y-auto pr-1">
                       {filteredSources.map((source) => {
                         const isSelected = selectedSource?.id === source.id;
                         return (
-                          <div
+                          <button
+                            type="button"
                             key={source.id}
                             onClick={() => {
                               setSelectedSource(source);
@@ -1523,180 +1526,156 @@ export default function VaultCastModal({
                                 setStreamTitle(source.name);
                               }
                             }}
-                            className={`p-3 rounded-xl border cursor-pointer transition-all flex flex-col gap-2 group ${
+                            className={`p-2.5 rounded-xl text-left cursor-pointer transition-colors flex flex-col gap-2 group ${
                               isSelected
-                                ? 'bg-[#142028] border-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.15)] ring-1 ring-emerald-500'
-                                : 'bg-[#0f121a] border-[#202538] hover:border-gray-600 hover:bg-[#131622]'
+                                ? 'bg-accent-subtle ring-2 ring-accent-bright'
+                                : 'bg-surface hover:bg-surface-high/70'
                             }`}
                           >
-                            {/* THUMBNAIL DA JANELA */}
-                            <div className="relative aspect-video w-full rounded-lg bg-black/60 overflow-hidden border border-[#202538]">
+                            <div className="relative aspect-video w-full rounded-lg bg-black/70 overflow-hidden">
                               {source.thumbnail ? (
                                 <img
                                   src={source.thumbnail}
                                   alt={source.name}
-                                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                  className="w-full h-full object-cover"
                                 />
                               ) : (
-                                <div className="w-full h-full flex items-center justify-center text-gray-600">
+                                <div className="w-full h-full flex items-center justify-center text-zinc-600">
                                   <Monitor className="w-8 h-8" />
                                 </div>
                               )}
 
                               {isSelected && (
-                                <div className="absolute top-2 right-2 w-6 h-6 rounded-full bg-emerald-500 text-black flex items-center justify-center shadow-lg font-bold">
+                                <div className="absolute top-2 right-2 w-6 h-6 rounded-full bg-accent text-black flex items-center justify-center font-bold shadow">
                                   <Check className="w-3.5 h-3.5 stroke-[3]" />
                                 </div>
                               )}
                             </div>
 
-                            {/* NOME E ÍCONE DO APP */}
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2 px-0.5">
                               {source.appIcon && (
                                 <img src={source.appIcon} alt="" className="w-4 h-4 flex-shrink-0" />
                               )}
-                              <span className="text-xs font-semibold text-gray-200 truncate group-hover:text-white" title={source.name}>
+                              <span className="text-xs font-semibold text-zinc-200 truncate group-hover:text-white" title={source.name}>
                                 {source.name}
                               </span>
                             </div>
-                          </div>
+                          </button>
                         );
                       })}
                     </div>
                   )}
 
-                  {/* PARÂMETROS DA TRANSMISSÃO */}
-                  <div className="p-5 rounded-2xl bg-[#0e111a] border border-[#232738] space-y-4">
-                    <h4 className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-2">
-                      <Settings className="w-3.5 h-3.5" />
-                      Configurações do VaultCast
-                    </h4>
-
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                      {/* TÍTULO DA TRANSMISSÃO */}
-                      <div className="md:col-span-1 space-y-1.5">
-                        <label className="text-xs font-semibold text-gray-300">
-                          Título da Transmissão:
+                  {/* DOCK COMPACTO DE CONFIGURAÇÕES + INICIAR LIVE (ZERO ESPAÇO VAZIO) */}
+                  <div className="p-4 sm:p-5 rounded-2xl bg-surface-low space-y-4">
+                    {/* Linha 1: Título + Resolução + FPS */}
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
+                      <div className="md:col-span-6 space-y-1">
+                        <label className="text-[11px] font-mono uppercase tracking-wider text-zinc-400">
+                          Título da Live
                         </label>
                         <input
                           type="text"
                           value={streamTitle}
                           onChange={(e) => setStreamTitle(e.target.value)}
-                          placeholder="Ex: The Witcher 3 - Caçada Noturna"
-                          className="w-full px-3 py-2 bg-[#141824] border border-[#242b3d] rounded-xl text-xs text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500"
+                          placeholder="Ex: Elden Ring com a rapaziada"
+                          className="w-full px-3.5 py-2 bg-surface rounded-xl text-xs text-white placeholder-zinc-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright/50"
                         />
                       </div>
 
-                      {/* RESOLUÇÃO E TAXA DE QUADROS */}
-                      <div className="space-y-1.5">
-                        <label className="text-xs font-semibold text-gray-300">
-                          Qualidade de Vídeo:
+                      <div className="md:col-span-3 space-y-1">
+                        <label className="text-[11px] font-mono uppercase tracking-wider text-zinc-400">
+                          Resolução
                         </label>
-                        <div className="grid grid-cols-2 gap-2">
-                          <select
-                            value={resolution}
-                            onChange={(e) => {
-                              const val = e.target.value;
-                              if (val === '1080') {
-                                setShowPremiumPixModal(true);
-                              } else {
-                                setResolution(val);
-                              }
-                            }}
-                            className="px-3 py-2 bg-[#141824] border border-[#242b3d] rounded-xl text-xs text-white focus:outline-none focus:border-emerald-500"
-                          >
-                            <option value="720">720p (HD - Padrão)</option>
-                            <option value="1080">1080p (FHD - Premium 🎩)</option>
-                          </select>
-
-                          <select
-                            value={targetFps}
-                            onChange={(e) => setTargetFps(e.target.value)}
-                            className="px-3 py-2 bg-[#141824] border border-[#242b3d] rounded-xl text-xs text-white focus:outline-none focus:border-emerald-500"
-                          >
-                            <option value="30">30 FPS (Padrão)</option>
-                            <option value="60">60 FPS (Fluido)</option>
-                          </select>
-                        </div>
+                        <select
+                          value={resolution}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            if (val === '1080') {
+                              setShowPremiumPixModal(true);
+                            } else {
+                              setResolution(val);
+                            }
+                          }}
+                          className="w-full px-3 py-2 bg-surface rounded-xl text-xs text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright/50 cursor-pointer"
+                        >
+                          <option value="720">720p HD</option>
+                          <option value="1080">1080p FHD (Premium 🎩)</option>
+                        </select>
                       </div>
 
-                      {/* OPÇÃO DE ÁUDIO */}
-                      <div className="space-y-2">
-                        <label className="text-xs font-semibold text-gray-300">
-                          Áudio da Transmissão:
+                      <div className="md:col-span-3 space-y-1">
+                        <label className="text-[11px] font-mono uppercase tracking-wider text-zinc-400">
+                          Taxa de Quadros
                         </label>
-                        <div className="grid grid-cols-1 gap-2">
-                          {!selectedSource?.isScreen && (
-                            <label className={`flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-colors ${audioMode === 'window' ? 'border-emerald-500 bg-emerald-500/10' : 'border-[#242b3d] bg-[#141824] hover:bg-[#1a1f30]'}`}>
-                              <input
-                                type="radio"
-                                name="audioMode"
-                                value="window"
-                                checked={audioMode === 'window'}
-                                onChange={() => setAudioMode('window')}
-                                className="mt-0.5 accent-emerald-500 w-4 h-4 cursor-pointer"
-                              />
-                              <div className="flex flex-col">
-                                <span className="text-xs text-emerald-400 font-semibold flex items-center gap-1.5">
-                                  Áudio Exclusivo desta Janela (Recomendado)
-                                </span>
-                                <span className="text-[10px] text-gray-400">
-                                  Isola apenas o som do jogo/janela. Sem eco do Discord nem sons do Windows.
-                                </span>
-                              </div>
-                            </label>
-                          )}
-
-                          <label className={`flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-colors ${audioMode === 'system' ? 'border-emerald-500 bg-emerald-500/10' : 'border-[#242b3d] bg-[#141824] hover:bg-[#1a1f30]'}`}>
-                            <input
-                              type="radio"
-                              name="audioMode"
-                              value="system"
-                              checked={audioMode === 'system'}
-                              onChange={() => setAudioMode('system')}
-                              className="mt-0.5 accent-emerald-500 w-4 h-4 cursor-pointer"
-                            />
-                            <div className="flex flex-col">
-                              <span className="text-xs text-white font-semibold flex items-center gap-1.5">
-                                Áudio do Computador Inteiro
-                              </span>
-                              <span className="text-[10px] text-gray-400">
-                                Transmite tudo o que você escuta nos fones (jogo, Discord, músicas, etc.).
-                              </span>
-                            </div>
-                          </label>
-
-                          <label className={`flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-colors ${audioMode === 'none' ? 'border-emerald-500 bg-emerald-500/10' : 'border-[#242b3d] bg-[#141824] hover:bg-[#1a1f30]'}`}>
-                            <input
-                              type="radio"
-                              name="audioMode"
-                              value="none"
-                              checked={audioMode === 'none'}
-                              onChange={() => setAudioMode('none')}
-                              className="mt-0.5 accent-emerald-500 w-4 h-4 cursor-pointer"
-                            />
-                            <div className="flex flex-col">
-                              <span className="text-xs text-gray-400 font-semibold flex items-center gap-1.5">
-                                Sem Áudio (Mutado)
-                              </span>
-                              <span className="text-[10px] text-gray-500">
-                                Transmite apenas a imagem do jogo sem emitir som.
-                              </span>
-                            </div>
-                          </label>
-                        </div>
+                        <select
+                          value={targetFps}
+                          onChange={(e) => setTargetFps(e.target.value)}
+                          className="w-full px-3 py-2 bg-surface rounded-xl text-xs text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright/50 cursor-pointer"
+                        >
+                          <option value="30">30 FPS</option>
+                          <option value="60">60 FPS (Fluido)</option>
+                        </select>
                       </div>
                     </div>
 
-                    {/* BOTÃO DISPARAR TRANSMISSÃO */}
-                    <div className="pt-2 flex justify-end">
+                    {/* Linha 2: Seletor compacto de Áudio + Botão Iniciar */}
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-3 border-t border-white/[0.05]">
+                      <div className="space-y-1.5">
+                        <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-surface">
+                          {!selectedSource?.isScreen && (
+                            <button
+                              type="button"
+                              onClick={() => setAudioMode('window')}
+                              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                                audioMode === 'window'
+                                  ? 'bg-accent text-black font-bold'
+                                  : 'text-zinc-400 hover:text-white'
+                              }`}
+                            >
+                              Som da Janela
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => setAudioMode('system')}
+                            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                              audioMode === 'system'
+                                ? 'bg-accent text-black font-bold'
+                                : 'text-zinc-400 hover:text-white'
+                            }`}
+                          >
+                            PC Inteiro
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setAudioMode('none')}
+                            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                              audioMode === 'none'
+                                ? 'bg-accent text-black font-bold'
+                                : 'text-zinc-400 hover:text-white'
+                            }`}
+                          >
+                            Sem Áudio
+                          </button>
+                        </div>
+                        <p className="text-[11px] text-zinc-400">
+                          {audioMode === 'window' && !selectedSource?.isScreen
+                            ? 'Isola apenas o som do jogo escolhido (sem eco do Discord).'
+                            : audioMode === 'system'
+                            ? 'Transmite todo o áudio do computador (jogo, Discord, músicas).'
+                            : 'Transmite apenas a imagem, sem áudio.'}
+                        </p>
+                      </div>
+
                       <button
+                        type="button"
                         onClick={handleStartBroadcast}
                         disabled={!selectedSource || isStartingBroadcast}
-                        className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-black font-gamer font-bold text-sm tracking-wide transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] disabled:opacity-50 disabled:cursor-not-allowed active:scale-95"
+                        className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-accent hover:bg-accent-bright text-black font-gamer font-bold text-sm tracking-wide transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0"
                       >
                         <Play className={`w-4 h-4 fill-current ${isStartingBroadcast ? 'animate-spin' : ''}`} />
-                        <span>{isStartingBroadcast ? 'Iniciando Live...' : 'Iniciar VaultCast Agora'}</span>
+                        <span>{isStartingBroadcast ? 'Iniciando Live...' : 'Iniciar Transmissão'}</span>
                       </button>
                     </div>
                   </div>
@@ -1704,7 +1683,6 @@ export default function VaultCastModal({
               )}
             </div>
           )}
-
           {/* ==================================================== */}
           {/* TAB 2: AO VIVO NA GUILDA / TRANSMISSÕES DE AMIGOS */}
           {/* ==================================================== */}

@@ -1,527 +1,539 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import {
   X,
   Plus,
-  Trash2,
   Sparkles,
   Gamepad2,
   Search,
-  Star,
-  Flame,
   Check,
   Globe,
+  Link2,
   Loader2
 } from 'lucide-react';
 import { searchRawgGames } from '../../config/rawg';
 
-export default function ShowcaseEditModal({ showcase, userGames = [], onSave, onClose }) {
-  const [title, setTitle] = useState(showcase?.title || '');
-  const [description, setDescription] = useState(showcase?.description || '');
-  const [games, setGames] = useState(showcase?.games || []);
-  
-  // Modo de seleção: 'library' ou 'rawg'
-  const [sourceMode, setSourceMode] = useState('library');
+const TITLE_PRESETS = [
+  'Top Obras de Arte',
+  'Nunca jogue esses',
+  'Histórias inesquecíveis',
+  'Melhores Soundtracks'
+];
+
+export default function ShowcaseEditModal({
+  showcase,
+  initialData,
+  userGames = [],
+  completedGames = [],
+  onSave,
+  onClose
+}) {
+  const sourceShowcase = showcase || initialData || null;
+  const libraryGames = userGames.length > 0 ? userGames : completedGames;
+
+  const [title, setTitle] = useState(sourceShowcase?.title || '');
+  const [description, setDescription] = useState(sourceShowcase?.description || '');
+  const [games, setGames] = useState(sourceShowcase?.games || []);
+  const [sourceMode, setSourceMode] = useState('library'); // 'library' | 'rawg' | 'custom'
   const [searchQuery, setSearchQuery] = useState('');
-  
-  // RAWG busca
+  const [feedback, setFeedback] = useState('');
+
+  // RAWG
   const [rawgResults, setRawgResults] = useState([]);
   const [isSearchingRawg, setIsSearchingRawg] = useState(false);
   const rawgTimeoutRef = useRef(null);
 
-  // Custom Game por URL
-  const [isAddingCustom, setIsAddingCustom] = useState(false);
-  const [customGameTitle, setCustomGameTitle] = useState('');
-  const [customGameCover, setCustomGameCover] = useState('');
-  const [customGameNote, setCustomGameNote] = useState('');
+  // Manual Link
+  const [customTitle, setCustomTitle] = useState('');
+  const [customCover, setCustomCover] = useState('');
 
-  // Sugestões de títulos rápidos
-  const TITLE_SUGGESTIONS = [
-    'Nunca jogue esses jogos',
-    'Top 5 Obras de Arte',
-    'Jogos que marcaram minha infância',
-    'Histórias inesquecíveis',
-    'Mais difíceis que já platinei',
-    'Melhores Soundtracks'
-  ];
-
-  // Busca no RAWG com debounce quando no modo 'rawg'
   useEffect(() => {
-    if (sourceMode !== 'rawg' || !searchQuery.trim() || searchQuery.length < 2) {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose?.();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  useEffect(() => {
+    if (sourceMode !== 'rawg' || searchQuery.trim().length < 2) {
       setRawgResults([]);
       return;
     }
-
     if (rawgTimeoutRef.current) clearTimeout(rawgTimeoutRef.current);
     rawgTimeoutRef.current = setTimeout(async () => {
       setIsSearchingRawg(true);
       try {
         const res = await searchRawgGames(searchQuery.trim(), 1);
-        const list = Array.isArray(res) ? res : (res?.results || []);
-        setRawgResults(list);
+        const list = Array.isArray(res) ? res : res?.results || [];
+        setRawgResults(list.slice(0, 12));
       } catch (err) {
-        console.warn('Erro ao pesquisar jogos no RAWG:', err);
+        console.warn('Erro ao pesquisar no RAWG:', err);
       } finally {
         setIsSearchingRawg(false);
       }
-    }, 450);
-
+    }, 400);
     return () => {
       if (rawgTimeoutRef.current) clearTimeout(rawgTimeoutRef.current);
     };
   }, [searchQuery, sourceMode]);
 
-  const handleAddGame = (gameData) => {
-    if (games.some(g => g.title?.toLowerCase() === gameData.title?.toLowerCase())) {
-      alert('Este jogo já está na sua vitrine.');
+  const filteredLibrary = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    const list = q
+      ? libraryGames.filter((g) => g.title?.toLowerCase().includes(q))
+      : libraryGames;
+    return [...list].sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0));
+  }, [libraryGames, searchQuery]);
+
+  const isSelected = (gameTitle) =>
+    games.some((g) => g.title?.toLowerCase() === gameTitle?.toLowerCase());
+
+  const handleToggleGame = (gameData) => {
+    setFeedback('');
+    const existsIdx = games.findIndex(
+      (g) => g.title?.toLowerCase() === gameData.title?.toLowerCase()
+    );
+    if (existsIdx >= 0) {
+      setGames((prev) => prev.filter((_, i) => i !== existsIdx));
       return;
     }
     if (games.length >= 6) {
-      alert('Uma vitrine pode conter no máximo 6 jogos em destaque.');
+      setFeedback('Limite de 6 jogos por vitrine atingido.');
       return;
     }
-
-    setGames(prev => [
+    setGames((prev) => [
       ...prev,
       {
         id: gameData.id || `game_${Date.now()}`,
         title: gameData.title,
-        coverUrl: gameData.coverUrl || gameData.imageUrl || '',
+        coverUrl: gameData.coverUrl || gameData.imageUrl || gameData.background_image || '',
         rating: gameData.rating || 0,
         note: ''
       }
     ]);
   };
 
-  const handleAddCustomGame = (e) => {
+  const handleAddCustom = (e) => {
     e.preventDefault();
-    if (!customGameTitle.trim()) return;
+    if (!customTitle.trim()) return;
     if (games.length >= 6) {
-      alert('Uma vitrine pode conter no máximo 6 jogos em destaque.');
+      setFeedback('Limite de 6 jogos por vitrine atingido.');
       return;
     }
-
-    setGames(prev => [
-      ...prev,
-      {
-        id: `custom_${Date.now()}`,
-        title: customGameTitle.trim(),
-        coverUrl: customGameCover.trim(),
-        note: customGameNote.trim()
-      }
-    ]);
-
-    setCustomGameTitle('');
-    setCustomGameCover('');
-    setCustomGameNote('');
-    setIsAddingCustom(false);
+    handleToggleGame({
+      id: `custom_${Date.now()}`,
+      title: customTitle.trim(),
+      coverUrl: customCover.trim()
+    });
+    setCustomTitle('');
+    setCustomCover('');
   };
 
-  const handleRemoveGame = (index) => {
-    setGames(prev => prev.filter((_, i) => i !== index));
-  };
-
-  const handleUpdateNote = (index, note) => {
-    setGames(prev => prev.map((g, i) => i === index ? { ...g, note } : g));
-  };
-
-  const handleSave = (e) => {
-    e.preventDefault();
+  const handleSubmit = () => {
     if (!title.trim()) {
-      alert('Informe o título da vitrine.');
+      setFeedback('Dê um nome pra sua vitrine.');
       return;
     }
     if (games.length === 0) {
-      alert('Adicione pelo menos 1 jogo à vitrine.');
+      setFeedback('Escolha pelo menos 1 jogo pra exibir.');
       return;
     }
-
     onSave({
-      id: showcase?.id || `showcase_${Date.now()}`,
+      id: sourceShowcase?.id || `sc_${Date.now()}`,
       title: title.trim(),
       description: description.trim(),
       games
     });
   };
 
-  // Filtra biblioteca local
-  const filteredLibrary = userGames.filter(g =>
-    g.title?.toLowerCase().includes(searchQuery.toLowerCase()) &&
-    !games.some(existing => existing.title?.toLowerCase() === g.title?.toLowerCase())
-  ).slice(0, 10);
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in select-none">
-      <div className="relative w-full max-w-3xl bg-[#0e1017] border border-[#272b3c] rounded-2xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
-        
-        {/* Topo do Modal */}
-        <div className="p-5 border-b border-border/80 flex items-center justify-between">
-          <h2 className="text-base font-gamer font-bold text-white flex items-center gap-2">
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[130] bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-4xl max-h-[88vh] rounded-3xl bg-surface-container flex flex-col overflow-hidden shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Header limpo */}
+        <div className="px-6 py-4 flex items-center justify-between bg-black/25 shrink-0">
+          <div className="flex items-center gap-2.5">
             <Sparkles className="w-5 h-5 text-accent-bright" />
-            {showcase ? 'Editar Vitrine' : 'Criar Nova Vitrine Personalizada'}
-          </h2>
+            <h2 className="text-lg font-gamer font-extrabold text-white tracking-tight">
+              {sourceShowcase ? 'Editar Vitrine' : 'Nova Vitrine'}
+            </h2>
+          </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-surface-high transition-colors"
+            className="w-8 h-8 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Formulário Principal */}
-        <form onSubmit={handleSave} className="flex-1 overflow-y-auto p-5 space-y-5 custom-scrollbar">
-          
-          {/* Título & Sugestões */}
-          <div className="space-y-2">
-            <label className="text-xs font-mono uppercase text-gray-300 font-semibold block">
-              Título da Vitrine:
-            </label>
-            <input
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="Ex: Nunca jogue esses jogos"
-              className="w-full px-3.5 py-2.5 bg-[#141724] border border-[#262a3d] rounded-xl text-sm text-white placeholder-gray-500 focus:outline-none focus:border-accent-bright transition-colors"
-              required
-            />
-
-            {/* Chips de sugestões */}
-            <div className="flex flex-wrap gap-1.5 pt-1">
-              {TITLE_SUGGESTIONS.map((sug, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => setTitle(sug)}
-                  className="px-2.5 py-1 rounded-lg bg-[#161a2b] hover:bg-[#1f243b] text-[11px] font-mono text-gray-400 hover:text-accent-bright border border-white/5 transition-colors cursor-pointer"
-                >
-                  + {sug}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Subtítulo / Descrição */}
-          <div className="space-y-1.5">
-            <label className="text-xs font-mono uppercase text-gray-300 font-semibold block">
-              Subtítulo / Descrição (Opcional):
-            </label>
-            <input
-              type="text"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder="Ex: Poupe seu tempo e sua sanidade com estes títulos"
-              className="w-full px-3.5 py-2.5 bg-[#141724] border border-[#262a3d] rounded-xl text-xs text-white placeholder-gray-500 focus:outline-none focus:border-accent-bright transition-colors"
-            />
-          </div>
-
-          {/* Jogos Selecionados na Vitrine */}
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <label className="text-xs font-mono uppercase text-gray-300 font-semibold block">
-                Jogos Adicionados à Vitrine ({games.length}/6):
+        {/* Corpo 2 Colunas */}
+        <div className="flex-1 overflow-y-auto p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Esquerda (5 cols): Nome, Descrição e os 6 Slots Visuais */}
+          <div className="lg:col-span-5 space-y-5">
+            <div className="space-y-2">
+              <label className="text-[11px] font-mono uppercase tracking-wider text-zinc-400">
+                Nome da Vitrine
               </label>
-              <button
-                type="button"
-                onClick={() => setIsAddingCustom(!isAddingCustom)}
-                className="text-[11px] font-mono text-accent-bright hover:underline flex items-center gap-1 cursor-pointer"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                Adicionar por Link/Imagem
-              </button>
-            </div>
-
-            {/* Painel de Adicionar Jogo Customizado por URL */}
-            {isAddingCustom && (
-              <div className="p-3.5 rounded-xl bg-[#141724] border border-accent-bright/30 space-y-2.5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <input
-                    type="text"
-                    placeholder="Nome do Jogo"
-                    value={customGameTitle}
-                    onChange={(e) => setCustomGameTitle(e.target.value)}
-                    className="px-3 py-1.5 bg-[#0f111a] border border-[#262a3d] rounded-lg text-xs text-white placeholder-gray-500 focus:outline-none focus:border-accent-bright focus-visible:ring-2 focus-visible:ring-accent-bright/50"
-                  />
-                  <input
-                    type="url"
-                    placeholder="URL da Capa (opcional)"
-                    value={customGameCover}
-                    onChange={(e) => setCustomGameCover(e.target.value)}
-                    className="px-3 py-1.5 bg-[#0f111a] border border-[#262a3d] rounded-lg text-xs text-white placeholder-gray-500 focus:outline-none focus:border-accent-bright focus-visible:ring-2 focus-visible:ring-accent-bright/50"
-                  />
-                </div>
-                <input
-                  type="text"
-                  placeholder="Comentário ou motivo (ex: História horrível)"
-                  value={customGameNote}
-                  onChange={(e) => setCustomGameNote(e.target.value)}
-                  className="w-full px-3 py-1.5 bg-[#0f111a] border border-[#262a3d] rounded-lg text-xs text-white placeholder-gray-500 focus:outline-none focus:border-accent-bright focus-visible:ring-2 focus-visible:ring-accent-bright/50"
-                />
-                <div className="flex justify-end gap-2 pt-1">
+              <input
+                type="text"
+                value={title}
+                onChange={(e) => {
+                  setTitle(e.target.value);
+                  setFeedback('');
+                }}
+                maxLength={42}
+                placeholder="Ex: Top Obras de Arte"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-surface-low text-sm text-white placeholder-zinc-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright/50"
+              />
+              <div className="flex flex-wrap gap-1.5">
+                {TITLE_PRESETS.map((preset) => (
                   <button
+                    key={preset}
                     type="button"
-                    onClick={() => setIsAddingCustom(false)}
-                    className="px-3 py-1 rounded-lg text-xs font-mono text-gray-400 hover:text-white"
+                    onClick={() => setTitle(preset)}
+                    className="px-2 py-0.5 rounded-md bg-white/[0.05] hover:bg-white/[0.1] text-[10px] text-zinc-400 hover:text-white transition-colors cursor-pointer"
                   >
-                    Cancelar
+                    {preset}
                   </button>
-                  <button
-                    type="button"
-                    onClick={handleAddCustomGame}
-                    className="px-4 py-1 rounded-lg bg-accent-bright text-black font-bold text-xs font-mono cursor-pointer"
-                  >
-                    Adicionar Jogo
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {/* Lista dos Jogos já Escolhidos */}
-            {games.length === 0 ? (
-              <div className="p-6 text-center text-xs font-mono text-gray-500 bg-[#12141f] rounded-xl border border-dashed border-border/70">
-                Nenhum jogo adicionado a esta vitrine ainda. Escolha da sua biblioteca ou busque no catálogo do RAWG abaixo!
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {games.map((g, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#141724] border border-[#262a3d]"
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                      <div className="w-10 h-12 rounded-lg overflow-hidden bg-black/60 shrink-0 border border-white/5">
-                        {g.coverUrl ? (
-                          <img src={g.coverUrl} alt={g.title} className="w-full h-full object-cover" />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center text-[10px] font-mono text-gray-500">
-                            🎮
-                          </div>
-                        )}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <h4 className="text-xs font-bold text-white truncate">{g.title}</h4>
-                        <input
-                          type="text"
-                          placeholder="Comentário sobre ele..."
-                          value={g.note || ''}
-                          onChange={(e) => handleUpdateNote(idx, e.target.value)}
-                          className="w-full mt-1 px-2 py-0.5 bg-[#0e1017] border border-white/5 rounded text-[11px] text-gray-300 placeholder-gray-600 focus:outline-none focus:border-accent-bright"
-                        />
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveGame(idx)}
-                      className="p-1.5 rounded-lg text-red-400 hover:bg-red-950/40 transition-colors cursor-pointer shrink-0"
-                      title="Remover da vitrine"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
                 ))}
               </div>
-            )}
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-[11px] font-mono uppercase tracking-wider text-zinc-400">
+                Descrição curta (opcional)
+              </label>
+              <input
+                type="text"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                maxLength={80}
+                placeholder="Uma frase sobre essa seleção..."
+                className="w-full px-3.5 py-2 rounded-xl bg-surface-low text-xs text-white placeholder-zinc-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright/50"
+              />
+            </div>
+
+            {/* Grid Visual de 6 Slots */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-zinc-400">
+                <span>Jogos na Vitrine</span>
+                <span className="text-accent-bright font-bold">{games.length}/6</span>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                {Array.from({ length: 6 }).map((_, idx) => {
+                  const g = games[idx];
+                  if (!g) {
+                    return (
+                      <div
+                        key={idx}
+                        className="aspect-[16/10] rounded-xl bg-surface-low/60 flex items-center justify-center text-[11px] font-mono text-zinc-600"
+                      >
+                        #{idx + 1}
+                      </div>
+                    );
+                  }
+                  return (
+                    <div
+                      key={g.id || idx}
+                      className="group relative aspect-[16/10] rounded-xl overflow-hidden bg-black"
+                      title={g.title}
+                    >
+                      {g.coverUrl ? (
+                        <img
+                          src={g.coverUrl}
+                          alt={g.title}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center bg-surface-low text-[10px] text-zinc-400 p-1 text-center">
+                          {g.title}
+                        </div>
+                      )}
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-1.5">
+                        <div className="text-[9px] font-semibold text-white truncate">
+                          {g.title}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setGames((prev) => prev.filter((_, i) => i !== idx))}
+                        className="absolute top-1 right-1 w-5 h-5 rounded-md bg-black/80 text-zinc-300 hover:text-rose-400 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                        title="Remover"
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
-          {/* SELEÇÃO DE JOGOS: BIBLIOTECA OU PESQUISA GLOBAL RAWG */}
-          <div className="space-y-3 pt-3 border-t border-[#1e2233]">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              {/* Botões de Alternância de Fonte */}
-              <div className="flex items-center gap-1 bg-[#131624] p-1 rounded-xl border border-[#23273a]">
+          {/* Direita (7 cols): Seletor Limpo de Jogos */}
+          <div className="lg:col-span-7 flex flex-col min-h-[320px] space-y-3">
+            {/* Abas de fonte */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="inline-flex p-1 rounded-xl bg-surface-low gap-1">
                 <button
                   type="button"
-                  onClick={() => setSourceMode('library')}
-                  className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition-colors cursor-pointer flex items-center gap-1.5 ${
+                  onClick={() => {
+                    setSourceMode('library');
+                    setSearchQuery('');
+                  }}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-gamer font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
                     sourceMode === 'library'
-                      ? 'bg-accent-bright text-black shadow-neon-green/30'
-                      : 'text-gray-400 hover:text-white'
+                      ? 'bg-accent-bright text-black'
+                      : 'text-zinc-400 hover:text-white'
                   }`}
                 >
                   <Gamepad2 className="w-3.5 h-3.5" />
-                  <span>Sua Biblioteca ({userGames.length})</span>
+                  Meu Vault ({libraryGames.length})
                 </button>
-
                 <button
                   type="button"
-                  onClick={() => setSourceMode('rawg')}
-                  className={`px-3 py-1 rounded-lg text-xs font-mono font-bold transition-colors cursor-pointer flex items-center gap-1.5 ${
+                  onClick={() => {
+                    setSourceMode('rawg');
+                    setSearchQuery('');
+                  }}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-gamer font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
                     sourceMode === 'rawg'
-                      ? 'bg-cyan-500 text-black shadow-neon-cyan/30'
-                      : 'text-gray-400 hover:text-white'
+                      ? 'bg-accent-bright text-black'
+                      : 'text-zinc-400 hover:text-white'
                   }`}
                 >
                   <Globe className="w-3.5 h-3.5" />
-                  <span>Catálogo Global RAWG</span>
+                  Buscar Online
                 </button>
-              </div>
-
-              {/* Barra de Pesquisa */}
-              <div className="relative w-full sm:w-60">
-                <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-500" />
-                <input
-                  type="text"
-                  placeholder={sourceMode === 'rawg' ? 'Digite nome do jogo (RAWG)...' : 'Buscar na sua biblioteca...'}
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-8 pr-2.5 py-1.5 bg-[#141724] border border-[#262a3d] rounded-xl text-xs text-white placeholder-gray-500 focus:outline-none focus:border-accent-bright"
-                />
+                <button
+                  type="button"
+                  onClick={() => setSourceMode('custom')}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-gamer font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                    sourceMode === 'custom'
+                      ? 'bg-accent-bright text-black'
+                      : 'text-zinc-400 hover:text-white'
+                  }`}
+                >
+                  <Link2 className="w-3.5 h-3.5" />
+                  Manual
+                </button>
               </div>
             </div>
 
-            {/* MODO 1: Biblioteca do Usuário */}
-            {sourceMode === 'library' && (
-              <div className="space-y-3 pt-1">
-                {filteredLibrary.length === 0 ? (
-                  <div className="py-8 text-center space-y-3 bg-[#11131e] rounded-xl border border-dashed border-border/60 p-4">
-                    <p className="text-xs font-mono text-gray-400">
-                      Nenhum jogo correspondente encontrado na sua biblioteca local.
-                    </p>
-                    {searchQuery.trim().length > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => setSourceMode('rawg')}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-gamer font-bold text-xs transition-colors shadow-neon-cyan/30 cursor-pointer"
-                      >
-                        <Globe className="w-3.5 h-3.5" />
-                        <span>Pesquisar "{searchQuery}" no Catálogo Global RAWG (500k+ Jogos)</span>
-                      </button>
-                    )}
-                  </div>
-                ) : (
-                  <>
-                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-                      {filteredLibrary.map((libGame) => (
-                        <button
-                          key={libGame.id}
-                          type="button"
-                          onClick={() => handleAddGame({
-                            id: libGame.id,
-                            title: libGame.title,
-                            coverUrl: libGame.coverUrl || libGame.imageUrl,
-                            rating: libGame.rating
-                          })}
-                          className="flex flex-col p-2 rounded-xl bg-[#131624] hover:bg-[#1b2034] border border-[#24293d] hover:border-accent-bright/50 text-left transition-colors group cursor-pointer"
-                        >
-                          <div className="aspect-[3/4] w-full rounded-lg overflow-hidden bg-black/60 relative">
-                            {libGame.coverUrl || libGame.imageUrl ? (
-                              <img src={libGame.coverUrl || libGame.imageUrl} alt={libGame.title} className="w-full h-full object-cover group- transition-transform" />
-                            ) : (
-                              <div className="w-full h-full flex items-center justify-center text-xs text-gray-500">
-                                🎮
-                              </div>
-                            )}
-                            {libGame.rating > 0 && (
-                              <div className="absolute top-1 right-1 px-1 py-0.5 rounded bg-black/80 text-[9px] text-amber-300 font-mono flex items-center gap-0.5">
-                                <Star className="w-2 h-2 fill-amber-400" /> {libGame.rating}
-                              </div>
-                            )}
-                          </div>
-                          <h5 className="text-[11px] font-bold text-white truncate group-hover:text-accent-bright mt-1.5">
-                            {libGame.title}
-                          </h5>
-                        </button>
-                      ))}
-                    </div>
-
-                    {searchQuery.trim().length > 0 && (
-                      <div className="pt-2 text-center">
-                        <button
-                          type="button"
-                          onClick={() => setSourceMode('rawg')}
-                          className="text-xs font-mono text-cyan-400 hover:text-cyan-300 hover:underline inline-flex items-center gap-1 cursor-pointer"
-                        >
-                          <Globe className="w-3 h-3" />
-                          <span>Não encontrou? Pesquisar "{searchQuery}" no banco de dados do RAWG</span>
-                        </button>
-                      </div>
-                    )}
-                  </>
-                )}
+            {/* Busca (para library e rawg) */}
+            {sourceMode !== 'custom' && (
+              <div className="relative">
+                <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={
+                    sourceMode === 'library'
+                      ? 'Filtrar jogos do seu Vault...'
+                      : 'Digite o nome de qualquer jogo...'
+                  }
+                  className="w-full pl-10 pr-4 py-2 rounded-xl bg-surface-low text-xs text-white placeholder-zinc-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright/50"
+                />
               </div>
             )}
 
-            {/* MODO 2: Pesquisa no RAWG */}
-            {sourceMode === 'rawg' && (
-              <div className="pt-1">
-                {isSearchingRawg ? (
-                  <div className="py-8 flex items-center justify-center gap-2 text-cyan-400 font-mono text-xs">
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Pesquisando no catálogo de 500.000+ jogos da RAWG...</span>
+            {/* Conteúdo do seletor */}
+            {sourceMode === 'library' && (
+              <div className="flex-1 max-h-[310px] overflow-y-auto pr-1">
+                {filteredLibrary.length === 0 ? (
+                  <div className="h-44 rounded-2xl bg-surface-low/50 flex items-center justify-center text-xs text-zinc-500 text-center px-4">
+                    Nenhum jogo encontrado no seu Vault.
                   </div>
-                ) : rawgResults.length > 0 ? (
-                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-                    {rawgResults.map((rawgGame) => {
-                      const gameTitle = rawgGame.title || rawgGame.name;
-                      const gameCover = rawgGame.imageUrl || rawgGame.background_image;
+                ) : (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    {filteredLibrary.map((g) => {
+                      const active = isSelected(g.title);
                       return (
                         <button
-                          key={rawgGame.id}
+                          key={g.id || g.title}
                           type="button"
-                          onClick={() => handleAddGame({
-                            id: `rawg_${rawgGame.id}`,
-                            title: gameTitle,
-                            coverUrl: gameCover,
-                            rating: rawgGame.rating
-                          })}
-                          className="flex flex-col p-2 rounded-xl bg-[#131624] hover:bg-[#1a2238] border border-[#24293d] hover:border-cyan-400/50 text-left transition-colors group cursor-pointer"
+                          onClick={() =>
+                            handleToggleGame({
+                              id: g.id,
+                              title: g.title,
+                              coverUrl: g.imageUrl,
+                              rating: g.rating
+                            })
+                          }
+                          className={`group relative aspect-[16/10] rounded-xl overflow-hidden text-left transition-all cursor-pointer ${
+                            active
+                              ? 'ring-2 ring-accent-bright scale-[0.98]'
+                              : 'hover:ring-1 hover:ring-white/30'
+                          }`}
                         >
-                          <div className="aspect-[3/4] w-full rounded-lg overflow-hidden bg-black/60 relative">
-                            {gameCover ? (
-                              <img src={gameCover} alt={gameTitle} className="w-full h-full object-cover group- transition-transform" />
-                            ) : (
-                              <div className="w-full h-full flex items-center justify-center text-xs text-gray-500">
-                                🎮
-                              </div>
-                            )}
-                            {rawgGame.rating > 0 && (
-                              <div className="absolute top-1 right-1 px-1 py-0.5 rounded bg-black/80 text-[9px] text-amber-300 font-mono flex items-center gap-0.5">
-                                <Star className="w-2 h-2 fill-amber-400" /> {rawgGame.rating}
-                              </div>
-                            )}
+                          {g.imageUrl ? (
+                            <img
+                              src={g.imageUrl}
+                              alt={g.title}
+                              loading="lazy"
+                              className={`w-full h-full object-cover transition-transform duration-300 ${
+                                active ? 'brightness-75' : 'group-hover:scale-105'
+                              }`}
+                            />
+                          ) : (
+                            <div className="w-full h-full bg-surface-low flex items-center justify-center text-[11px] text-zinc-500 p-2 text-center">
+                              {g.title}
+                            </div>
+                          )}
+                          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent p-2">
+                            <div className="text-[11px] font-gamer font-bold text-white truncate">
+                              {g.title}
+                            </div>
                           </div>
-                          <h5 className="text-[11px] font-bold text-white truncate group-hover:text-cyan-300 mt-1.5" title={gameTitle}>
-                            {gameTitle}
-                          </h5>
-                          <span className="text-[9px] font-mono text-gray-500 truncate">
-                            {rawgGame.released?.slice(0, 4) || 'RAWG'}
-                          </span>
+                          {active && (
+                            <div className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-accent-bright text-black flex items-center justify-center shadow">
+                              <Check className="w-3.5 h-3.5 stroke-[3]" />
+                            </div>
+                          )}
                         </button>
                       );
                     })}
                   </div>
-                ) : searchQuery.length >= 2 ? (
-                  <div className="py-8 text-center text-xs font-mono text-gray-500">
-                    Nenhum jogo encontrado no RAWG para "{searchQuery}".
+                )}
+              </div>
+            )}
+
+            {sourceMode === 'rawg' && (
+              <div className="flex-1 max-h-[310px] overflow-y-auto pr-1">
+                {isSearchingRawg ? (
+                  <div className="h-44 flex items-center justify-center text-xs text-zinc-400 gap-2">
+                    <Loader2 className="w-4 h-4 animate-spin text-accent-bright" />
+                    Buscando jogos...
+                  </div>
+                ) : searchQuery.trim().length < 2 ? (
+                  <div className="h-44 rounded-2xl bg-surface-low/50 flex items-center justify-center text-xs text-zinc-500 text-center px-4">
+                    Digite pelo menos 2 letras para buscar qualquer jogo online.
+                  </div>
+                ) : rawgResults.length === 0 ? (
+                  <div className="h-44 rounded-2xl bg-surface-low/50 flex items-center justify-center text-xs text-zinc-500">
+                    Nenhum resultado encontrado.
                   </div>
                 ) : (
-                  <div className="py-8 text-center text-xs font-mono text-gray-400 bg-[#12141f] rounded-xl border border-dashed border-border/60 space-y-1">
-                    <p className="font-semibold text-white">Pesquise qualquer jogo do mundo</p>
-                    <p className="text-[11px] text-gray-500">Digite o nome de jogos antigos de PS1, PS2, PC, Xbox ou clássicos que jogou anos atrás para adicionar à sua vitrine.</p>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    {rawgResults.map((g) => {
+                      const titleVal = g.name || g.title;
+                      const coverVal = g.background_image || g.imageUrl || '';
+                      const active = isSelected(titleVal);
+                      return (
+                        <button
+                          key={g.id}
+                          type="button"
+                          onClick={() =>
+                            handleToggleGame({
+                              id: `rawg_${g.id}`,
+                              title: titleVal,
+                              coverUrl: coverVal
+                            })
+                          }
+                          className={`group relative aspect-[16/10] rounded-xl overflow-hidden text-left transition-all cursor-pointer ${
+                            active
+                              ? 'ring-2 ring-accent-bright scale-[0.98]'
+                              : 'hover:ring-1 hover:ring-white/30'
+                          }`}
+                        >
+                          {coverVal ? (
+                            <img
+                              src={coverVal}
+                              alt={titleVal}
+                              loading="lazy"
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            />
+                          ) : (
+                            <div className="w-full h-full bg-surface-low" />
+                          )}
+                          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent p-2">
+                            <div className="text-[11px] font-gamer font-bold text-white truncate">
+                              {titleVal}
+                            </div>
+                          </div>
+                          {active && (
+                            <div className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-accent-bright text-black flex items-center justify-center shadow">
+                              <Check className="w-3.5 h-3.5 stroke-[3]" />
+                            </div>
+                          )}
+                        </button>
+                      );
+                    })}
                   </div>
                 )}
               </div>
             )}
 
+            {sourceMode === 'custom' && (
+              <form onSubmit={handleAddCustom} className="p-4 rounded-2xl bg-surface-low space-y-3">
+                <div className="space-y-1">
+                  <label className="text-[11px] font-mono uppercase text-zinc-400">
+                    Nome do Jogo
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={customTitle}
+                    onChange={(e) => setCustomTitle(e.target.value)}
+                    placeholder="Ex: Chrono Trigger"
+                    className="w-full px-3.5 py-2 rounded-xl bg-black/40 text-xs text-white placeholder-zinc-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright/50"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="text-[11px] font-mono uppercase text-zinc-400">
+                    URL da Capa (opcional)
+                  </label>
+                  <input
+                    type="url"
+                    value={customCover}
+                    onChange={(e) => setCustomCover(e.target.value)}
+                    placeholder="https://..."
+                    className="w-full px-3.5 py-2 rounded-xl bg-black/40 text-xs font-mono text-white placeholder-zinc-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-bright/50"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-gamer font-bold text-white cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  Adicionar à Vitrine
+                </button>
+              </form>
+            )}
           </div>
+        </div>
 
-          {/* Botões Finais de Ação */}
-          <div className="pt-4 border-t border-[#1e2233] flex justify-end gap-3">
+        {/* Footer */}
+        <div className="px-6 py-4 bg-black/25 flex items-center justify-between gap-3 shrink-0">
+          <div className="text-xs text-rose-400 font-medium truncate">
+            {feedback}
+          </div>
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2.5 rounded-xl bg-[#141724] hover:bg-[#1a1e30] border border-[#262a3d] text-gray-300 font-mono text-xs transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-xs font-gamer font-bold text-zinc-300 transition-colors cursor-pointer"
             >
               Cancelar
             </button>
             <button
-              type="submit"
-              className="px-6 py-2.5 rounded-xl bg-accent-bright hover:bg-emerald-400 text-black font-gamer font-bold text-xs transition-colors shadow-neon-green cursor-pointer"
+              type="button"
+              onClick={handleSubmit}
+              className="px-5 py-2 rounded-xl bg-accent-bright hover:brightness-110 text-black text-xs font-gamer font-extrabold transition-all cursor-pointer"
             >
               Salvar Vitrine
             </button>
           </div>
-
-        </form>
+        </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
