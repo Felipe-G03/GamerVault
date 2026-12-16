@@ -69,7 +69,7 @@ export default function PatchNotesModal({ onClose }) {
 
   const handleUnderstand = () => {
     try {
-      localStorage.setItem('gamervault_last_patch_seen', '2.6.1');
+      localStorage.setItem('gamervault_last_patch_seen', '2.6.2');
     } catch (_) {}
     onClose();
   };
@@ -92,7 +92,7 @@ export default function PatchNotesModal({ onClose }) {
                   O QUE HÁ DE NOVO
                 </span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold">
-                  v2.6.1 • Desafio 2027 & Pote Steam
+                  v2.6.2 • Desafio 2027 & Pote Steam
                 </span>
               </div>
               <h2 className="text-base sm:text-xl font-gamer font-bold text-white tracking-wide">

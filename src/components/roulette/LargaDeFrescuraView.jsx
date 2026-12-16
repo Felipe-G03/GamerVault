@@ -466,7 +466,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
         </div>
 
         {/* Alternador de Modo */}
-        <div className="flex items-center gap-1.5 p-1 bg-surface-default rounded-xl border border-border self-start md:self-auto">
+        <div className="flex items-center gap-1.5 p-1 bg-surface rounded-xl border border-border self-start md:self-auto">
           <button
             onClick={() => setMode('roulette')}
             className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all ${
@@ -602,7 +602,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
 
                   {/* Se for partida com Bye (Ímpar que passa direto) */}
                   {matches[currentMatchIndex].isBye ? (
-                    <div className="p-6 rounded-2xl bg-surface-default border border-amber-500/30 text-center space-y-3">
+                    <div className="p-6 rounded-2xl bg-surface border border-amber-500/30 text-center space-y-3">
                       <span className="text-xs font-mono text-amber-400 uppercase font-semibold">
                         Sorteio Ímpar • Passou Direto de Fase!
                       </span>
@@ -627,7 +627,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
                       {/* Card Jogo A */}
                       <div
                         onClick={() => handleSelectTournamentWinner(matches[currentMatchIndex].gameA)}
-                        className="p-4 rounded-2xl bg-surface-default border border-border/80 hover:border-accent-bright/60 transition-all cursor-pointer group flex flex-col justify-between h-64 relative overflow-hidden shadow-sm"
+                        className="p-4 rounded-2xl bg-surface border border-border/80 hover:border-accent-bright/60 transition-all cursor-pointer group flex flex-col justify-between h-64 relative overflow-hidden shadow-sm"
                       >
                         {matches[currentMatchIndex].gameA.imageUrl && (
                           <div
@@ -649,7 +649,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
                       {/* Card Jogo B */}
                       <div
                         onClick={() => handleSelectTournamentWinner(matches[currentMatchIndex].gameB)}
-                        className="p-4 rounded-2xl bg-surface-default border border-border/80 hover:border-orange-500/60 transition-all cursor-pointer group flex flex-col justify-between h-64 relative overflow-hidden shadow-sm"
+                        className="p-4 rounded-2xl bg-surface border border-border/80 hover:border-orange-500/60 transition-all cursor-pointer group flex flex-col justify-between h-64 relative overflow-hidden shadow-sm"
                       >
                         {matches[currentMatchIndex].gameB.imageUrl && (
                           <div
@@ -725,14 +725,14 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
           <div className="grid grid-cols-2 gap-2">
             <button
               onClick={() => setShowHubModal(true)}
-              className="p-2.5 rounded-xl bg-surface-default hover:bg-surface-high border border-border text-xs font-semibold text-gray-200 transition-all flex items-center justify-center gap-2"
+              className="p-2.5 rounded-xl bg-surface hover:bg-surface-high border border-border text-xs font-semibold text-gray-200 transition-all flex items-center justify-center gap-2"
             >
               <Layers className="w-4 h-4 text-sky-400" />
               Do Meu Hub
             </button>
             <button
               onClick={() => setShowBacklogModal(true)}
-              className="p-2.5 rounded-xl bg-surface-default hover:bg-surface-high border border-border text-xs font-semibold text-gray-200 transition-all flex items-center justify-center gap-2"
+              className="p-2.5 rounded-xl bg-surface hover:bg-surface-high border border-border text-xs font-semibold text-gray-200 transition-all flex items-center justify-center gap-2"
             >
               <Bookmark className="w-4 h-4 text-pink-400" />
               Do Backlog
@@ -758,7 +758,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Buscar jogo avulso para adicionar..."
-              className="w-full pl-8 pr-16 py-2 rounded-xl bg-surface-default border border-border focus:border-accent-bright focus:outline-none text-xs text-white placeholder-gray-500"
+              className="w-full pl-8 pr-16 py-2 rounded-xl bg-surface border border-border focus:border-accent-bright focus:outline-none text-xs text-white placeholder-gray-500"
             />
             <Search className="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
             <button
@@ -772,7 +772,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
 
           {/* Resultados da Busca rápida */}
           {searchResults.length > 0 && (
-            <div className="p-2 rounded-xl bg-surface-default border border-border space-y-1.5 max-h-40 overflow-y-auto">
+            <div className="p-2 rounded-xl bg-surface border border-border space-y-1.5 max-h-40 overflow-y-auto">
               <span className="text-[10px] text-gray-400 font-mono px-1">Resultados da busca:</span>
               {searchResults.map(game => (
                 <div
@@ -804,7 +804,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
               items.map((item, idx) => (
                 <div
                   key={item.id || idx}
-                  className="flex items-center justify-between p-2 rounded-xl bg-surface-default/70 border border-border/60 hover:border-border text-xs text-slate-200 group"
+                  className="flex items-center justify-between p-2 rounded-xl bg-surface/70 border border-border/60 hover:border-border text-xs text-slate-200 group"
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     <span
@@ -927,7 +927,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
                       className={`p-2.5 rounded-xl border transition-all cursor-pointer flex items-center gap-3 ${
                         isChecked
                           ? 'bg-sky-500/15 border-sky-400 text-white'
-                          : 'bg-surface-default border-border/80 text-gray-300 hover:border-gray-600'
+                          : 'bg-surface border-border/80 text-gray-300 hover:border-gray-600'
                       }`}
                     >
                       <div className={`w-4 h-4 rounded flex items-center justify-center border ${isChecked ? 'bg-sky-500 border-sky-400 text-black' : 'border-gray-600'}`}>
@@ -1008,7 +1008,7 @@ export default function LargaDeFrescuraView({ games = [], challengeGames = [], o
                       className={`p-2.5 rounded-xl border transition-all cursor-pointer flex items-center gap-3 ${
                         isChecked
                           ? 'bg-pink-500/15 border-pink-400 text-white'
-                          : 'bg-surface-default border-border/80 text-gray-300 hover:border-gray-600'
+                          : 'bg-surface border-border/80 text-gray-300 hover:border-gray-600'
                       }`}
                     >
                       <div className={`w-4 h-4 rounded flex items-center justify-center border ${isChecked ? 'bg-pink-500 border-pink-400 text-black' : 'border-gray-600'}`}>

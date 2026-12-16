@@ -17,6 +17,7 @@ import {
   getDaysUntilDeadline,
   toggleGridSelection,
   vetoNomination,
+  unvetoNomination,
   setPrimaryNomination,
   removeNomination,
   setChallengeGridGameCompleted,
@@ -379,6 +380,9 @@ export default function ChallengeView({
 
       {subTab === 'grid' && (
         <ChallengeGridSection
+          activeChallenge={activeChallenge}
+          currentUserId={user?.uid}
+          receivedNoms={receivedNoms}
           myGrid={myGrid}
           gridSize={gridSize}
           locked={locked}
@@ -393,6 +397,8 @@ export default function ChallengeView({
           }
           vetoesLeft={vetoesLeft}
           onVetoSlot={(nomId) => runAction(() => vetoNomination(activeChallenge.id, user.uid, nomId))}
+          onUnveto={(nomId) => runAction(() => unvetoNomination(activeChallenge.id, user.uid, nomId))}
+          onSelectNominationForGrid={(nom) => runAction(() => toggleGridSelection(activeChallenge.id, user.uid, nom))}
           onRemoveFromGrid={(slot) =>
             runAction(() =>
               toggleGridSelection(activeChallenge.id, user.uid, {
@@ -419,6 +425,7 @@ export default function ChallengeView({
           onOpenNominate={(uid) => setNominateModalTarget({ targetUid: uid })}
           onRemoveNomination={(nomId) => runAction(() => removeNomination(activeChallenge.id, nomId, user.uid))}
           onTogglePrimary={(nomId) => runAction(() => setPrimaryNomination(activeChallenge.id, user.uid, nomId))}
+          onUnveto={(nomId) => runAction(() => unvetoNomination(activeChallenge.id, user.uid, nomId))}
         />
       )}
 
@@ -434,7 +441,7 @@ export default function ChallengeView({
           friendsNotInPool={friendsNotInPool}
           onAddFriend={(fid) => runAction(() => addFriendToChallenge(activeChallenge.id, fid))}
           onOpenNominate={(uid) => setNominateModalTarget({ targetUid: uid })}
-          onRemoveParticipant={(uid) => runAction(() => removeParticipantFromChallenge(activeChallenge.id, uid))}
+          onRemoveParticipant={(uid) => runAction(() => removeParticipantFromChallenge(activeChallenge.id, uid, user.uid))}
         />
       )}
 

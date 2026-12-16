@@ -6,7 +6,8 @@ import {
   MessageSquareQuote,
   Ban,
   Trash2,
-  Star
+  Star,
+  RotateCcw
 } from 'lucide-react';
 import { normalizeTitle } from '../../services/challengeService';
 
@@ -23,7 +24,8 @@ export default function ChallengeNominationsSection({
   onVeto,
   onOpenNominate,
   onRemoveNomination,
-  onTogglePrimary
+  onTogglePrimary,
+  onUnveto
 }) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

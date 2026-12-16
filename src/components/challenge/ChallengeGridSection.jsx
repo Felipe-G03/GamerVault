@@ -1,6 +1,5 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
-  Plus,
   Check,
   CheckCircle2,
   ArrowLeftRight,
@@ -8,12 +7,18 @@ import {
   Trash2,
   ShieldCheck,
   Star,
-  Ban
+  Ban,
+  RotateCcw,
+  User,
+  Sparkles
 } from 'lucide-react';
 import { isFinished } from '../../utils/gameUtils';
 import { normalizeTitle } from '../../services/challengeService';
 
 export default function ChallengeGridSection({
+  activeChallenge,
+  currentUserId,
+  receivedNoms = [],
   myGrid = [],
   gridSize = 8,
   locked = false,
@@ -21,13 +26,100 @@ export default function ChallengeGridSection({
   myBreakdown,
   balanceRules,
   vaultGamesByNorm,
-  onOpenNominations,
   onCardCheckClick,
   onSyncVaultCompleted,
   onRemoveFromGrid,
+  onSelectNominationForGrid,
   vetoesLeft = 0,
-  onVetoSlot
+  onVetoSlot,
+  onUnveto
 }) {
+  // Amigos da pool (exceto o próprio usuário) para montar os slots dedicados
+  const otherFriends = useMemo(() => {
+    const obj = activeChallenge?.participants || {};
+    return (activeChallenge?.participantIds || Object.keys(obj))
+      .filter((uid) => uid !== currentUserId)
+      .map((uid) => obj[uid] || { uid, nickname: 'Amigo' });
+  }, [activeChallenge, currentUserId]);
+
+  // Jogos já presentes no grid (por título normalizado) para excluir dos dropdowns
+  const inGridNormSet = useMemo(() => {
+    const set = new Set();
+    myGrid.forEach((g) => {
+      const n = normalizeTitle(g.title);
+      if (n) set.add(n);
+    });
+    return set;
+  }, [myGrid]);
+
+  // Indicações ativas disponíveis (que ainda não estão no grid)
+  const availableNoms = useMemo(
+    () =>
+      receivedNoms.filter(
+        (n) => n.status !== 'vetoed' && !inGridNormSet.has(normalizeTitle(n.title))
+      ),
+    [receivedNoms, inGridNormSet]
+  );
+
+  // Mapeia os 8 slots: primeiro 1 slot dedicado para cada amigo, depois os slots livres
+  const visualSlots = useMemo(() => {
+    const usedGridIndices = new Set();
+    const dedicatedFriends = otherFriends.slice(0, gridSize);
+    const result = [];
+
+    dedicatedFriends.forEach((friend) => {
+      // 1º tenta Principal desse amigo
+      let idx = myGrid.findIndex(
+        (g, i) => !usedGridIndices.has(i) && g.nominatedBy === friend.uid && g.isPrimaryNomination
+      );
+      // 2º tenta qualquer jogo normal desse amigo
+      if (idx < 0) {
+        idx = myGrid.findIndex(
+          (g, i) => !usedGridIndices.has(i) && g.nominatedBy === friend.uid && !g.isMandatorySwap
+        );
+      }
+      // 3º tenta qualquer jogo desse amigo (ex: troca)
+      if (idx < 0) {
+        idx = myGrid.findIndex((g, i) => !usedGridIndices.has(i) && g.nominatedBy === friend.uid);
+      }
+
+      if (idx >= 0) {
+        usedGridIndices.add(idx);
+        result.push({
+          type: 'friend',
+          friend,
+          slot: myGrid[idx],
+          realIndex: idx
+        });
+      } else {
+        result.push({
+          type: 'friend',
+          friend,
+          slot: null,
+          realIndex: null
+        });
+      }
+    });
+
+    // Slots livres restantes
+    const remaining = myGrid
+      .map((slot, realIndex) => ({ slot, realIndex }))
+      .filter(({ realIndex }) => !usedGridIndices.has(realIndex));
+
+    const freeCount = Math.max(0, gridSize - dedicatedFriends.length);
+    for (let i = 0; i < freeCount; i++) {
+      const next = remaining[i] || null;
+      result.push({
+        type: 'free',
+        friend: null,
+        slot: next?.slot || null,
+        realIndex: next ? next.realIndex : null
+      });
+    }
+
+    return result;
+  }, [otherFriends, myGrid, gridSize]);
+
   return (
     <div className="space-y-5">
       {/* Barra de resumo pessoal + balanceamento */}
@@ -105,34 +197,112 @@ export default function ChallengeGridSection({
         </div>
       </div>
 
-      {/* GRID DE 8 SLOTS */}
+      {/* GRID DE 8 SLOTS (Dedicados por Amigo + Slots Livres com Dropdown) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {Array.from({ length: gridSize }).map((_, idx) => {
-          const slot = myGrid[idx];
+        {visualSlots.map((entry, idx) => {
+          const { type, friend, slot, realIndex } = entry;
+          const slotHeaderLabel =
+            type === 'friend' ? `Slot de ${friend.nickname}` : 'Slot Livre';
 
           if (!slot) {
+            const dropdownOptions =
+              type === 'friend'
+                ? availableNoms.filter((n) => n.fromUid === friend.uid)
+                : availableNoms;
+
+            const friendVetoedNoms =
+              type === 'friend'
+                ? receivedNoms.filter((n) => n.fromUid === friend.uid && n.status === 'vetoed')
+                : [];
+
             return (
-              <button
-                key={`empty_${idx}`}
-                type="button"
-                disabled={locked}
-                onClick={onOpenNominations}
-                className={`min-h-[250px] rounded-2xl border-2 border-dashed flex flex-col items-center justify-center p-5 text-center transition-all ${
-                  locked
-                    ? 'border-border/40 bg-surface/20 text-zinc-600 cursor-not-allowed'
-                    : 'border-border/80 hover:border-amber-500/50 bg-surface/40 hover:bg-amber-500/5 text-zinc-400 hover:text-amber-300 cursor-pointer'
-                }`}
+              <div
+                key={`empty_${type}_${friend?.uid || idx}`}
+                className="min-h-[260px] rounded-2xl border-2 border-dashed border-border/80 bg-surface/40 p-4 flex flex-col justify-between gap-3"
               >
-                <div className="w-11 h-11 rounded-2xl bg-surface border border-border flex items-center justify-center mb-3">
-                  <Plus className="w-5 h-5" />
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="px-2 py-0.5 rounded-md bg-black/50 border border-white/10 text-[10px] font-mono font-bold text-zinc-300">
+                      #{idx + 1}
+                    </span>
+                    <span
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-gamer font-bold ${
+                        type === 'friend'
+                          ? 'bg-cyan-500/15 border border-cyan-500/35 text-cyan-300'
+                          : 'bg-amber-500/15 border border-amber-500/35 text-amber-300'
+                      }`}
+                    >
+                      {type === 'friend' ? <User className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />}
+                      {slotHeaderLabel}
+                    </span>
+                  </div>
+
+                  <div className="pt-2 text-center">
+                    <div className="text-xs font-gamer font-bold text-white">
+                      {type === 'friend'
+                        ? friendVetoedNoms.length > 0
+                          ? `Principal de ${friend.nickname} vetada`
+                          : `Escolha um jogo de ${friend.nickname}`
+                        : 'Escolha qualquer jogo indicado'}
+                    </div>
+                    <p className="text-[11px] text-zinc-400 mt-1">
+                      {dropdownOptions.length > 0
+                        ? type === 'friend'
+                          ? `Selecione entre as ${dropdownOptions.length} opções disponíveis dele:`
+                          : `${dropdownOptions.length} jogos indicados disponíveis:`
+                        : type === 'friend'
+                        ? `Aguardando indicações de ${friend.nickname}.`
+                        : 'Nenhum outro jogo indicado disponível ainda.'}
+                    </p>
+                  </div>
                 </div>
-                <div className="text-xs font-gamer font-bold uppercase tracking-wider">
-                  Slot #{idx + 1}
+
+                <div className="space-y-2">
+                  {!locked && dropdownOptions.length > 0 && (
+                    <select
+                      defaultValue=""
+                      disabled={actionBusy}
+                      onChange={(e) => {
+                        const nomId = e.target.value;
+                        if (!nomId) return;
+                        const found = dropdownOptions.find((n) => n.id === nomId);
+                        if (found) onSelectNominationForGrid?.(found);
+                        e.target.value = '';
+                      }}
+                      className="w-full px-3 py-2 rounded-xl bg-surface-container border border-amber-500/40 focus:border-amber-400 focus:outline-none text-xs text-white cursor-pointer"
+                    >
+                      <option value="">
+                        {type === 'friend'
+                          ? `Escolher jogo de ${friend.nickname}...`
+                          : 'Escolher jogo indicado...'}
+                      </option>
+                      {dropdownOptions.map((n) => (
+                        <option key={n.id} value={n.id}>
+                          {type === 'friend' ? n.title : `${n.title} (${n.fromName})`}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+
+                  {!locked && friendVetoedNoms.length > 0 && (
+                    <div className="space-y-1 pt-1 border-t border-border/50">
+                      {friendVetoedNoms.map((vn) => (
+                        <button
+                          key={vn.id}
+                          type="button"
+                          disabled={actionBusy}
+                          onClick={() => onUnveto?.(vn.id)}
+                          className="w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface hover:bg-amber-500/15 border border-border hover:border-amber-500/40 text-[11px] text-zinc-300 hover:text-amber-300 transition-colors cursor-pointer"
+                          title="Desfazer veto e recuperar seu ponto de veto"
+                        >
+                          <RotateCcw className="w-3 h-3" />
+                          Retirar veto de "{vn.title}"
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
-                <div className="text-[11px] text-zinc-500 mt-1">
-                  {locked ? 'Vazio' : 'Escolher das indicações'}
-                </div>
-              </button>
+              </div>
             );
           }
 
@@ -141,12 +311,14 @@ export default function ChallengeGridSection({
 
           return (
             <div
-              key={`${slot.title}_${idx}`}
+              key={`${slot.title}_${realIndex}`}
               className={`group relative rounded-2xl overflow-hidden border flex flex-col transition-all ${
                 slot.completed
                   ? 'bg-emerald-950/25 border-emerald-500/50 shadow-[0_0_24px_rgba(16,185,129,0.14)]'
                   : slot.isMandatorySwap
                   ? 'bg-surface-container border-purple-500/45'
+                  : slot.isPrimaryNomination
+                  ? 'bg-surface-container border-amber-500/50'
                   : 'bg-surface-container border-border hover:border-white/25'
               }`}
             >
@@ -167,14 +339,14 @@ export default function ChallengeGridSection({
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
 
-                <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                <div className="absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5 pr-12">
                   <span className="px-2 py-0.5 rounded-md bg-black/75 border border-white/15 text-[10px] font-mono font-bold text-zinc-200">
-                    #{idx + 1}
+                    #{idx + 1} • {type === 'friend' ? friend.nickname : 'Livre'}
                   </span>
                   {slot.isMandatorySwap && (
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-600/90 text-white text-[10px] font-bold">
                       <ArrowLeftRight className="w-2.5 h-2.5" />
-                      Troca Obrigatória
+                      Troca
                     </span>
                   )}
                   {!slot.isMandatorySwap && slot.isPrimaryNomination && (
@@ -189,7 +361,7 @@ export default function ChallengeGridSection({
                 <button
                   type="button"
                   disabled={actionBusy}
-                  onClick={() => onCardCheckClick(idx, slot)}
+                  onClick={() => onCardCheckClick(realIndex, slot)}
                   className={`absolute top-2.5 right-2.5 p-2 rounded-xl border backdrop-blur-md transition-all cursor-pointer ${
                     slot.completed
                       ? 'bg-emerald-500 border-emerald-300 text-black shadow-[0_0_15px_rgba(16,185,129,0.7)]'
@@ -230,7 +402,7 @@ export default function ChallengeGridSection({
                   {!slot.completed && alreadyFinishedInVault && (
                     <button
                       type="button"
-                      onClick={() => onSyncVaultCompleted(idx, vaultMatch.id)}
+                      onClick={() => onSyncVaultCompleted(realIndex, vaultMatch.id)}
                       className="w-full py-1 px-2 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold transition-colors cursor-pointer"
                     >
                       Já tá Zerado no Vault! Sincronizar ✓
@@ -250,7 +422,7 @@ export default function ChallengeGridSection({
                           disabled={actionBusy || vetoesLeft <= 0 || !slot.nominationId}
                           onClick={() => onVetoSlot?.(slot.nominationId)}
                           className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-[11px] font-bold disabled:opacity-35 transition-colors cursor-pointer"
-                          title="Gastar 1 Veto para tirar esta Indicação Principal do grid"
+                          title="Gastar 1 Veto para tirar esta Indicação Principal e escolher outro jogo desse amigo"
                         >
                           <Ban className="w-3 h-3" />
                           Vetar ({vetoesLeft})
@@ -265,7 +437,7 @@ export default function ChallengeGridSection({
                           className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface hover:bg-rose-500/20 text-zinc-400 hover:text-rose-300 text-[11px] font-mono transition-colors cursor-pointer"
                         >
                           <Trash2 className="w-3 h-3" />
-                          Tirar do Grid
+                          Trocar / Tirar
                         </button>
                       </div>
                     )}

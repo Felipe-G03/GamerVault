@@ -23,6 +23,7 @@ export default function ChallengePoolSection({
   onRemoveParticipant
 }) {
   const [expandedFriendUid, setExpandedFriendUid] = useState(null);
+  const [confirmRemoveUid, setConfirmRemoveUid] = useState(null);
 
   return (
     <div className="space-y-5">
@@ -119,15 +120,41 @@ export default function ChallengePoolSection({
                     </button>
                   )}
 
-                  {!locked && isCreator && p.uid !== user?.uid && (
-                    <button
-                      type="button"
-                      onClick={() => onRemoveParticipant(p.uid)}
-                      className="p-2 rounded-xl text-zinc-500 hover:text-rose-400 hover:bg-rose-500/10 cursor-pointer"
-                      title="Remover participante da pool"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+                  {isCreator && p.uid !== user?.uid && (
+                    confirmRemoveUid === p.uid ? (
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-rose-500/20 border border-rose-500/50">
+                        <span className="text-[11px] font-bold text-rose-200">Tirar?</span>
+                        <button
+                          type="button"
+                          disabled={actionBusy}
+                          onClick={() => {
+                            setConfirmRemoveUid(null);
+                            onRemoveParticipant(p.uid);
+                          }}
+                          className="px-2 py-0.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-white text-[11px] font-bold cursor-pointer"
+                        >
+                          Sim
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfirmRemoveUid(null)}
+                          className="px-2 py-0.5 rounded-lg bg-surface hover:bg-white/10 text-zinc-300 text-[11px] font-bold cursor-pointer"
+                        >
+                          Não
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={actionBusy}
+                        onClick={() => setConfirmRemoveUid(p.uid)}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-gamer font-bold transition-colors cursor-pointer"
+                        title="Remover participante da pool (apenas criador)"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        Remover
+                      </button>
+                    )
                   )}
 
                   <button

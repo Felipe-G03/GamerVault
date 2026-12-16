@@ -346,21 +346,32 @@ export async function addFriendToChallenge(challengeId, friendUid) {
   return true;
 }
 
-export async function removeParticipantFromChallenge(challengeId, targetUid) {
+export async function removeParticipantFromChallenge(challengeId, targetUid, requesterUid = null) {
   if (!db || !challengeId || !targetUid) throw new Error('Parâmetros inválidos.');
   const ref = doc(db, 'challenges', challengeId);
   const snap = await getDoc(ref);
   if (!snap.exists()) throw new Error('Pool não encontrada.');
 
   const challenge = snap.data();
+  if (requesterUid && challenge.creatorId !== requesterUid) {
+    throw new Error('Apenas o criador da pool pode remover participantes.');
+  }
+
   const nextIds = (challenge.participantIds || []).filter((id) => id !== targetUid);
   if (nextIds.length === 0) {
     await deleteDoc(ref);
     return true;
   }
 
-  const nextParticipants = { ...(challenge.participants || {}) };
-  delete nextParticipants[targetUid];
+  const nextParticipants = {};
+  Object.entries(challenge.participants || {}).forEach(([uid, pData]) => {
+    if (uid === targetUid) return;
+    // Remove dos grids dos outros jogos indicados pelo participante removido (se não foram concluídos)
+    const cleanedGrid = Array.isArray(pData.grid)
+      ? pData.grid.filter((g) => g.nominatedBy !== targetUid || g.completed)
+      : [];
+    nextParticipants[uid] = { ...pData, grid: cleanedGrid };
+  });
 
   const nextNominations = (challenge.nominations || []).filter(
     (n) => n.targetUid !== targetUid && n.fromUid !== targetUid
@@ -450,15 +461,75 @@ export async function nominateGameForFriend(challengeId, fromUid, fromName, targ
     metacritic: gameData.metacritic || null,
     pitch: (pitch || '').trim(),
     status: 'active',
+    isPrimary: Boolean(isPrimary),
     createdAt: new Date().toISOString()
   };
 
+  if (isPrimary) {
+    nominations.forEach((n, idx) => {
+      if (n.fromUid === fromUid && n.targetUid === targetUid && n.isPrimary) {
+        nominations[idx] = { ...n, isPrimary: false };
+      }
+    });
+  }
+
   nominations.push(newNomination);
 
-  await updateDoc(ref, {
+  const updates = {
     nominations,
     updatedAt: serverTimestamp()
-  });
+  };
+
+  if (isPrimary && challenge.participants?.[targetUid]) {
+    const gridSize = Number(challenge.gridSize ?? 8);
+    let targetGrid = Array.isArray(challenge.participants[targetUid].grid)
+      ? [...challenge.participants[targetUid].grid]
+      : [];
+
+    // Remove principal anterior desse amigo que foi adicionada automaticamente (mantém se o amigo escolheu manualmente)
+    targetGrid = targetGrid
+      .filter((g) => !(g.nominatedBy === fromUid && g.isPrimaryNomination && g.autoAddedByPrimary !== false))
+      .map((g) =>
+        g.nominatedBy === fromUid && g.isPrimaryNomination
+          ? { ...g, isPrimaryNomination: false }
+          : g
+      );
+
+    const alreadyInGrid = targetGrid.findIndex((g) => normalizeTitle(g.title) === normTitle);
+    if (alreadyInGrid >= 0) {
+      targetGrid[alreadyInGrid] = { ...targetGrid[alreadyInGrid], isPrimaryNomination: true };
+    } else {
+      const slotObj = {
+        nominationId: newNomination.id,
+        rawgId: newNomination.rawgId,
+        title: newNomination.title,
+        imageUrl: newNomination.imageUrl,
+        released: newNomination.released,
+        genres: newNomination.genres,
+        metacritic: newNomination.metacritic,
+        pitch: newNomination.pitch,
+        nominatedBy: fromUid,
+        nominatedByName: newNomination.fromName,
+        isMandatorySwap: false,
+        isPrimaryNomination: true,
+        autoAddedByPrimary: true,
+        completed: false,
+        completedAt: null,
+        vaultGameId: null
+      };
+      if (targetGrid.length < gridSize) {
+        targetGrid.push(slotObj);
+      } else {
+        const revIdx = [...targetGrid].reverse().findIndex((g) => !g.isMandatorySwap && !g.isPrimaryNomination);
+        if (revIdx >= 0) {
+          targetGrid[targetGrid.length - 1 - revIdx] = slotObj;
+        }
+      }
+    }
+    updates[`participants.${targetUid}.grid`] = targetGrid;
+  }
+
+  await updateDoc(ref, updates);
 
   return newNomination;
 }
@@ -549,6 +620,8 @@ export async function toggleGridSelection(challengeId, uid, nomination) {
       nominatedBy: nomination.fromUid,
       nominatedByName: nomination.fromName || 'Amigo',
       isMandatorySwap: false,
+      isPrimaryNomination: false,
+      autoAddedByPrimary: false,
       completed: false,
       completedAt: null,
       vaultGameId: null
@@ -599,6 +672,7 @@ export async function vetoNomination(challengeId, uid, nominationId) {
   nominations[nomIdx] = {
     ...nominations[nomIdx],
     status: 'vetoed',
+    wasPrimaryBeforeVeto: Boolean(nominations[nomIdx].isPrimary),
     isPrimary: false,
     vetoedAt: new Date().toISOString()
   };
@@ -819,12 +893,14 @@ export async function setPrimaryNomination(challengeId, fromUid, nominationId) {
   if (targetParticipant) {
     let targetGrid = Array.isArray(targetParticipant.grid) ? [...targetParticipant.grid] : [];
 
-    // Remove a marcação isPrimaryNomination de qualquer jogo anterior desse mesmo amigo
-    targetGrid = targetGrid.map((g) =>
-      g.nominatedBy === fromUid && g.isPrimaryNomination
-        ? { ...g, isPrimaryNomination: false }
-        : g
-    );
+    // Remove do grid a principal anterior auto-adicionada por esse amigo (mantém se o amigo escolheu manualmente)
+    targetGrid = targetGrid
+      .filter((g) => !(g.nominatedBy === fromUid && g.isPrimaryNomination && g.autoAddedByPrimary !== false))
+      .map((g) =>
+        g.nominatedBy === fromUid && g.isPrimaryNomination
+          ? { ...g, isPrimaryNomination: false }
+          : g
+      );
 
     if (turningOn) {
       const existingIdx = targetGrid.findIndex(
@@ -846,6 +922,7 @@ export async function setPrimaryNomination(challengeId, fromUid, nominationId) {
           nominatedByName: nom.fromName || 'Amigo',
           isMandatorySwap: false,
           isPrimaryNomination: true,
+          autoAddedByPrimary: true,
           completed: false,
           completedAt: null,
           vaultGameId: null
@@ -867,4 +944,81 @@ export async function setPrimaryNomination(challengeId, fromUid, nominationId) {
 
   await updateDoc(ref, updates);
   return turningOn;
+}
+
+export async function unvetoNomination(challengeId, uid, nominationId) {
+  if (!db || !challengeId || !uid || !nominationId) throw new Error('Parâmetros inválidos.');
+  const ref = doc(db, 'challenges', challengeId);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) throw new Error('Pool não encontrada.');
+
+  const challenge = snap.data();
+  if (isChallengeLocked(challenge)) {
+    throw new Error('O prazo encerrou e não é mais possível alterar vetos.');
+  }
+
+  const participant = challenge.participants?.[uid];
+  if (!participant) throw new Error('Participante não encontrado.');
+
+  const nominations = Array.isArray(challenge.nominations) ? [...challenge.nominations] : [];
+  const nomIdx = nominations.findIndex((n) => n.id === nominationId && n.targetUid === uid);
+  if (nomIdx < 0) throw new Error('Indicação não encontrada.');
+
+  const nom = nominations[nomIdx];
+  if (nom.status !== 'vetoed') {
+    throw new Error('Esta indicação não está vetada.');
+  }
+
+  // Se era Principal antes do veto e o amigo não definiu outra Principal nesse meio tempo, restaura como Principal
+  const friendAlreadyHasAnotherPrimary = nominations.some(
+    (n, i) => i !== nomIdx && n.fromUid === nom.fromUid && n.targetUid === uid && n.status !== 'vetoed' && n.isPrimary
+  );
+  const restorePrimary = Boolean(nom.wasPrimaryBeforeVeto) && !friendAlreadyHasAnotherPrimary;
+
+  nominations[nomIdx] = {
+    ...nom,
+    status: 'active',
+    isPrimary: restorePrimary,
+    wasPrimaryBeforeVeto: false,
+    vetoedAt: null
+  };
+
+  const nextVetoesUsed = Math.max(0, Number(participant.vetoesUsed || 0) - 1);
+  const updates = {
+    nominations,
+    [`participants.${uid}.vetoesUsed`]: nextVetoesUsed,
+    updatedAt: serverTimestamp()
+  };
+
+  if (restorePrimary) {
+    const gridSize = Number(challenge.gridSize ?? 8);
+    const grid = Array.isArray(participant.grid) ? [...participant.grid] : [];
+    const exists = grid.some(
+      (g) => g.nominationId === nom.id || normalizeTitle(g.title) === normalizeTitle(nom.title)
+    );
+    if (!exists && grid.length < gridSize) {
+      grid.push({
+        nominationId: nom.id,
+        rawgId: nom.rawgId || null,
+        title: nom.title,
+        imageUrl: nom.imageUrl || '',
+        released: nom.released || '',
+        genres: nom.genres || '',
+        metacritic: nom.metacritic || null,
+        pitch: nom.pitch || '',
+        nominatedBy: nom.fromUid,
+        nominatedByName: nom.fromName || 'Amigo',
+        isMandatorySwap: false,
+        isPrimaryNomination: true,
+        autoAddedByPrimary: true,
+        completed: false,
+        completedAt: null,
+        vaultGameId: null
+      });
+      updates[`participants.${uid}.grid`] = grid;
+    }
+  }
+
+  await updateDoc(ref, updates);
+  return true;
 }
