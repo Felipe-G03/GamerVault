@@ -18,7 +18,7 @@ export function shuffleTracks(tracks) {
 }
 
 // Limpa nome de arquivo para exibição amigável como título
-export function formatTrackTitle(filename) {
+function formatTrackTitle(filename) {
   return filename
     .replace(/\.[^/.]+$/, '') // remove extensão
     .replace(/^\d+[-._\s]*/, '') // remove prefixos numéricos (ex: 01., 1-01.)
@@ -29,7 +29,7 @@ export function formatTrackTitle(filename) {
 /**
  * Retorna as configurações do GitHub a partir das variáveis de ambiente
  */
-export function getGitHubConfig() {
+function getGitHubConfig() {
   const repo = (import.meta.env.VITE_GITHUB_TRACKS_REPO || '').trim();
   const token = (import.meta.env.VITE_GITHUB_TRACKS_TOKEN || '').trim();
   return { repo, token };
@@ -64,7 +64,7 @@ export function getCachedLibrary() {
 /**
  * Salva a biblioteca no cache local
  */
-export function saveCachedLibrary(libraryData) {
+function saveCachedLibrary(libraryData) {
   try {
     localStorage.setItem(STORAGE_CACHE_KEY, JSON.stringify(libraryData));
   } catch (e) {

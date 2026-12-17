@@ -205,19 +205,3 @@ export async function translateText(text, targetLang = 'pt') {
   }
 }
 
-/**
- * Limpa todo o cache de traduções do localStorage
- */
-export function clearTranslationCache() {
-  MEMORY_TRANSLATION_CACHE.clear();
-  try {
-    const keysToRemove = [];
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (key && key.startsWith('gv_trans_')) {
-        keysToRemove.push(key);
-      }
-    }
-    keysToRemove.forEach((k) => localStorage.removeItem(k));
-  } catch (e) {}
-}

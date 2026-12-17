@@ -8,7 +8,7 @@ import { db } from '../config/firebase';
 
 const STORAGE_KEY = 'gamervault_tracked_deals';
 
-export function getLocalTrackedDeals() {
+function getLocalTrackedDeals() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     return raw ? JSON.parse(raw) : [];
@@ -17,7 +17,7 @@ export function getLocalTrackedDeals() {
   }
 }
 
-export function saveLocalTrackedDeals(deals) {
+function saveLocalTrackedDeals(deals) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(deals));
   } catch (_) {}

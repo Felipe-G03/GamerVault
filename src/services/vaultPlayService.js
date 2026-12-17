@@ -15,7 +15,7 @@ const VAULTPLAY_COLLECTION = 'vaultplay_sessions';
 /**
  * Gera um código legível de 6 caracteres (ex: VP-7492)
  */
-export function generateRoomCode() {
+function generateRoomCode() {
   const chars = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
   let result = 'VP-';
   for (let i = 0; i < 4; i++) {
@@ -79,7 +79,7 @@ function createInitialSlots(hostUser, profile) {
 /**
  * Normaliza qualquer formato de código ou ID de sala para o padrão do Firestore (ex: "VP-3AJR" ou "3ajr" -> "room_VP_3AJR")
  */
-export function normalizeRoomId(roomCodeOrId) {
+function normalizeRoomId(roomCodeOrId) {
   if (!roomCodeOrId) return '';
   const str = String(roomCodeOrId).trim();
   if (str.startsWith('room_')) return str;
@@ -213,22 +213,6 @@ export function listenToVaultPlaySession(sessionDocId, onUpdate) {
   }, (err) => {
     console.error('Erro no listener da sessão do VaultPlay:', err);
   });
-}
-
-/**
- * Atualiza status da sala (ex: de lobby para in_game)
- */
-export async function updateVaultPlayStatus(sessionDocId, status) {
-  if (!db || !sessionDocId) return;
-  try {
-    const docRef = doc(db, VAULTPLAY_COLLECTION, sessionDocId);
-    await updateDoc(docRef, {
-      status,
-      updatedAt: serverTimestamp()
-    });
-  } catch (err) {
-    console.error('Erro ao atualizar status da sessão:', err);
-  }
 }
 
 /**

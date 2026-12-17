@@ -68,10 +68,10 @@ export const AVATAR_FRAMES = [
 
 export const REVIEW_BONUS_MIN_WORDS = 15;
 export const REVIEW_BONUS_XP = 25;
-export const GAME_FINISHED_XP = 120;
-export const HOUR_PLAYED_XP = 4;
+const GAME_FINISHED_XP = 120;
+const HOUR_PLAYED_XP = 4;
 
-export function countReviewWords(text = '') {
+function countReviewWords(text = '') {
   if (!text || typeof text !== 'string') return 0;
   const trimmed = text.trim();
   if (!trimmed) return 0;
@@ -95,7 +95,7 @@ export function calculateGameXp(game = {}) {
   };
 }
 
-export function getXpForLevelStep(level) {
+function getXpForLevelStep(level) {
   return 100 + Math.max(0, level - 1) * 25;
 }
 
@@ -227,16 +227,6 @@ export async function ensureProfile(userId, email, defaultNickname = 'Piloto') {
     return { id: userId, ...newProfile };
   }
   return { id: snap.id, ...snap.data() };
-}
-
-/**
- * Atualiza o nickname do usuário
- */
-export async function updateNickname(userId, nickname) {
-  if (!db || !userId) throw new Error('Usuário inválido');
-  const profileRef = doc(db, 'profiles', userId);
-  await updateDoc(profileRef, { nickname: nickname.trim() });
-  return true;
 }
 
 /**

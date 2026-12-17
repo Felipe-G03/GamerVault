@@ -3,7 +3,7 @@
  * em URLs diretas renderizáveis em elementos de imagem sem bloqueios.
  */
 
-export function convertDriveUrl(url) {
+function convertDriveUrl(url) {
   if (!url || typeof url !== 'string') return '';
   const trimmed = url.trim();
 

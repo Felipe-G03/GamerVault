@@ -27,7 +27,7 @@ export function normalizeTitle(title) {
     .trim();
 }
 
-export function generateInviteCode() {
+function generateInviteCode() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   let suffix = '';
   for (let i = 0; i < 4; i++) {
@@ -814,15 +814,6 @@ export async function toggleChallengeLock(challengeId, locked) {
   if (!db || !challengeId) throw new Error('Parâmetros inválidos.');
   await updateDoc(doc(db, 'challenges', challengeId), {
     locked: Boolean(locked),
-    updatedAt: serverTimestamp()
-  });
-  return true;
-}
-
-export async function updateChallengeSettings(challengeId, updates) {
-  if (!db || !challengeId) throw new Error('Parâmetros inválidos.');
-  await updateDoc(doc(db, 'challenges', challengeId), {
-    ...updates,
     updatedAt: serverTimestamp()
   });
   return true;

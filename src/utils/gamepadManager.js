@@ -26,7 +26,7 @@ export const XBOX_BUTTONS = {
 /**
  * Normaliza o valor de um analógico aplicando deadzone
  */
-export function applyDeadzone(value, deadzone = 0.08) {
+function applyDeadzone(value, deadzone = 0.08) {
   if (Math.abs(value) < deadzone) return 0;
   // Re-escala para curva suave após o deadzone
   const sign = Math.sign(value);
@@ -36,7 +36,7 @@ export function applyDeadzone(value, deadzone = 0.08) {
 /**
  * Dispara vibração haptic se suportado pelo controle
  */
-export async function triggerGamepadRumble(gamepadIndex = 0, { duration = 200, strong = 0.6, weak = 0.4 } = {}) {
+async function triggerGamepadRumble(gamepadIndex = 0, { duration = 200, strong = 0.6, weak = 0.4 } = {}) {
   try {
     const gamepads = navigator.getGamepads ? navigator.getGamepads() : [];
     const pad = gamepads[gamepadIndex];

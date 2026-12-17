@@ -3,7 +3,7 @@
  * Utiliza Document Picture-in-Picture (Chromium/Electron) ou window.open como fallback.
  */
 
-export function copyStylesToTarget(targetDoc, title = "VaultCast // Gamer's Vault") {
+function copyStylesToTarget(targetDoc, title = "VaultCast // Gamer's Vault") {
   if (!targetDoc || !targetDoc.head) return;
   
   try {

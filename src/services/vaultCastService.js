@@ -188,10 +188,3 @@ export async function notifyDiscordLiveStart({ castId, pilotName, gameTitle, res
   }
 }
 
-/**
- * Desativado conforme preferência: apenas avisa no Discord quando a live começa
- */
-export async function notifyDiscordLiveEnd() {
-  return null;
-}
-

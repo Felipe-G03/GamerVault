@@ -40,5 +40,16 @@ __pycache__/
 # Firebase cache
 .firebase/
 
-# Impeccable
+# Local tooling & workspace metadata
+.agents/
+.gemini/
 .impeccable/
+.unslop-anything/
+AGENTS.md
+GEMINI.md
+CLAUDE.md
+DESIGN.md
+skills-lock.json
+scripts/update_graph.mjs
+scripts/query_graph.mjs
+scripts/build_graph_viewer.mjs

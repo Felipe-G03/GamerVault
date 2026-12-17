@@ -20,7 +20,6 @@ import FullBleedArtBanner from '../common/FullBleedArtBanner';
 import GameExpandedModal from './GameExpandedModal';
 import { isWishlist, isFinished, isDropped } from '../../utils/gameUtils';
 
-export { isWishlist, isFinished, isDropped };
 
 export default function VaultView({ games = [], onAddGameClick, onEditGame, onDeleteGame }) {
   const [selectedGame, setSelectedGame] = useState(null);

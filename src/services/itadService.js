@@ -99,7 +99,7 @@ function mapItadItemToDeal(item) {
 /**
  * Busca os grandes sucessos em promoção oficial da Steam (Red Dead 2, Cyberpunk, Skyrim, etc.)
  */
-export async function fetchSteamSpecials() {
+async function fetchSteamSpecials() {
   try {
     const res = await fetch('https://store.steampowered.com/api/featuredcategories/?cc=br&l=brazilian');
     if (!res.ok) throw new Error('Steam specials API failed');

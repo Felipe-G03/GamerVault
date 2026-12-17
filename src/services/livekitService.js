@@ -41,32 +41,6 @@ export function getLiveKitConfig() {
 }
 
 /**
- * Salva credenciais do LiveKit no armazenamento local
- */
-export function saveLiveKitConfig(config) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
-    return true;
-  } catch (e) {
-    console.error('Erro ao salvar configuração do LiveKit:', e);
-    return false;
-  }
-}
-
-/**
- * Remove credenciais do LiveKit do armazenamento local (retornando ao modo P2P)
- */
-export function clearLiveKitConfig() {
-  try {
-    localStorage.removeItem(STORAGE_KEY);
-    return true;
-  } catch (e) {
-    console.error('Erro ao remover configuração do LiveKit:', e);
-    return false;
-  }
-}
-
-/**
  * TRANSMISSOR (BROADCASTER) VIA LIVEKIT SFU:
  * Envia APENAS 1 fluxo de vídeo/áudio para o servidor de mídia LiveKit na nuvem.
  * O LiveKit redistribui para 10, 50 ou 100+ espectadores sem sobrecarregar a internet do streamer.
@@ -75,7 +49,7 @@ export function clearLiveKitConfig() {
  * Calcula a taxa de bits (bitrate) ideal em bits por segundo (bps)
  * de acordo com a resolução e taxa de quadros selecionada.
  */
-export function getBitrateForConfig(resolution = '1080', fps = '60') {
+function getBitrateForConfig(resolution = '1080', fps = '60') {
   const is1080 = resolution === '1080' || resolution === '1080p';
   const is60 = parseInt(fps, 10) >= 60;
   if (is1080) {

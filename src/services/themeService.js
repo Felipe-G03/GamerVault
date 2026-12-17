@@ -289,7 +289,7 @@ export const THEMES = {
   }
 };
 
-export const THEME_FONTS = {
+const THEME_FONTS = {
   gamer: {
     id: 'gamer',
     name: 'Cyber Classic',
@@ -354,7 +354,7 @@ export function getSavedTheme() {
   return 'obsidian';
 }
 
-export function getSavedFont() {
+function getSavedFont() {
   try {
     const saved = localStorage.getItem(FONT_STORAGE_KEY);
     if (saved && THEME_FONTS[saved]) {
@@ -364,7 +364,7 @@ export function getSavedFont() {
   return 'gamer';
 }
 
-export function applyFont(fontId) {
+function applyFont(fontId) {
   const currentFontId = fontId || getSavedFont();
   const fontObj = THEME_FONTS[currentFontId] || THEME_FONTS.gamer;
   const root = document.documentElement;

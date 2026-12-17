@@ -8,7 +8,7 @@ import { db } from '../config/firebase';
  * -1 se v1 < v2
  *  0 se v1 === v2
  */
-export function compareVersions(v1, v2) {
+function compareVersions(v1, v2) {
   if (!v1 || !v2) return 0;
   
   // Limpa prefixos como "v" (ex: "v2.1.0" -> "2.1.0")

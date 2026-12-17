@@ -153,7 +153,7 @@ export function getHiddenHubGames() {
 /**
  * Verifica se um jogo está na lista de ocultados
  */
-export function isGameHidden(game, hiddenList = null) {
+function isGameHidden(game, hiddenList = null) {
   if (!game) return false;
   const hidden = hiddenList || getHiddenHubGames();
   const gameId = String(game.id || game.hubId || '');
@@ -453,40 +453,6 @@ export function normalizeGameKey(titleOrGame) {
     .replace(/[^a-z0-9]/g, '_')
     .replace(/_+/g, '_')
     .replace(/^_|_$/g, '') || 'game';
-}
-
-/**
- * Formata segundos jogados em formato conciso de exibição (ex: 12.5h ou 45m)
- */
-export function formatPlaytime(totalSeconds) {
-  const s = Number(totalSeconds) || 0;
-  if (s <= 0) return null;
-  if (s < 3600) {
-    const mins = Math.max(1, Math.floor(s / 60));
-    return `${mins}m`;
-  }
-  const hours = s / 3600;
-  if (hours % 1 === 0) {
-    return `${hours.toFixed(0)}h`;
-  }
-  return `${hours.toFixed(1)}h`;
-}
-
-/**
- * Formata segundos jogados em formato detalhado (ex: 12h 30min)
- */
-export function formatPlaytimeDetailed(totalSeconds) {
-  const s = Number(totalSeconds) || 0;
-  if (s <= 0) return '0 minutos';
-  const hrs = Math.floor(s / 3600);
-  const mins = Math.floor((s % 3600) / 60);
-  if (hrs > 0 && mins > 0) {
-    return `${hrs}h ${mins}min`;
-  }
-  if (hrs > 0) {
-    return `${hrs} hora${hrs > 1 ? 's' : ''}`;
-  }
-  return `${mins} minuto${mins > 1 ? 's' : ''}`;
 }
 
 const LOCAL_PLAYTIMES_KEY = 'gamervault_hub_playtimes';

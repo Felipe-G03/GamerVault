@@ -9,6 +9,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "graph": "node scripts/update_graph.mjs",
+    "graph:query": "node scripts/query_graph.mjs",
+    "graph:view": "cmd /c start \"\" \".agents\\graph\\graph-viewer.html\"",
     "preview": "vite preview",
     "electron:dev": "concurrently \"vite\" \"wait-on tcp:5173 && electron .\"",
     "electron:build": "vite build && electron-builder",
