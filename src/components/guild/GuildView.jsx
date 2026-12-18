@@ -497,23 +497,24 @@ export default function GuildView({ user, profile, onGoToProfile, onAddNewGame }
               </div>
             </div>
 
-            {/* Abas de Filtro de Categoria com Rolagem Suave */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5 custom-scrollbar ">
+            {/* Categorias do Ranking visíveis em grade compacta */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
               {rankingOptions.map(opt => {
                 const Icon = opt.icon;
                 const isActive = rankingFilter === opt.id;
                 return (
                   <button
                     key={opt.id}
+                    type="button"
                     onClick={() => setRankingFilter(opt.id)}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-mono whitespace-nowrap transition-colors cursor-pointer ${
+                    className={`flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-[11px] font-gamer font-bold transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-accent-bright/20 border border-accent-bright/60 text-accent-bright font-bold shadow-[0_0_12px_rgba(16,185,129,0.2)]'
-                        : 'text-gray-400 hover:text-white hover:bg-white/5 border border-transparent'
+                        ? 'bg-accent-bright text-black shadow-sm'
+                        : 'bg-surface-low text-zinc-400 hover:text-white hover:bg-white/10'
                     }`}
                   >
-                    <Icon className="w-3.5 h-3.5" />
-                    <span>{opt.label}</span>
+                    <Icon className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">{opt.label}</span>
                   </button>
                 );
               })}

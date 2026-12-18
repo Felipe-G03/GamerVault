@@ -98,7 +98,7 @@ export default function SettingsModal({ onClose, onCheckUpdate }) {
       if (res?.hasUpdate) {
         setUpdateFeedback({ type: 'hasUpdate', message: `Nova versão v${res.latestVersion} disponível!` });
       } else {
-        const currentVer = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '3.0.0';
+        const currentVer = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '3.0.1';
         setUpdateFeedback({ type: 'latest', message: `Você já está na versão mais recente (v${currentVer}).` });
       }
     } catch (_) {
@@ -214,7 +214,7 @@ export default function SettingsModal({ onClose, onCheckUpdate }) {
     { id: 'updates', label: 'Atualizações', icon: RotateCw }
   ];
 
-  const currentVersion = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '3.0.0';
+  const currentVersion = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '3.0.1';
 
   return createPortal(
     <div

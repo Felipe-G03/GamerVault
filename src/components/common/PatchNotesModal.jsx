@@ -1,23 +1,17 @@
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { Sparkles, X, Palette, MessageSquare, Check } from 'lucide-react';
+import { Sparkles, X, Zap, Check } from 'lucide-react';
 
-const CURRENT_PATCH_VERSION = '3.0.0';
+const CURRENT_PATCH_VERSION = '3.0.1';
 
 const HIGHLIGHTS = [
   {
-    id: 'felipe_slop_ui',
-    icon: Palette,
-    tag: 'INTERFACE 3.0',
-    title: 'Interface refeita do zero',
-    description: 'Resolvi fazer a mão a interface inteira, selo felipe slop pra vocês ai'
-  },
-  {
-    id: 'feedback_hub',
-    icon: MessageSquare,
-    tag: 'FEEDBACK & BUGS',
-    title: 'Central de Feedback',
-    description: 'Também adicionei um bagulho de feedback, se achar alguma coisa q eu quebrei ai ou sugestão só subir lá'
+    id: 'v301_update',
+    icon: Zap,
+    tag: 'ATUALIZAÇÃO 3.0.1',
+    title: 'Performance, Loja & Indicações',
+    description:
+      'Melhorado questões de performance, a loja agora está no padrão atual, e melhorias no sistema de indicação já q a princesa pediu'
   }
 ];
 
@@ -46,7 +40,6 @@ export default function PatchNotesModal({ onClose }) {
         className="relative w-full max-w-xl flex flex-col rounded-3xl bg-surface-container text-white overflow-hidden shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header Hero com brilho sutil do tema */}
         <div
           className="relative px-6 py-6 shrink-0 overflow-hidden"
           style={{
@@ -66,7 +59,7 @@ export default function PatchNotesModal({ onClose }) {
                 </span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-gamer font-extrabold text-white tracking-tight">
-                Gamer's Vault 3.0
+                Gamer's Vault {CURRENT_PATCH_VERSION}
               </h2>
             </div>
 
@@ -81,7 +74,6 @@ export default function PatchNotesModal({ onClose }) {
           </div>
         </div>
 
-        {/* Lista de Destaques */}
         <div className="px-6 pb-6 space-y-3">
           {HIGHLIGHTS.map((item) => {
             const Icon = item.icon;
@@ -111,7 +103,6 @@ export default function PatchNotesModal({ onClose }) {
           })}
         </div>
 
-        {/* Footer */}
         <div className="px-6 py-4 bg-black/25 flex items-center justify-between gap-4 shrink-0">
           <span className="text-[11px] font-mono text-zinc-500">
             Gamer's Vault v{CURRENT_PATCH_VERSION}

@@ -3,12 +3,24 @@ import { db } from '../config/firebase';
 import { isWishlist, isFinished, isDropped } from '../utils/gameUtils';
 import { calculateVaultLevel } from './profileService';
 
+const GUILD_CACHE_TTL_MS = 2 * 60 * 1000; // 2 minutos
+let guildCache = { key: null, timestamp: 0, data: null };
+
+export function invalidateGuildCache() {
+  guildCache = { key: null, timestamp: 0, data: null };
+}
+
 /**
  * Busca a atividade recente e calcula métricas consolidadas e comparativas da Guilda
  */
-export async function getGuildData(currentUserId, currentUserNickname, friendIds = [], currentUserProfile = null) {
+export async function getGuildData(currentUserId, currentUserNickname, friendIds = [], currentUserProfile = null, forceRefresh = false) {
   if (!db) {
     return { activities: [], leaderboard: [], stats: null };
+  }
+
+  const cacheKey = `${currentUserId}|${[...(friendIds || [])].sort().join(',')}|${currentUserProfile?.accentColor || ''}|${currentUserNickname || ''}`;
+  if (!forceRefresh && guildCache.data && guildCache.key === cacheKey && (Date.now() - guildCache.timestamp) < GUILD_CACHE_TTL_MS) {
+    return guildCache.data;
   }
 
   // Lista de todos os membros da guilda (usuário logado + amigos)
@@ -277,5 +289,7 @@ export async function getGuildData(currentUserId, currentUserNickname, friendIds
     percentOver7: totalGuildRatingCount > 0 ? Math.round(((scoreDist.over9 + scoreDist.between8and9 + scoreDist.between7and8) / totalGuildRatingCount) * 100) : 0
   };
 
-  return { activities, leaderboard, stats };
+  const result = { activities, leaderboard, stats };
+  guildCache = { key: cacheKey, timestamp: Date.now(), data: result };
+  return result;
 }

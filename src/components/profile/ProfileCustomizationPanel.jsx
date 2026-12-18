@@ -58,7 +58,7 @@ export default function ProfileCustomizationPanel({
   return (
     <form onSubmit={onSave} className="space-y-5">
       {/* 1. Identidade & Bio */}
-      <div className="p-5 rounded-2xl bg-black/50 backdrop-blur-md space-y-4">
+      <div className="p-5 rounded-2xl bg-black/30 space-y-4">
         <div className="flex items-center gap-2 text-xs font-gamer font-bold uppercase tracking-wider text-zinc-300">
           <User className="w-4 h-4" style={{ color: accentColor }} />
           Identidade do Perfil
@@ -157,7 +157,7 @@ export default function ProfileCustomizationPanel({
       </div>
 
       {/* 2. Moldura Animada do Avatar & Cor da Aura */}
-      <div className="p-5 rounded-2xl bg-black/50 backdrop-blur-md space-y-4">
+      <div className="p-5 rounded-2xl bg-black/30 space-y-4">
         <div className="flex items-center gap-2 text-xs font-gamer font-bold uppercase tracking-wider text-zinc-300">
           <Frame className="w-4 h-4" style={{ color: accentColor }} />
           Moldura do Avatar & Cor da Aura
@@ -318,7 +318,7 @@ export default function ProfileCustomizationPanel({
       </div>
 
       {/* 3. Wallpaper de Fundo Full-Bleed (Estilo Steam) */}
-      <div className="p-5 rounded-2xl bg-black/50 backdrop-blur-md space-y-4">
+      <div className="p-5 rounded-2xl bg-black/30 space-y-4">
         <div className="flex items-center gap-2 text-xs font-gamer font-bold uppercase tracking-wider text-zinc-300">
           <ImageIcon className="w-4 h-4" style={{ color: accentColor }} />
           Plano de Fundo do Perfil (Estilo Steam)
@@ -383,7 +383,7 @@ export default function ProfileCustomizationPanel({
       </div>
 
       {/* 4. Destaque de Arte / GIF + Jogo Favorito */}
-      <div className="p-5 rounded-2xl bg-black/50 backdrop-blur-md space-y-4">
+      <div className="p-5 rounded-2xl bg-black/30 space-y-4">
         <div className="flex items-center gap-2 text-xs font-gamer font-bold uppercase tracking-wider text-zinc-300">
           <Sparkles className="w-4 h-4" style={{ color: accentColor }} />
           Vitrine de Arte / GIF & Jogo Favorito

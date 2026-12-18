@@ -43,7 +43,7 @@ export default function TitleBar({ updateInfo, activeCast, onStopActiveCast, onO
           </span>
         </div>
         <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-mono text-zinc-500">
-          <span>v{typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '3.0.0'}</span>
+          <span>v{typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '3.0.1'}</span>
           <button
             onClick={handleManualCheck}
             disabled={isChecking}

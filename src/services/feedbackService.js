@@ -53,7 +53,7 @@ export async function createFeedbackIssue({
   description,
   category = 'bug',
   isPublic = true,
-  appVersion = '3.0.0'
+  appVersion = '3.0.1'
 }) {
   if (!db || !user?.uid) throw new Error('Usuário não autenticado.');
   const payload = {

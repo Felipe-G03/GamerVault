@@ -161,6 +161,101 @@ const dealsPool = new Map();
 /**
  * Limpa o pool em memória quando filtros mudam
  */
+/**
+ * Garante que cada oferta exiba o MENOR PREÇO REAL entre todas as lojas oficiais
+ * (incluindo preço cheio/normal via nondeals=true), evitando mostrar um -10% mais caro
+ * que o preço normal da Steam ou de outra loja.
+ */
+async function enrichDealsWithLowestRealPrice(dealsList) {
+  if (!Array.isArray(dealsList) || dealsList.length === 0) return dealsList;
+
+  const itadDeals = dealsList.filter((d) => d?.id && !String(d.id).startsWith('steam-'));
+  if (itadDeals.length === 0) return dealsList;
+
+  try {
+    const ids = itadDeals.map((d) => d.id);
+    const res = await fetch(`${ITAD_API_BASE}/games/prices/v2?key=${ITAD_API_KEY}&country=BR&nondeals=true`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(ids)
+    });
+    if (!res.ok) return dealsList;
+
+    const pricesData = await res.json();
+    const priceById = new Map();
+    (pricesData || []).forEach((entry) => {
+      if (entry?.id && Array.isArray(entry.deals) && entry.deals.length > 0) {
+        priceById.set(entry.id, entry.deals);
+      }
+    });
+
+    return dealsList.map((deal) => {
+      const allShopDeals = priceById.get(deal.id);
+      if (!allShopDeals || allShopDeals.length === 0) return deal;
+
+      // Agrupa por loja mantendo o menor preço de cada loja
+      const shopMap = new Map();
+      allShopDeals.forEach((d) => {
+        const sName = d.shop?.name || 'Loja Oficial';
+        const price = d.price?.amount;
+        if (typeof price !== 'number' || isNaN(price)) return;
+        const regularPrice = d.regular?.amount ?? price;
+        const cut = d.cut ?? 0;
+        const url = d.url || '#';
+        if (!shopMap.has(sName) || shopMap.get(sName).price > price) {
+          shopMap.set(sName, {
+            id: d.shop?.id,
+            name: sName,
+            price,
+            regularPrice,
+            cut,
+            url,
+            historyLow: d.historyLow?.amount ?? price
+          });
+        }
+      });
+
+      const sorted = Array.from(shopMap.values()).sort((a, b) => a.price - b.price);
+      if (sorted.length === 0) return deal;
+
+      const best = sorted[0];
+      const storesComparison = sorted.map((s) => ({
+        name: s.name,
+        price: s.price,
+        regularPrice: s.regularPrice,
+        cut: s.cut,
+        url: s.url
+      }));
+
+      // Se existir uma loja realmente mais barata (mesmo sem promoção, ex: Steam preço cheio),
+      // promove essa loja como a oferta principal do card!
+      if (best.price < deal.currentPrice - 0.01) {
+        return {
+          ...deal,
+          currentPrice: best.price,
+          regularPrice: best.regularPrice,
+          cut: best.cut,
+          store: {
+            id: best.id,
+            name: best.name,
+            url: best.url
+          },
+          isHistoricalLow: best.price <= (deal.historyLow?.price ?? best.historyLow) && best.cut > 0,
+          storesComparison
+        };
+      }
+
+      return {
+        ...deal,
+        storesComparison
+      };
+    });
+  } catch (err) {
+    console.warn('Falha ao validar menor preço real entre lojas:', err);
+    return dealsList;
+  }
+}
+
 export function clearDealsPool() {
   dealsPool.clear();
 }
@@ -260,9 +355,19 @@ export async function fetchDeals({
     }
   }
 
-  // Pega estritamente a fatia da página solicitada
+  // Pega estritamente a fatia da página solicitada e valida o menor preço real entre todas as lojas
   const startIndex = (page - 1) * pageSize;
-  const pageDeals = entry.items.slice(startIndex, startIndex + pageSize);
+  let pageDeals = entry.items.slice(startIndex, startIndex + pageSize);
+  if (!storeId || storeId === 'all') {
+    pageDeals = await enrichDealsWithLowestRealPrice(pageDeals);
+    // Atualiza no pool para manter cache consistente
+    for (let i = 0; i < pageDeals.length; i++) {
+      entry.items[startIndex + i] = pageDeals[i];
+    }
+    if (sort === 'price') {
+      pageDeals = [...pageDeals].sort((a, b) => (a.currentPrice || 0) - (b.currentPrice || 0));
+    }
+  }
 
   return {
     deals: pageDeals,
@@ -336,7 +441,7 @@ export async function searchGameDeals(query) {
         const ids = topItad.map(g => g.id);
 
         if (ids.length > 0) {
-          const pricesUrl = `${ITAD_API_BASE}/games/prices/v2?key=${ITAD_API_KEY}&country=BR`;
+          const pricesUrl = `${ITAD_API_BASE}/games/prices/v2?key=${ITAD_API_KEY}&country=BR&nondeals=true`;
           const pricesRes = await fetch(pricesUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -346,12 +451,49 @@ export async function searchGameDeals(query) {
           if (pricesRes.ok) {
             const pricesData = await pricesRes.json();
             topItad.forEach(game => {
-              if (titlesSeen.has(game.title.toLowerCase().trim())) return;
-
               const priceEntry = pricesData.find(p => p.id === game.id);
-              const deals = priceEntry?.deals || [];
-              deals.sort((a, b) => (a.price?.amount || 999999) - (b.price?.amount || 999999));
+              const deals = (priceEntry?.deals || []).filter(d => typeof d.price?.amount === 'number');
+              deals.sort((a, b) => a.price.amount - b.price.amount);
               const bestDeal = deals[0] || null;
+              if (!bestDeal) return;
+
+              const normTitle = game.title.toLowerCase().trim();
+              const existingIdx = foundGames.findIndex(fg => fg.title.toLowerCase().trim() === normTitle);
+              if (existingIdx >= 0) {
+                // Mescla lojas e garante o menor preço real entre Steam e ITAD
+                const existing = foundGames[existingIdx];
+                const mergedMap = new Map();
+                (existing.storesComparison || []).forEach(s => mergedMap.set(s.name, s));
+                deals.forEach(d => {
+                  const sName = d.shop?.name || 'Loja Oficial';
+                  const pr = d.price.amount;
+                  if (!mergedMap.has(sName) || mergedMap.get(sName).price > pr) {
+                    mergedMap.set(sName, {
+                      name: sName,
+                      price: pr,
+                      regularPrice: d.regular?.amount ?? pr,
+                      cut: d.cut ?? 0,
+                      url: d.url || '#'
+                    });
+                  }
+                });
+                const mergedSorted = Array.from(mergedMap.values()).sort((a, b) => a.price - b.price);
+                const lowest = mergedSorted[0];
+                if (lowest && lowest.price < existing.currentPrice - 0.01) {
+                  foundGames[existingIdx] = {
+                    ...existing,
+                    id: game.id,
+                    currentPrice: lowest.price,
+                    regularPrice: lowest.regularPrice,
+                    cut: lowest.cut,
+                    store: { name: lowest.name, url: lowest.url },
+                    storesComparison: mergedSorted
+                  };
+                } else {
+                  foundGames[existingIdx] = { ...existing, id: game.id, storesComparison: mergedSorted };
+                }
+                return;
+              }
 
               if (bestDeal) {
                 const currentPrice = bestDeal.price?.amount ?? 0;

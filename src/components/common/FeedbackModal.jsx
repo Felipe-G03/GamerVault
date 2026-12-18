@@ -29,7 +29,7 @@ const CATEGORY_ICONS = {
   outro: MessageSquare
 };
 
-export default function FeedbackModal({ user, profile, appVersion = '3.0.0', onClose }) {
+export default function FeedbackModal({ user, profile, appVersion = '3.0.1', onClose }) {
   const [issues, setIssues] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedId, setSelectedId] = useState(null);

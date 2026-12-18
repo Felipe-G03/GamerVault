@@ -11,7 +11,7 @@ export default function DealsAppealCard({ activeTab, onNavigateToDeals }) {
 
   return (
     <div 
-      className="fixed bottom-5 left-5 z-40 select-none group transition-transform duration-300 hover:-translate-y-1"
+      className="relative select-none group transition-transform duration-300 hover:-translate-y-1"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >

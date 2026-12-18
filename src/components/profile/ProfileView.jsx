@@ -211,25 +211,31 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
 
   return (
     <div className="relative w-screen left-1/2 -translate-x-1/2 -mt-6 min-h-[calc(100vh-110px)] pb-14">
-      {/* WALLPAPER FULL-BLEED ESTILO STEAM */}
-      <div aria-hidden="true" className="fixed inset-0 top-[92px] pointer-events-none overflow-hidden z-0">
+      {/* WALLPAPER FULL-BLEED ESTILO STEAM (VIVO E NÍTIDO NAS LATERAIS) */}
+      <div aria-hidden="true" className="fixed inset-0 top-[88px] pointer-events-none overflow-hidden z-0">
         {fullBleedWallpaper ? (
-          <img src={fullBleedWallpaper} alt="" className="w-full h-full object-cover opacity-35 scale-105" />
+          <img src={fullBleedWallpaper} alt="" className="w-full h-full object-cover object-center opacity-90" />
         ) : (
-          <div className={`w-full h-full bg-gradient-to-br ${activeBannerObj.gradient} opacity-65`} />
+          <div className={`w-full h-full bg-gradient-to-br ${activeBannerObj.gradient} opacity-90`} />
         )}
         <div
           className="absolute inset-0"
           style={{
-            background: `radial-gradient(ellipse 80% 55% at 50% 0%, ${aura}30 0%, rgba(5,8,12,0.82) 55%, var(--bg-primary, #040a07) 100%)`
+            background: 'linear-gradient(to bottom, rgba(6,8,14,0.18) 0%, rgba(6,8,14,0.08) 55%, rgba(6,8,14,0.72) 100%)'
           }}
         />
       </div>
 
-      {/* CONTAINER CENTRAL TRANSLÚCIDO ESTILO STEAM */}
-      <div className="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-8 pt-8 space-y-6">
+      {/* COLUNA CENTRAL UNIFICADA TRANSLÚCIDA ESTILO STEAM */}
+      <div className="relative z-10 max-w-[1060px] mx-auto px-4 sm:px-6 pt-6">
+        <div
+          className="rounded-3xl backdrop-blur-md shadow-[0_24px_80px_rgba(0,0,0,0.65)] overflow-hidden p-5 sm:p-7 space-y-6"
+          style={{
+            background: `linear-gradient(180deg, color-mix(in srgb, ${aura} 24%, rgba(14,17,26,0.70)) 0%, rgba(11,14,22,0.78) 28%, rgba(10,12,19,0.82) 100%)`
+          }}
+        >
         {/* HEADER DO PERFIL */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-black/55 backdrop-blur-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="pb-5 border-b border-white/[0.08] flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex flex-col sm:flex-row sm:items-center gap-6 min-w-0">
             <ProfileAvatar
               src={customAvatarUrl}
@@ -287,7 +293,7 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
         </div>
 
         {/* BARRA DE ABAS */}
-        <div className="inline-flex items-center gap-1 p-1 rounded-2xl bg-black/50 backdrop-blur-md overflow-x-auto scrollbar-none">
+        <div className="inline-flex items-center gap-1 p-1 rounded-2xl bg-black/30 overflow-x-auto scrollbar-none">
           {[
             { id: 'vitrines', label: 'Perfil & Vitrines', icon: Layers },
             { id: 'zerados', label: `Zerados (${completedGames.length})`, icon: Trophy },
@@ -318,7 +324,7 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
             {activeTab === 'vitrines' && (
               <>
                 {featuredArtworkUrl && (
-                  <div className="rounded-2xl overflow-hidden bg-black/50 backdrop-blur-md">
+                  <div className="rounded-2xl overflow-hidden bg-black/30">
                     <div className="px-5 py-3 bg-black/35 flex items-center gap-2 text-xs font-gamer font-bold text-zinc-200">
                       <ImageIcon className="w-4 h-4" style={{ color: aura }} />
                       Destaque de Arte
@@ -337,7 +343,7 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
                 )}
 
                 {favoriteGame && (
-                  <div className="rounded-2xl overflow-hidden bg-black/50 backdrop-blur-md">
+                  <div className="rounded-2xl overflow-hidden bg-black/30">
                     <div className="px-5 py-3 bg-black/35 flex items-center gap-2 text-xs font-gamer font-bold text-zinc-200">
                       <Heart className="w-4 h-4" style={{ color: aura }} />
                       Jogo Favorito
@@ -399,7 +405,7 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
                         .map((gid) => completedGames.find((g) => g.id === gid))
                         .filter(Boolean);
                       return (
-                        <div key={sc.id || idx} className="rounded-2xl overflow-hidden bg-black/50 backdrop-blur-md">
+                        <div key={sc.id || idx} className="rounded-2xl overflow-hidden bg-black/30">
                           <div className="px-5 py-3 bg-black/35 flex items-center justify-between">
                             <span className="text-xs font-gamer font-bold text-white">
                               {sc.title || 'Vitrine'}
@@ -451,7 +457,7 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
             {activeTab === 'zerados' && (
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                 {completedGames.map((g) => (
-                  <div key={g.id} className="rounded-2xl overflow-hidden bg-black/50 backdrop-blur-md">
+                  <div key={g.id} className="rounded-2xl overflow-hidden bg-black/30">
                     <div className="aspect-[16/10] bg-black overflow-hidden">
                       {g.imageUrl ? (
                         <img src={g.imageUrl} alt={g.title} className="w-full h-full object-cover" />
@@ -479,7 +485,7 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
 
             {activeTab === 'amigos' && (
               <div className="space-y-4">
-                <form onSubmit={handleAddFriend} className="p-5 rounded-2xl bg-black/50 backdrop-blur-md space-y-3">
+                <form onSubmit={handleAddFriend} className="p-5 rounded-2xl bg-black/30 space-y-3">
                   <div className="text-xs font-gamer font-bold uppercase tracking-wider text-zinc-300">
                     Adicionar Amigo por ID de Piloto
                   </div>
@@ -608,6 +614,7 @@ export default function ProfileView({ user, profile, games = [], onProfileUpdate
             onManageFriends={() => setActiveTab('amigos')}
             onSelectFriend={(id) => setSelectedFriendId(id)}
           />
+        </div>
         </div>
       </div>
 

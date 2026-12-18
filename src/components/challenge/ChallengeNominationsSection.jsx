@@ -109,16 +109,18 @@ export default function ChallengeNominationsSection({
                           {inGrid ? 'No Meu Grid ✓' : '+ Adicionar ao Grid'}
                         </button>
 
-                        <button
-                          type="button"
-                          disabled={actionBusy || vetoesLeft <= 0}
-                          onClick={() => onVeto(nom.id)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25  text-rose-300 text-xs font-bold disabled:opacity-35 transition-all cursor-pointer"
-                          title="Usa 1 veto e obriga seu amigo a indicar outro jogo no lugar"
-                        >
-                          <Ban className="w-3.5 h-3.5" />
-                          Vetar ({vetoesLeft})
-                        </button>
+                        {nom.isPrimary && (
+                          <button
+                            type="button"
+                            disabled={actionBusy || vetoesLeft <= 0}
+                            onClick={() => onVeto(nom.id)}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-bold disabled:opacity-35 transition-all cursor-pointer"
+                            title="Usa 1 veto na Indicação Principal para poder escolher outro jogo desse amigo"
+                          >
+                            <Ban className="w-3.5 h-3.5" />
+                            Vetar Principal ({vetoesLeft})
+                          </button>
+                        )}
                       </div>
                     )}
                   </div>

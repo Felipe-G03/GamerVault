@@ -1,29 +1,30 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { auth } from './config/firebase';
 import { getUserGames, addGame, updateGame, deleteGame } from './services/gamesService';
+import { invalidateGuildCache } from './services/guildService';
 import { getProfile, ensureProfile } from './services/profileService';
 import { checkAppUpdate } from './services/updateService';
 
 import TitleBar from './components/layout/TitleBar';
 import Navbar from './components/layout/Navbar';
 import VaultView from './components/vault/VaultView';
-import HubView from './components/hub/HubView';
-import VaultLiveView from './components/vaultlive/VaultLiveView';
-import AddGameView from './components/add-game/AddGameView';
-import GuildView from './components/guild/GuildView';
-import ChallengeView from './components/challenge/ChallengeView';
-import StatsView from './components/stats/StatsView';
-import ProfileView from './components/profile/ProfileView';
-import DealsRadarView from './components/deals/DealsRadarView';
+const HubView = lazy(() => import('./components/hub/HubView'));
+const VaultLiveView = lazy(() => import('./components/vaultlive/VaultLiveView'));
+const AddGameView = lazy(() => import('./components/add-game/AddGameView'));
+const GuildView = lazy(() => import('./components/guild/GuildView'));
+const ChallengeView = lazy(() => import('./components/challenge/ChallengeView'));
+const StatsView = lazy(() => import('./components/stats/StatsView'));
+const ProfileView = lazy(() => import('./components/profile/ProfileView'));
+const DealsRadarView = lazy(() => import('./components/deals/DealsRadarView'));
 import AuthModal from './components/auth/AuthModal';
-import UpdateModal from './components/common/UpdateModal';
-import SettingsModal from './components/layout/SettingsModal';
-import VaultCastModal from './components/vaultcast/VaultCastModal';
-import PatchNotesModal from './components/common/PatchNotesModal';
-import FeedbackModal from './components/common/FeedbackModal';
+const UpdateModal = lazy(() => import('./components/common/UpdateModal'));
+const SettingsModal = lazy(() => import('./components/layout/SettingsModal'));
+const VaultCastModal = lazy(() => import('./components/vaultcast/VaultCastModal'));
+const PatchNotesModal = lazy(() => import('./components/common/PatchNotesModal'));
+const FeedbackModal = lazy(() => import('./components/common/FeedbackModal'));
 import StartupSplash from './components/common/StartupSplash';
-import LargaDeFrescuraView from './components/roulette/LargaDeFrescuraView';
+const LargaDeFrescuraView = lazy(() => import('./components/roulette/LargaDeFrescuraView'));
 import DealsAppealCard from './components/deals/DealsAppealCard';
 import { listenToActiveCasts, endCastSession } from './services/vaultCastService';
 import { listenToUserChallenges, calculateChallengePot } from './services/challengeService';
@@ -297,9 +298,11 @@ export default function App() {
     if (editId) {
       const updated = await updateGame(user.uid, editId, gamePayload);
       setGames((prev) => prev.map((g) => (g.id === editId ? { ...g, ...updated } : g)));
+      invalidateGuildCache();
     } else {
       const added = await addGame(user.uid, gamePayload);
       setGames((prev) => [added, ...prev]);
+      invalidateGuildCache();
     }
 
     setEditingGame(null);
@@ -312,6 +315,7 @@ export default function App() {
     try {
       await deleteGame(user.uid, gameId);
       setGames((prev) => prev.filter((g) => g.id !== gameId));
+      invalidateGuildCache();
     } catch (e) {
       console.error('Erro ao deletar jogo:', e);
     }
@@ -329,6 +333,7 @@ export default function App() {
     try {
       const added = await addGame(user.uid, gameData);
       setGames((prev) => [added, ...prev]);
+      invalidateGuildCache();
     } catch (e) {
       console.error('Erro ao adicionar à lista de desejos:', e);
       throw e;
@@ -342,6 +347,7 @@ export default function App() {
     try {
       const added = await addGame(user.uid, gameData);
       setGames((prev) => [added, ...prev]);
+      invalidateGuildCache();
       return added;
     } catch (e) {
       console.error('Erro ao adicionar jogo via Hub:', e);
@@ -354,6 +360,7 @@ export default function App() {
     try {
       const updated = await updateGame(user.uid, gameId, gameData);
       setGames((prev) => prev.map((g) => (g.id === gameId ? { ...g, ...updated } : g)));
+      invalidateGuildCache();
       return updated;
     } catch (e) {
       console.error('Erro ao atualizar jogo via Hub:', e);
@@ -394,6 +401,7 @@ export default function App() {
       />
 
       {/* Modal de Configurações do Sistema */}
+      <Suspense fallback={null}>
       {isSettingsModalOpen && (
         <SettingsModal 
           onClose={() => setIsSettingsModalOpen(false)}
@@ -436,10 +444,11 @@ export default function App() {
         <FeedbackModal
           user={user}
           profile={profile}
-          appVersion="3.0.0"
+          appVersion="3.0.1"
           onClose={() => setIsFeedbackOpen(false)}
         />
       )}
+      </Suspense>
 
       {/* Conteúdo Principal ou Modal de Login */}
       {loadingAuth ? (
@@ -473,7 +482,7 @@ export default function App() {
                 <span className="text-xs font-mono">Carregando acervo do Vault...</span>
               </div>
             ) : (
-              <div key={activeTab} className="animate-page-enter w-full">
+              <Suspense fallback={<div className="py-24 flex items-center justify-center text-accent-bright"><Loader2 className="w-7 h-7 animate-spin" /></div>}><div key={activeTab} className="animate-page-enter w-full">
                 {activeTab === 'vault' && (
                   <VaultView
                     games={games}
@@ -573,12 +582,16 @@ export default function App() {
                     onProfileUpdated={() => loadUserProfile(user.uid, user.email)}
                   />
                 )}
-              </div>
+              </div></Suspense>
             )}
           </main>
 
-          {/* Dock Flutuante Inferior Direito: Feedback & Novidades */}
-          <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2">
+          {/* Dock Flutuante Inferior Esquerdo: Feedback + Ofertas */}
+          <div className="fixed bottom-5 left-5 z-40 flex items-center gap-2.5">
+            <DealsAppealCard
+              activeTab={activeTab}
+              onNavigateToDeals={() => setActiveTab('ofertas')}
+            />
             <button
               type="button"
               onClick={() => setIsFeedbackOpen(true)}
@@ -590,28 +603,23 @@ export default function App() {
                 Feedback
               </span>
             </button>
-
-            <button
-              type="button"
-              onClick={() => setIsPatchNotesOpen(true)}
-              className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-low/95 hover:bg-surface-high text-zinc-200 hover:text-white shadow-lg backdrop-blur-md transition-colors duration-150 cursor-pointer"
-              title="Ver novidades e o que há de novo no GamerVault"
-            >
-              <FileText className="w-3.5 h-3.5 text-accent-bright" />
-              <span className="text-xs font-gamer font-bold tracking-wide">
-                Novidades
-              </span>
-              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface-high text-accent-bright">
-                v3.0.0
-              </span>
-            </button>
           </div>
 
-          {/* Card Flutuante de Apelo da Loja de Ofertas (Vault, HUB e Guilda) */}
-          <DealsAppealCard
-            activeTab={activeTab}
-            onNavigateToDeals={() => setActiveTab('ofertas')}
-          />
+          {/* Botão Flutuante Inferior Direito: Novidades */}
+          <button
+            type="button"
+            onClick={() => setIsPatchNotesOpen(true)}
+            className="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-low/95 hover:bg-surface-high text-zinc-200 hover:text-white shadow-lg backdrop-blur-md transition-colors duration-150 cursor-pointer"
+            title="Ver novidades e o que há de novo no GamerVault"
+          >
+            <FileText className="w-3.5 h-3.5 text-accent-bright" />
+            <span className="text-xs font-gamer font-bold tracking-wide">
+              Novidades
+            </span>
+            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface-high text-accent-bright">
+              v3.0.1
+            </span>
+          </button>
         </>
       )}
     </div>

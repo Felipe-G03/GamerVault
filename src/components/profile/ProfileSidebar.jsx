@@ -14,7 +14,7 @@ export default function ProfileSidebar({
 }) {
   return (
     <div className="lg:col-span-4 space-y-5">
-      <div className="p-5 rounded-2xl bg-black/50 backdrop-blur-md space-y-3">
+      <div className="p-5 rounded-2xl bg-black/30 space-y-3">
         <div className="text-xs font-gamer font-bold uppercase tracking-wider text-zinc-400">
           Resumo do Acervo
         </div>
@@ -50,7 +50,7 @@ export default function ProfileSidebar({
         </div>
       </div>
 
-      <div className="p-5 rounded-2xl bg-black/50 backdrop-blur-md space-y-3">
+      <div className="p-5 rounded-2xl bg-black/30 space-y-3">
         <div className="flex items-center justify-between">
           <span className="text-xs font-gamer font-bold uppercase tracking-wider text-zinc-400">
             Amigos ({friendsList.length})

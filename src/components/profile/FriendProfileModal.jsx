@@ -105,21 +105,21 @@ export default function FriendProfileModal({ friendId, onClose, onSelectGame }) 
         className="relative w-full max-w-5xl max-h-[90vh] rounded-3xl overflow-hidden shadow-2xl flex flex-col text-white bg-surface-low"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Fundo Full-Bleed Estilo Steam */}
+        {/* Fundo Full-Bleed Estilo Steam (Vivo e Nítido) */}
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
           {bgWallpaper ? (
             <img
               src={bgWallpaper}
               alt=""
-              className="w-full h-full object-cover opacity-35 scale-105"
+              className="w-full h-full object-cover object-center opacity-90"
             />
           ) : (
-            <div className={`w-full h-full bg-gradient-to-br ${bannerObj.gradient} opacity-60`} />
+            <div className={`w-full h-full bg-gradient-to-br ${bannerObj.gradient} opacity-90`} />
           )}
           <div
             className="absolute inset-0"
             style={{
-              background: `radial-gradient(ellipse 80% 60% at 50% 0%, ${aura}38 0%, rgba(7,10,14,0.88) 55%, rgba(7,10,14,0.97) 100%)`
+              background: `linear-gradient(180deg, color-mix(in srgb, ${aura} 22%, rgba(8,10,16,0.38)) 0%, rgba(8,10,16,0.52) 45%, rgba(7,10,14,0.78) 100%)`
             }}
           />
         </div>

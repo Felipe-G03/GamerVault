@@ -546,3 +546,8 @@
   pointer-events: none;
   animation: guild-plasma-sweep 3.2s ease-in-out infinite;
 }
+/* Otimização de pintura fora da viewport para grids longos */
+.card-perf-opt {
+  content-visibility: auto;
+  contain-intrinsic-size: 260px 230px;
+}
