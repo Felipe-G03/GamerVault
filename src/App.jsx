@@ -444,7 +444,7 @@ export default function App() {
         <FeedbackModal
           user={user}
           profile={profile}
-          appVersion="3.0.1"
+          appVersion="3.0.2"
           onClose={() => setIsFeedbackOpen(false)}
         />
       )}
@@ -617,7 +617,7 @@ export default function App() {
               Novidades
             </span>
             <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface-high text-accent-bright">
-              v3.0.1
+              v3.0.2
             </span>
           </button>
         </>

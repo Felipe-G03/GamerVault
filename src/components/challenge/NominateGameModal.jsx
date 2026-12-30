@@ -182,14 +182,21 @@ export default function NominateGameModal({
 
     setSubmitting(true);
     try {
+      const rawGenres = selectedGame?.genres;
+      const normalizedGenres = Array.isArray(rawGenres)
+        ? rawGenres.map((g) => (typeof g === 'string' ? g : g?.name)).filter(Boolean).join(', ')
+        : typeof rawGenres === 'string'
+          ? rawGenres
+          : '';
       const gamePayload = manualMode
-        ? { title, imageUrl: '', genres: [] }
+        ? { title, imageUrl: '', released: '2027', genres: 'Lançamento / Manual' }
         : {
             title,
             rawgId: selectedGame?.id || null,
             imageUrl: selectedGame?.background_image || selectedGame?.imageUrl || '',
             released: selectedGame?.released || '',
-            genres: (selectedGame?.genres || []).map((g) => (typeof g === 'string' ? g : g.name))
+            metacritic: selectedGame?.metacritic || null,
+            genres: normalizedGenres
           };
       await nominateGameForFriend(
         challenge.id,
@@ -470,10 +477,10 @@ export default function NominateGameModal({
                 className="p-4 rounded-2xl bg-surface-low space-y-3.5"
               >
                 <div className="flex items-center gap-3">
-                  {!manualMode && selectedGame?.background_image && (
+                  {!manualMode && (selectedGame?.background_image || selectedGame?.imageUrl) && (
                     <img
-                      src={selectedGame.background_image}
-                      alt={selectedGame.name}
+                      src={selectedGame.background_image || selectedGame.imageUrl}
+                      alt={selectedGame.name || selectedGame.title}
                       className="w-20 h-12 rounded-xl object-cover shrink-0"
                     />
                   )}
@@ -482,7 +489,7 @@ export default function NominateGameModal({
                       Pronto para enviar para {targetParticipant?.nickname}
                     </div>
                     <div className="text-sm font-gamer font-extrabold text-white truncate">
-                      {manualMode ? manualTitle.trim() : selectedGame?.name}
+                      {manualMode ? manualTitle.trim() : selectedGame?.name || selectedGame?.title}
                     </div>
                   </div>
                 </div>

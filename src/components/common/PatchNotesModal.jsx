@@ -2,16 +2,16 @@ import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Sparkles, X, Zap, Check } from 'lucide-react';
 
-const CURRENT_PATCH_VERSION = '3.0.1';
+const CURRENT_PATCH_VERSION = '3.0.2';
 
 const HIGHLIGHTS = [
   {
     id: 'v301_update',
     icon: Zap,
-    tag: 'ATUALIZAÇÃO 3.0.1',
-    title: 'Performance, Loja & Indicações',
+    tag: 'ATUALIZAÇÃO 3.0.2',
+    title: 'Hotfix: Indicações do Desafio 2027',
     description:
-      'Melhorado questões de performance, a loja agora está no padrão atual, e melhorias no sistema de indicação já q a princesa pediu'
+      'Correção no modal de indicar e repor jogos do Desafio 2027 (capa, título e envio de indicações funcionando certinho).'
   }
 ];
 
